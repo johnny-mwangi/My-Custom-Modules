@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="main_menu_item"
+                  name="Asset Management"
+                  action="asset-management.main_asset_action"
+                  sequence="1"/>
+        <menuitem id="main_sub_menu"
+                  name="Asset Management"
+                  action="asset-management.main_asset_action"
+                  parent="main_menu_item"
+                  sequence="1"/>
+
+        <menuitem id="computer_assets"
+                  name="Related Assets"
+                  parent="main_menu_item"
+                  sequence="2"/>
+        <menuitem id="asset_history"
+                  name="Preventive Maintenance History"
+                  parent="main_menu_item"
+                  action="asset-management.preventive_history"
+                  sequence="3"/>
+        <menuitem id="network_ips"
+                  name="Network IPs"
+                  parent="main_menu_item"
+                  action="action_open_network_ip"/>
+        <menuitem id="menu_asset_analysis"
+                  name="Asset Analysis"
+                  parent="main_menu_item"
+                  action="action_asset_analysis"
+                  sequence="10"/>
+        <menuitem id="menu_asset_analysis_view"
+                  name="Asset Analysis"
+                  parent="menu_asset_analysis"
+                  action="action_asset_analysis"
+                  sequence="1"/>
+        <menuitem id="menu_asset_prev_analysis"
+                  name="Asset Preventive Maintenance Analysis"
+                  parent="menu_asset_analysis"
+                  action="preventive_maintenance_analysis"
+                  sequence="2"/>
+
+        <!--        sub menu items-->
+        <menuitem id="component_assets"
+                  name="Component Assets"
+                  parent="computer_assets"
+                  action="asset-management.action_asset_comp_view"
+                  sequence="1"/>
+        <menuitem id="peripheral_assets"
+                  name="Peripheral Assets"
+                  parent="computer_assets"
+                  action="asset-management.action_asset_per_view"
+                  sequence="2"/>
+        <menuitem id="software_item"
+                  name="Software Database"
+                  parent="main_menu_item"
+                  action="asset-management.software_view"
+                  sequence="3"/>
+        <menuitem id="field_addons"
+                  name="Addon Fields"
+                  parent="computer_assets"
+                  action="asset-management.fields_addons_action"
+                  sequence="4"/>
+    </data>
+</odoo>

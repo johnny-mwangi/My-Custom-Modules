@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <data>
+
+        <menuitem id="request_petty_cash"
+                  name="PPE Management"
+                  action="ppe-management.ppe_issuance_form_action"
+                  sequence="1"/>
+         <menuitem id="validate_transfer"
+                  name="View PPE Transfers"
+                   parent="request_petty_cash"
+                  action="ppe-management.ppe_transfer_action"
+                  sequence="2"/>
+         <menuitem id="manage_admins"
+                  name="Administrator"
+                   parent="request_petty_cash"
+                  action="ppe-management.ppe_admin_action"
+                  sequence="3"/>
+
+     </data>
+</odoo>

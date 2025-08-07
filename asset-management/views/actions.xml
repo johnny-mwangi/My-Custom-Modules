@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Component Assets Actions-->
+
+    <record id="action_asset_comp_view" model="ir.actions.act_window">
+        <field name="name">IT Component Assets List</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">component</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Component Asset !
+            </p>
+        </field>
+    </record>
+    <!--    Main model Action-->
+    <record id="main_asset_action" model="ir.actions.act_window">
+        <field name="name">IT Assets List</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">asset.item</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Asset !
+            </p>
+        </field>
+    </record>
+    <record id="filter_for_pending_prev_approval_main_asset" model="ir.ui.view">
+        <field name="name">Pending Maintenance Approval</field>
+        <field name="model">asset.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Pending Maintenance Approval" name="pending_maintenance_approval_main"
+                        domain="[('maintenance_status', '=', 'approval')]"/>
+                <field name="id"/>
+            </search>
+        </field>
+    </record>
+    <!--    Peripheral assets Action-->
+    <record id="action_asset_per_view" model="ir.actions.act_window">
+        <field name="name">Peripheral Assets List</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">peripherals</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Peripheral Asset !
+            </p>
+        </field>
+    </record>
+    <record id="preventive_history" model="ir.actions.act_window">
+        <field name="name">Preventive Maintenance History</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">preventive.maintenance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Peripheral Asset !
+            </p>
+        </field>
+        <field name="context">{"search_default_pending_maintenance_approval":1}</field>
+    </record>
+    <record id="filter_for_pending_prev_approval" model="ir.ui.view">
+        <field name="name">Pending Maintenance Approval</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Pending Maintenance Approval" name="pending_maintenance_approval"
+                        domain="[('state', '=', 'six')]"/>
+                <field name="id"/>
+            </search>
+        </field>
+    </record>
+    <record id="software_view" model="ir.actions.act_window">
+        <field name="name">Software List</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">software</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Peripheral Asset !
+            </p>
+        </field>
+    </record>
+    <record id="fields_addons_action" model="ir.actions.act_window">
+        <field name="name">Fields Addons</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">selection.items</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload Your First Peripheral Asset !
+            </p>
+        </field>
+    </record>
+     <record id="action_open_network_ip" model="ir.actions.act_window">
+        <field name="name">Network IPs</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">network.ips</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                IP List !
+            </p>
+        </field>
+    </record>
+    <record id="action_asset_analysis" model="ir.actions.act_window">
+        <field name="name">Asset Analysis</field>
+        <field name="res_model">asset.item</field>
+        <field name="view_mode">graph</field>
+    </record>
+    <record id="preventive_maintenance_analysis" model="ir.actions.act_window">
+        <field name="name">Asset Preventive Maintenance Analysis</field>
+        <field name="res_model">preventive.maintenance</field>
+        <field name="view_mode">graph</field>
+    </record>
+
+
+</odoo>

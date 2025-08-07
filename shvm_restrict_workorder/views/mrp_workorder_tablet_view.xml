@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="mrp_workorder_tablet_view_inh" model="ir.ui.view">
+        <field name="name">workorder.tablet.view.inh</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp_workorder.mrp_workorder_view_form_tablet"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='qty_remaining']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qty_remaining']" position="after">
+                <field name="qty_production_duplicate" class="oe_inline text-left"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_open_manufacturing_order']" position="replace">
+            </xpath>
+            <xpath expr="//button[@name='do_finish']" position="attributes">
+                <attribute name="name">action_open_manufacturing_order</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

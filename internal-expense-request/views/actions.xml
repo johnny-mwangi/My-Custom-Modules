@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="home_action" model="ir.actions.act_window">
+        <field name="name">Petty Cash Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('create_uid', '=', uid)]</field>
+    </record>
+
+    <record id="action_petty_cash_request_form" model="ir.actions.act_window">
+        <field name="name">Petty Cash Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="adjusted_action_for_view_all" model="ir.actions.act_window">
+        <field name="name">App Requests</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_petty_cash_hod" model="ir.actions.act_window">
+        <field name="name">Petty Cash Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">['&amp;',('head_dep', '=', uid),('state','=','hod')]</field>
+    </record>
+    <record id="action_petty_cash_hr" model="ir.actions.act_window">
+        <field name="name">Petty Cash Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', "hr")]</field>
+    </record>
+    <record id="view_approved" model="ir.actions.act_window">
+        <field name="name">Approved Requests</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', "finance")]</field>
+    </record>
+    <record id="action_petty_cash_md" model="ir.actions.act_window">
+        <field name="name">Petty Cash Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', "top")]</field>
+    </record>
+</odoo>

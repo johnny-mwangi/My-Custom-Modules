@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_interview_questions_model" model="ir.actions.act_window">
+            <field name="name">Interview Evaluation Form</field>
+            <field name="res_model">interview.login</field>
+            <field name="view_mode">form</field>
+        </record>
+    </data>
+</odoo>

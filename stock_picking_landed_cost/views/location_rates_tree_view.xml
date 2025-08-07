@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="location_ids_tree_view" model="ir.ui.view">
+        <field name="name">Locations</field>
+        <field name="model">location.rates</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="rates"/>
+                
+            </tree>
+        </field>
+    </record>
+
+    <record id="consignment_value_view" model="ir.ui.view">
+        <field name="name">Consignment Value</field>
+        <field name="model">consignment.ids</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="consign_value"/>
+                    </group>
+                    <footer>
+                        <button name="set_consignment_value" string="Continue" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- creating the tree view for the depot rates -->
+    <record id="depot_location_ids_tree_view" model="ir.ui.view">
+        <field name="name">Depot Locations</field>
+        <field name="model">depot.locations</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="rates"/>
+                
+            </tree>
+        </field>
+    </record>
+</odoo>

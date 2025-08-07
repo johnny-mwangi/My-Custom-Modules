@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="minutes_of_meeting_pdf">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <center>
+                                <h3>
+                                    MINUTES OF MEETING
+                                </h3>
+                            </center>
+                            <table>
+                                <tr>
+                                    <td>
+                                        MEETING FOR <t t-esc="doc.title"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Held On:</td>
+                                    <td>
+                                        <t t-esc="doc.held_time"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Venue:</td>
+                                    <td>
+                                        <t t-esc="doc.venue.place"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <b>MEMBERS PRESENT</b>
+                            <table>
+                                <t t-foreach="doc.members_present" t-as="member">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="member.member_name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <b>MEMBERS ABSENT WITH APOLOGY</b>
+                            <table>
+                                <t t-foreach="doc.absent_with_apology" t-as="member_with_apology">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="member_with_apology.name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <b>MEMBERS ABSENT WITHOUT APOLOGY</b>
+                            <table>
+                                <t t-foreach="doc.notorious" t-as="member_without_apology">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="member_without_apology.member_name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+
+                            <b>AGENDA</b>
+                            <table>
+                                <t t-foreach="doc.agenda" t-as='agendas'>
+                                    <tr>
+                                        <td>
+                                            <t t-esc="agendas.agenda"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <table style="border: 1px solid #000;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid #000;">Agenda</th>
+                                        <th style="border: 1px solid #000;">Deliberation</th>
+                                        <th style="border: 1px solid #000;">Proposed Action</th>
+                                        <th style="border: 1px solid #000;">Responsible</th>
+                                        <th style="border: 1px solid #000;">Deadline</th>
+                                        <th style="border: 1px solid #000;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.agenda" t-as="minutes_data">
+                                        <t t-set="rowspan_value" t-value="len(minutes_data.deliberation_ids)"/>
+                                        <tr style="border: 1px solid #000;">
+                                            <td t-att-rowspan="rowspan_value or 1" style="border: 1px solid #000;">
+                                                <t t-esc="minutes_data.agenda"/>
+                                            </td>
+                                            <td style="border: 1px solid #000;">
+                                                <t t-esc="minutes_data.deliberation_ids[0].deliberation"/>
+                                            </td>
+                                            <td style="border: 1px solid #000;">
+                                                <t t-esc="minutes_data.deliberation_ids[0].action"/>
+                                            </td>
+                                            <td style="border: 1px solid #000;">
+                                                <t t-foreach="minutes_data.deliberation_ids[0].responsible"
+                                                   t-as="responsible">
+                                                    <t t-esc="responsible.name"/>,
+                                                </t>
+                                            </td>
+                                            <td style="border: 1px solid #000;">
+                                                <t t-esc="minutes_data.deliberation_ids[0].deadline"/>
+                                            </td>
+                                            <td style="border: 1px solid #000;">
+                                                <t t-esc="minutes_data.deliberation_ids[0].state"/>
+                                            </td>
+                                        </tr>
+                                        <t t-foreach="minutes_data.deliberation_ids[1:]" t-as="deliberation">
+                                            <tr style="border: 1px solid #000;">
+                                                <td style="border: 1px solid #000;">
+                                                    <t t-esc="deliberation.deliberation"/>
+                                                </td>
+                                                <td style="border: 1px solid #000;">
+                                                    <t t-esc="deliberation.action"/>
+                                                </td>
+                                                <td style="border: 1px solid #000;">
+                                                    <t t-foreach="deliberation.responsible" t-as="responsible">
+                                                        <t t-esc="responsible.name"/>,
+                                                    </t>
+                                                </td>
+                                                <td style="border: 1px solid #000;">
+                                                    <t t-esc="deliberation.deadline"/>
+                                                </td>
+                                                <td style="border: 1px solid #000;">
+                                                    <t t-esc="deliberation.state"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <br/>
+                            <table>
+                                <tr>
+                                    <td>Prepared by:
+                                        <t t-esc="doc.prepared.name"/>
+                                    </td>
+                                    <td>
+                                        <div t-if="doc.prepare_sign" t-field="doc.prepare_sign"
+                                             t-options="{'widget': 'image', 'width': 200, 'height': 120, 'img_style': 'max-height:50pt;max-width:50%;', 'img_align': 'center'}"/>
+                                    </td>
+                                    <td>Date:
+                                        <t t-esc="doc.prepared_on"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Reviewed by:
+                                        <t t-esc="doc.reviewed_by.name"/>
+                                    </td>
+                                    <td>
+                                        <div t-if="doc.reviewer_sign" t-field="doc.reviewer_sign"
+                                             t-options="{'widget': 'image', 'width': 200, 'height': 90, 'img_style': 'max-height:50pt;max-width:50%;', 'img_align': 'center'}"/>
+                                    </td>
+                                    <td>Date:
+                                        <t t-esc="doc.reviewed_on"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Approved by:
+                                        <t t-esc="doc.approved_by.name"/>
+                                    </td>
+                                    <td>
+                                        <div t-if="doc.approve_sign" t-field="doc.approve_sign"
+                                             t-options="{'widget': 'image', 'width': 200, 'height': 90, 'img_style': 'max-height:50pt;max-width:50%;', 'img_align': 'center'}"/>
+                                    </td>
+                                    <td>Date:
+                                        <t t-esc="doc.approved_on"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="minutes_of_meeting" model="ir.actions.report">
+            <field name="name">Minutes Of Meeting</field>
+            <field name="model">minutes</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">training_attendance.minutes_of_meeting_pdf</field>
+            <field name="report_file">training_attendance.minutes_of_meeting_pdf</field>
+            <field name="print_report_name">'Minutes Of Meeting'</field>
+            <field name="binding_model_id" ref="training_attendance.model_minutes"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

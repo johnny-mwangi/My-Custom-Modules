@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="it_helpdesk_kanban_view" model="ir.ui.view">
+        <field name="name">IT Helpdesk Kanban View</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" delete="0" records_draggable="0" sample="1">
+                <field name="title"/>
+                <field name="requester"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+                <field name="ticket_number"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t t-if="record.ticket_number.raw_value">
+                                        <field name="ticket_number"/>
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t t-if="record.title.raw_value">
+                                            Title:
+                                            <field name="title"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.requester.raw_value">
+                                            Requestor:
+                                            <field name="requester"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.assigned_to.raw_value">
+                                            Assigned To:
+                                            <field name="assigned_to"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.state.raw_value">
+                                            <field decoration-danger="state== 'assigned'"
+                                                   decoration-info="state== 'new'"
+                                                   decoration-muted="state== 'pending_user'"
+                                                   decoration-success="state=='closed'" name="state" widget="badge"/>
+                                        </t>
+                                    </li>
+                                    <br/>
+                                    <div class="float-right" t-if="record.priority.value == 'Not Urgent'">
+                                        <span aria-label="Status" class="fa fa-circle text-muted" role="img"
+                                              title="Status">
+                                        </span>
+                                            <t t-esc="record.priority.value"/>
+                                    </div>
+                                    <div class="float-right" t-if="record.priority.value == 'Very Urgent'">
+                                        <span aria-label="Status" class="fa fa-circle text-success" role="img"
+                                              title="Status">
+                                        </span>
+                                            <t t-esc="record.priority.value"/>
+                                    </div>
+                                    <div class="float-right" t-if="record.priority.value == 'Urgent'">
+                                        <span aria-label="Status" class="fa fa-circle text-warning" role="img"
+                                              title="Status">
+                                        </span>
+                                            <t t-esc="record.priority.value"/>
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

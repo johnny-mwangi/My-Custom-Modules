@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+import_tracking.access_import_tracking,access_import_tracking,import_tracking.model_import_tracking,base.group_user,1,1,1,0
+import_tracking.access_platform,access_platform,import_tracking.model_platform,base.group_user,1,1,1,0
+import_tracking.access_import_stage,access_import_stage,import_tracking.model_import_stage,base.group_user,1,1,1,0
+import_tracking.access_import_approval_wizard,access_import_approval_wizard,import_tracking.model_import_approval_wizard,base.group_user,1,1,1,0

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="interview_evaluation_login" model="ir.ui.view">
+        <field name="name">Interview Evaluation Login</field>
+        <field name="model">interview.login</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <center>Interview Evaluation Login</center>
+                    </h1>
+                    <group string="Login Details">
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field name="trust_pin" invisible="1"/>
+                    </group>
+                    <table>
+                        <tr>
+                            <td>
+                                <button name="login_button_interviewer" type="object" class="oe_highlight" string="Login As Interviewer/HOD"/>
+                            </td>
+                            <td>
+                                <button name="hr_login_button" type="object" class="oe_highlight" string="Log In As HR"/>
+                            </td>
+                            <td>
+                                <button name="md_login_button" type="object" class="oe_highlight" string="Log In As MD"/>
+                            </td>
+                        </tr>
+                    </table>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

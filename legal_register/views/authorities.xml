@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_legal_authorities" model="ir.actions.act_window">
+        <field name="name">Authorities</field>
+        <field name="res_model">legal.authority</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+
+    <menuitem id="legal_register_menu"
+              name="Legal Register"
+              sequence="1"
+    />
+    <menuitem id="legal_register_authorities_menu"
+              name="Authorities"
+              sequence="1"
+              parent="legal_register_menu"
+    />
+    <menuitem id="legal_register_view_authorities_menu"
+              name="Authorities"
+              action="action_legal_authorities"
+              parent="legal_register_authorities_menu"
+              sequence="15"
+    />
+    <menuitem id="legal_register_add_authorities_menu"
+              name="Add Authority"
+              action="action_add_authority_wizard"
+              parent="legal_register_authorities_menu"
+              sequence="16"
+    />
+
+
+    <record id="legal_authority_view_tree" model="ir.ui.view">
+        <field name="name">authority.view.tree</field>
+        <field name="model">legal.authority</field>
+        <field name="arch" type="xml">
+            <tree string="Authorities" create="false">
+                <field name="authority_name"/>
+                <field name="authority_name_short_name"/>
+                <field name="authority_details"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="legal_authority_view_form" model="ir.ui.view">
+        <field name="name">authority.view.form</field>
+        <field name="model">legal.authority</field>
+        <field name="arch" type="xml">
+            <form string="Authorities" create="false">
+                <header>
+                    <button string="Add Certificate" name="%(legal_register.action_add_certificate_wizard)d"
+                            type="action" class="oe_highlight"/>
+                </header>
+
+                <div class="oe_title d-flex align-items-center justify-content-between">
+
+                    <div class="mr-5">
+                        <h1>
+                            <field name="authority_name"/>
+                        </h1>
+                        <h2>
+                            <field name="authority_name_short_name"/>
+                        </h2>
+                    </div>
+                    <field name="authority_image" widget="image" class="oe_avatar mr-3 ml-3"/>
+                </div>
+                <group>
+                    <field name="authority_details"/>
+                </group>
+
+                <notebook>
+                    <page name="certificates" string="Certificates">
+                        <field name="authority_certificate_ids">
+                            <tree string="Certificates" create="false" edit="false" delete="false">
+                                <field name="certificate_name"/>
+                                <field name="relevant_act"/>
+                                <field name="last_renewal_date"/>
+                                <field name="next_renewal_date"/>
+                                <field name="renewal_frequency"/>
+                                <field name="responsibility"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="legal_authority_view_kanban" model="ir.ui.view">
+        <field name="name">authority.view.kanban</field>
+        <field name="model">legal.authority</field>
+        <field name="arch" type="xml">
+            <kanban create="false">
+                <field name="authority_name"/>
+                <field name="authority_name_short_name"/>
+                <field name="authority_details"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <field name="authority_image" widget="image" class="o_kanban_image_fill_left"/>
+                            <div class="oe_kanban_details">
+
+                                <strong class="o_kanban_record_title">
+                                    <field name="authority_name"/>
+                                </strong>
+                                <div t-if="record.authority_name_short_name.value">
+                                    <t t-esc="record.authority_name_short_name.value"/>
+                                </div>
+                                <div t-if="record.authority_details.value">
+                                    <t t-esc="record.authority_details.value"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+</odoo>

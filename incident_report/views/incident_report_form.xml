@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="incident_report_form" model="ir.ui.view">
+        <field name="name">Incident Report Form</field>
+        <field name="model">incident.report</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+                <header>
+                    <button name="action_submit_report" class="oe_highlight" type="object" string="Submit"
+                            invisible="state != 'new'"/>
+                    <button name="action_verify_report" class="oe_highlight" type="object" string="Verify Report"
+                            invisible="state != 'verification'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="incident_number" readonly="1"/>
+                        </h1>
+                    </div>
+                    <!--                Main Group-->
+                    <group>
+                        <!--                    General information-->
+                        <group string="General information">
+                            <field name="title" readonly="state != 'new'"/>
+                            <field name="type_of_engagement" readonly="state != 'new'"/>
+                            <field name="reporting_date" readonly="1"/>
+                        </group>
+                        <group string=".">
+                            <field name="incident_type" readonly="state != 'new'"/>
+                            <field name="date_of_incident" readonly="state != 'new'"/>
+                        </group>
+                        <!--                    Accident/Incident information-->
+                        <group string="Accident/Incident information">
+                            <field name="reported_by" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'new'"/>
+                            <field name="area" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'new'"/>
+                            <field name="probability_of_occurrence" readonly="state != 'new'"/>
+                            <field name="nature_of_injury" readonly="state != 'new'"/>
+                        </group>
+                        <group string=".">
+                            <field name="object" readonly="state != 'new'"/>
+                            <field name="location" readonly="state != 'new'"/>
+                            <field name="occurrence_type" readonly="state != 'new'"/>
+                            <field name="body_part" readonly="state != 'new'"/>
+                        </group>
+                        <!--                    Employee information-->
+                        <group string="Affected Person information">
+                            <field name="affected_name"
+                                   readonly="state != 'new'"/>
+                            <field name="age" readonly="state != 'new'"/>
+                            <field name="home_phone" readonly="state != 'new'"/>
+                            <field name="position" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'new'"/>
+                        </group>
+                        <group string=".">
+                            <field name="home_address" readonly="state != 'new'"/>
+                            <field name="gender" readonly="state != 'new'"/>
+                            <label for="years_worked" string="Months/Years Worked" readonly="state != 'new'"/>
+                            <div class="o_row g-0 d-flex">
+                                <div class="o_row flex-grow-0">
+                                    Year/s
+                                </div>
+                                <field name="years_worked" readonly="state != 'new'"/>
+                                <div class="o_row flex-grow-0">
+                                    Month/s
+                                </div>
+                                <field name="months_worked" readonly="state != 'new'"/>
+                            </div>
+                            <field name="supervisor_incharge" readonly="state != 'new'"/>
+                        </group>
+                        <!--                    Evaluation-->
+                        <group string="Evaluation">
+                            <field name="first_aid" readonly="state != 'new'"/>
+                            <field name="basic_cause" readonly="state != 'new'"/>
+                            <field name="basic_cause_details" readonly="state != 'new'" invisible="basic_cause == 'personal_factor'" required="basic_cause == 'job_factor'"/>
+                            <field name="basic_cause_details_personal" readonly="state != 'new'" invisible="basic_cause != 'personal_factor'" required="basic_cause == 'personal_factor'"/>
+
+                            <field name="investigated_by" readonly="state != 'new'"/>
+                        </group>
+                        <group string=".">
+                            <field name="severity" readonly="state != 'new'"/>
+                            <field name="immediate_causes" readonly="state != 'new'"/>
+                            <field name="immediate_cause_details" readonly="state != 'new'" invisible="immediate_causes == 'substandard_condition'" required="immediate_causes != 'substandard_condition'"/>
+                            <field name="immediate_cause_details_substandard" readonly="state != 'new'" invisible="immediate_causes != 'substandard_condition'" required="immediate_causes != 'substandard'"/>
+                        </group>
+                        <!--                    Analysis-->
+                        <group string="Analysis">
+                            <field name="description_of_event" readonly="state != 'new'"/>
+                            <field name="correction" readonly="state != 'new'"/>
+                            <field name="training_required" readonly="state != 'new'"/>
+                            <field name="training_topic" invisible="training_required != True"
+                                   required="training_required == True"
+                                   readonly="state != 'new'"/>
+                            <field name="hr_comments" readonly="1"/>
+                            <field name="approval_deadline" readonly="1"/>
+                            <field name="verification_time" readonly="1"/>
+                        </group>
+                        <group string=".">
+                            <field name="root_cause" readonly="state != 'new'"/>
+                            <field name="corrective_action" readonly="state != 'new'"/>
+                            <field name="attachment" readonly="state != 'new'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="incident_report_tree_view" model="ir.ui.view">
+        <field name="name">Incident Report Tree View</field>
+        <field name="model">incident.report</field>
+        <field name="arch" type="xml">
+            <tree delete="false">
+                <field name="incident_number"/>
+                <field name="type_of_engagement"/>
+                <field name="reporting_date"/>
+                <field name="incident_type"/>
+                <field name="date_of_incident"/>
+                <field name="reported_by"/>
+                <field name="area"/>
+                <field name="probability_of_occurrence"/>
+                <field name="nature_of_injury"/>
+                <field name="object"/>
+                <field name="location"/>
+                <field name="occurrence_type"/>
+                <field name="body_part"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="incident_report_verification_form" model="ir.ui.view">
+        <field name="name">Incident Verification Form</field>
+        <field name="model">incident.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_report" type="object" string="Verify Report" class="oe_highlight"/>
+                        <button name="action_decline_report" type="object" string="Reject" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

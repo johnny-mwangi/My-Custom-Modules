@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Logs View-->
+    <record id="log_entries" model="ir.ui.view">
+        <field name="name">Logs Entry</field>
+        <field name="model">activity.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" edit="0">
+                <field name="dnd_number"/>
+                <field name="deadline"/>
+                <field name="submit_time"/>
+                <field name="new_delay_time"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+            </tree></field>
+    </record>
+    <record id="drawing_form" model="ir.ui.view">
+        <field name="name">Drawing Upload</field>
+        <field name="model">drawing.pdf</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="parent_dnd" invisible="1"/>
+                        <field name="drawing"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_drawing" string="Submit" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+</odoo>

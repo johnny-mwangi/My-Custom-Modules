@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.hr.fleet</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="90"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block" data-string="N-Kula" id="n_kula_pro" string="N-Kula" data-key="N-kula">
+                        <h2>Lunch Balance &amp; Deduction Management</h2>
+                        <div class="row mt16 o_settings_container" id="end_contract_setting">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane"/>
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Amount adjustment</span>
+                                    <div class="text-muted content-group mt16">
+                                        <span>Amount deducted per meal </span>
+                                        <field name="cost_per_meal" class="text-center oe_inline" />
+                                    </div><br></br>
+                                    <div class="text-muted content-group mt16">
+                                        <span>   Monthly Renewal Amount</span>
+                                        <field name="load_monthly" class="text-center oe_inline" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="n_kula_configuration_settings" model="ir.actions.act_window">
+            <field name="name">Settings Ammounts</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module' : 'n-kula', 'bin_size': False}</field>
+        </record>
+
+<!--        <menuitem id="n_kula_setting_menu" name="Deduction &amp; Adjustment"-->
+<!--            parent="n-kula.n_kula_configuration" sequence="2" action="n_kula_configuration_settings"/>-->
+    </data>
+</odoo>

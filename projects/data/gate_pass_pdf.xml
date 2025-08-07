@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="gate_pass_for_project_materials_tools">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <h3>
+                                            <center>Material/Tools Gate Pass</center>
+                                        </h3>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="width: 90%">
+                                <tr>
+                                    <td><b>Request Number:</b></td>
+                                    <td>
+                                        <t t-esc="doc.name"/>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td><b>Request Date</b></td>
+                                    <td>
+                                        <t t-esc="doc.scheduled_date"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="width: 90%">
+                                <tr>
+                                    <th style="border: 1px solid #000;">S-No</th>
+                                    <th style="border: 1px solid #000;">Product</th>
+                                    <th style="border: 1px solid #000;">Description</th>
+                                    <th style="border: 1px solid #000;">Quantity</th>
+                                </tr>
+                                <t t-set="serial_number" t-value="1"/>
+                                <t t-foreach="doc.move_ids_without_package" t-as="item">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="serial_number"/>
+                                            <t t-set="serial_number" t-value="serial_number + 1"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product_id.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product_id.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product_uom_qty"/>
+                                        </td>
+                                    </tr>
+
+                                </t>
+                            </table>
+                            <div class="offset-8">
+                                <table class="table table-sm;page-break-inside: avoid;">
+                                    <tr class="" style="">
+                                        <td>
+                                            <t t-if="doc.digital_signature">
+                                                <img t-att-src="image_data_uri(doc.digital_signature)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Store Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-black o_subtotal" style="">
+                                        <td>
+                                            <t t-if="doc.second_sign">
+                                                <img t-att-src="image_data_uri(doc.second_sign)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Receiver Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="material_or_tools_gate_pass" model="ir.actions.report">
+            <field name="name">Material/Tools Gate Pass</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">projects.gate_pass_for_project_materials_tools</field>
+            <field name="report_file">projects.gate_pass_for_project_materials_tools</field>
+            <field name="print_report_name">'Material/Tools Gate Pass'</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="binding_type">report</field>
+        </record>
+        <record id="issuing_material_and_tools_email" model="mail.template">
+            <field name="name">Project Material Or Tools Email</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="report_template_ids" eval="[(6, 0, [ref('projects.material_or_tools_gate_pass')])]"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

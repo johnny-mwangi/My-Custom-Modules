@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="asset_analysis" model="ir.ui.view">
+        <field name="name">Analysis</field>
+        <field name="model">asset.item</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="purchase_date" type="row"/>
+                <field name="name" type="col"/>
+            </graph>
+        </field>
+    </record>
+    <record id="asset_preventive_analysis" model="ir.ui.view">
+        <field name="name">preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="done_state" type="col"/>
+                <field name="serial_number" type="row"/>
+            </graph>
+        </field>
+    </record>
+
+</odoo>

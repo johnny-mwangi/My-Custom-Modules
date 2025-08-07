@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="picking_transport_info_form_view" model="ir.ui.view">
+            <field name="name">picking.transport.info.form.view</field>
+            <field name="model">picking.transport.info</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button class="btn-primary" invisible="state not in ['draft']" name="picking_hold" string="Halt" type="object"/>
+                        <button class="btn-primary" invisible="state not in ['draft','halt']" name="picking_done" string="Done" type="object"/>
+                        <button invisible="state not in ['draft','halt']" name="picking_cancel" string="Cancel" type="object"/>
+                        <button class="btn-primary" invisible="state not in ['cancel']" name="picking_reschedule" string="Reschedule" type="object"/>
+                        <field name="state" statusbar_visible="draft,halt,done" string="confirm" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name"/>
+                                    <br/>
+                                </h1>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="transporter_id" readonly="state not in ['draft']"/>
+                                <field name="saleorder_id" readonly="state not in ['draft']"/>
+                                <field name="delivery_id" readonly="state not in ['draft']"/>
+                                <field name="vehicle_id" readonly="state not in ['draft']"/>
+                                <field name="vehicle_driver" readonly="state not in ['draft']"/>
+                                <field name="user_id" readonly="state not in ['draft']"/>
+                            </group>
+                            <group>
+                                <field name="transport_date" readonly="state not in ['draft']"/>
+                                <field name="destination_id" readonly="state not in ['draft']"/>
+                                <field name="no_of_parcel" readonly="state not in ['draft']"/>
+                                <field name="lr_number" readonly="state not in ['draft']"/>
+                                <field name="company_id" readonly="state not in ['draft']"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="delivery info" string="Delivery Info">
+                                <group>
+                                    <group>
+                                        <field name="carrier_id" readonly="state not in ['draft']"/>
+                                        <field name="carrier_tracking_ref" readonly="state not in ['draft']"/>
+                                        <label for="weight" readonly="state not in ['draft']" string="Weight"/>
+                                        <div>
+                                            <field name="weight"/>
+                                            <field name="weight_uom_id" nolabel="1" readonly="state not in ['draft']"/>
+                                        </div>
+                                    </group>
+                                    <group>
+                                        <field name="shipping_weight" readonly="state not in ['draft']"/>
+                                        <field name="number_of_packages" readonly="state not in ['draft']"/>
+                                    </group>
+                                </group>
+                                <field class="oe_inline" name="note" placeholder="Notes ..."/>
+                            </page>
+                            <page string="Transport Routes">
+                                <field name="picking_route_ids" nolabel="1">
+                                    <tree editable="True">
+                                        <field name="source_location"/>
+                                        <field name="destination_location"/>
+                                        <field name="distance"/>
+                                        <field name="hour" widget="float_time"/>
+                                        <field name="start_time"/>
+                                        <field name="end_time"/>
+                                        <field name="status"/>
+                                        <field name="note"/>
+                                        <field name="gps_tracking"/>
+                                    </tree></field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form></field>
+        </record>
+        <record id="picking_transport_info_tree_view" model="ir.ui.view">
+            <field name="name">picking.transport.info.tree</field>
+            <field name="model">picking.transport.info</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="saleorder_id"/>
+                    <field name="delivery_id"/>
+                    <field name="transporter_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="vehicle_driver"/>
+                    <field name="transport_date"/>
+                    <field name="destination_id"/>
+                    <field name="user_id"/>
+                    <field name="company_id"/>
+                    <field name="lr_number"/>
+                    <field name="state"/>
+                </tree></field>
+        </record>
+        <record id="picking_transport_info_search_view" model="ir.ui.view">
+            <field name="name">picking.transport.info.search</field>
+            <field name="model">picking.transport.info</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="customer_id"/>
+                    <field name="state"/>
+                    <field name="saleorder_id"/>
+                    <field name="delivery_id"/>
+                    <field name="transporter_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="vehicle_driver"/>
+                    <field name="transport_date"/>
+                    <field name="destination_id"/>
+                    <field name="user_id"/>
+                    <field name="company_id"/>
+                    <field name="lr_number"/>
+                    <group expand="0" string="Group By">
+                        <filter context="{'group_by':'customer_id'}" name="Customer"/>
+                        <filter context="{'group_by':'state'}" name="State"/>
+                        <filter context="{'group_by':'saleorder_id'}" name="Sale"/>
+                        <filter context="{'group_by':'delivery_id'}" name="Delivery"/>
+                        <filter context="{'group_by':'transporter_id'}" name="Transporter"/>
+                        <filter context="{'group_by':'transport_date'}" name="Date"/>
+                        <filter context="{'group_by':'user_id'}" name="Responsible user"/>
+                        <filter context="{'group_by':'company_id'}" name="Company"/>
+                        <filter context="{'group_by':'destination_id'}" name="Destination"/>
+                        <filter context="{'group_by':'lr_number'}" name="LR Number"/>
+                    </group>
+                </search></field>
+        </record>
+        <record id="action_picking_transport_info" model="ir.actions.act_window">
+            <field name="name">Picking Transport Entry</field>
+            <field name="res_model">picking.transport.info</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_picking_transport" name="Picking Transport Entry" parent="menu_transport"/>
+        <menuitem action="action_picking_transport_info" id="menu_picking_transport_info" name="Picking Transport Entry" parent="menu_picking_transport"/>
+        <menuitem id="menu_picking_transport_inventory" name="Picking Transport Entry" parent="stock.menu_stock_root"/>
+        <menuitem action="action_picking_transport_info" id="menu_picking_transport_inventory_child" name="Picking Transport Entry" parent="menu_picking_transport_inventory"/>
+    </data>
+</odoo>

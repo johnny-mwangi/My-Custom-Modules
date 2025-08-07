@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="certificate_requirements_view_form" model="ir.ui.view">
+        <field name="name">certificate.requirements.view.form</field>
+        <field name="model">legal.certificate.requirements</field>
+        <field name="arch" type="xml">
+            <form string="Manage certificate requirements" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <field name="certificate_name" options="{'no_open':True, 'no_create':True}"/>
+                        <field name="requirement"/>
+                        <field name="requirement_details"/>
+                        <field name="requirement_status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

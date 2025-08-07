@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem
+                id="hr_menu_contract"
+                name="Skills Matrix"
+                action="skills_matrix.employee_to_train"
+                parent="hr.menu_hr_employee_payroll"
+                sequence="6"/>
+
+    </data>
+
+</odoo>

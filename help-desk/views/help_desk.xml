@@ -1,0 +1,96 @@
+<odoo>
+
+    <record id="view_helpdesk_ticket_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_submit" string="submit" type="object" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_assign" class="btn-secondary" type="object" string="Grab Ticket"
+                            invisible="state != 'p_assign'"/>
+                    <button name="start_request" class="btn-secondary" type="object" string="Start"
+                            invisible="state!= 'assigned'"/>
+                    <button name="action_root_cause" class="btn-secondary" type="object" string="Root Cause"
+                            invisible="state!= 'root_cause'"/>
+                    <button name="action_corrective_action" class="btn-secondary" type="object"
+                            string="Corrective Action" invisible="state!= 'corrective'"/>
+                    <button name="action_pending_user" class="btn-secondary" type="object" string="User Approval"
+                            invisible="state!= 'pending_user'"/>
+                    <button name="action_hod_verification" class="btn-secondary" type="object" string="Hod Verification"
+                            invisible="state!= 'hod_verification'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="need_a_hand" class="oe_stat_button" icon="fa-undo"
+                        invisible="state in ['new', 'p_assign', 'hod_verification', 'closed']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                   Re Assign
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget bg_color="bg-success" invisible="state != 'closed'" name="web_ribbon" title="Resolved"/>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="ticket_number"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="requester" readonly="state != 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="case_category" widget="selection" readonly="state != 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="case_sub_category" readonly="state != 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="priority" readonly="state != 'new'"/>
+                            <field name="description" readonly="state != 'new'"/>
+                            <field name="request_date" readonly="1"/>
+                            <field name="deadline" readonly="1"/>
+                            <field name="assigned_to" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="root_cause" readonly="1"/>
+                            <field name="immediate_action" readonly="1"/>
+                            <field name="corrective_action" readonly="1"/>
+                            <field name="user_comments" readonly="1"/>
+                            <field name="hdo_approval_time" readonly="1"/>
+                            <field name="hod_verification" readonly="1"/>
+                            <field name="Ticket_type" string="Ticket Type" size="50"/>
+                            <field name="time_taken" readonly="1"/>
+                            <field name="rating" widget="priority"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <!-- <footer/> removed since it's duplicated and causing the issue -->
+                    </footer>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_tree" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.tree</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="ticket_number"/>
+                <field name="requester"/>
+                <field name="case_category"/>
+                <field name="case_sub_category"/>
+                <field name="priority"/>
+                <field name="Ticket_type"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

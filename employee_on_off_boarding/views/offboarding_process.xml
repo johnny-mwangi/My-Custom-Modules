@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="off_boarding_wizard" model="ir.ui.view">
+        <field name="name">Employee Off Boarding</field>
+        <field name="model">start.off_boarding</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="off_boarding_type"/>
+                        <field name="dep_to_clear" widget="many2many_tags"
+                               options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <footer>
+                        <button name="action_start_off_boarding" type="object" class="oe_highlight" string="Continue"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="off_boarding_form_view" model="ir.ui.view">
+        <field name="name">EMPLOYEE EXIT CLEARANCE FORM</field>
+        <field name="model">exit.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="complete_off_boarding" string="Complete Clearance" type="object" class="oe_highlight"
+                            invisible="state != 'new'"/>
+                </header>
+                <group>
+                    <field name="employee_id" readonly="1"/>
+                    <field name="id_number" readonly="state != 'new'"/>
+                    <field name="designation" readonly="1"/>
+                    <field name="state" invisible="1"/>
+                </group>
+                <p>
+                    Obtain clearance and authorized signature from the following departments Department Authorized:
+                </p>
+                <field name="clearance_ids" readonly="state != 'new'">
+                    <tree editable="bottom" create="0" delete="0" class="custom-tree-view">
+                        <field name="department" readonly="1"/>
+                        <field name="details" readonly="1"/>
+                        <field name="department_representative" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="date_signed"/>
+                        <field name="signature_field" widget="signature"/>
+                    </tree>
+                </field>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="ppe_admins" model="ir.ui.view">
+        <field name="name">PPE ADMINS</field>
+        <field name="model">ppe.admins</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="admin_name"/>
+                <field name="granted_by"/>
+                <field name="access_date"/>
+            </tree>
+        </field>
+     </record>
+</odoo>

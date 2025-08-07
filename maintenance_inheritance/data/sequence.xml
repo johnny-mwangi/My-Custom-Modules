@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="maintenance_sequence" model="ir.sequence">
+            <field name="name">Maintenance Sequence</field>
+            <field name="code">maintenance.sequence</field>
+            <field name="prefix">CMT-</field>
+            <field name="padding">3</field>
+        </record>
+        <record id="preventive_maintenance_sequence" model="ir.sequence">
+            <field name="name">Maintenance Sequence</field>
+            <field name="code">preventive.maintenance.sequence</field>
+            <field name="prefix">PMT-</field>
+            <field name="padding">3</field>
+        </record>
+    </data>
+</odoo>

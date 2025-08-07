@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="visitor_gatepass_view_tree" model="ir.ui.view">
+        <field name="name">visitor.gatepass.tree</field>
+        <field name="model">visitor.gatepass</field>
+        <field name="arch" type="xml">
+            <tree delete="false" edit="false">
+                <field name="pass_number"/>
+                <field name="visitor_name"/>
+                <field name="visitor_id_number"/>
+                <field name="visitor_phone_number"/>
+                <field name="visitor_vehicle_number"/>
+                <field name="visitor_company"/>
+                <field name="visitor_type"/>
+                <field name="visiting_company"/>
+                <field name="person_to_see"/>
+                <field name="purpose"/>
+                <field name="status"/>
+                <field name="time_in"/>
+                <field name="time_out"/>
+                <field name="visitor_stay_duration"/>
+            </tree>
+        </field>
+    </record>
+    <record id="visitor_gatepass_view_search" model="ir.ui.view">
+        <field name="name">visitor.gatepass.search</field>
+        <field name="model">visitor.gatepass</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter domain="[('status', '=', 'in')]" name="currently_in" string="Currently In"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+
+    <record id="visitor_gatepass_view_kanban" model="ir.ui.view">
+        <field name="name">Visitor Gatepass Kanban</field>
+        <field name="model">visitor.gatepass</field>
+        <field name="arch" type="xml">
+            <kanban create="1" delete="0">
+                <field name="pass_number"/>
+                <field name="visitor_name"/>
+                <field name="visitor_id_number"/>
+                <field name="visitor_phone_number"/>
+                <field name="visitor_vehicle_number"/>
+                <field name="visitor_company"/>
+                <field name="visitor_type"/>
+                <field name="visiting_company"/>
+                <field name="person_to_see"/>
+                <field name="purpose"/>
+                <field name="status"/>
+                <field name="time_in"/>
+                <field name="time_out"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t t-if="record.pass_number.raw_value">
+                                        <field name="pass_number"/>
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t t-if="record.visitor_name.raw_value">
+                                            Visitor Name:
+                                            <field name="visitor_name"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.visitor_id_number.raw_value">
+                                            ID Number:
+                                            <field name="visitor_id_number"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.visitor_phone_number.raw_value">
+                                            Phone Number:
+                                            <field name="visitor_phone_number"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.visitor_company.raw_value">
+                                            Company:
+                                            <field name="visitor_company"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.visiting_company.raw_value">
+                                            Visiting Company:
+                                            <field name="visiting_company"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.person_to_see.raw_value">
+                                            Person to See:
+                                            <field name="person_to_see"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.purpose.raw_value">
+                                            Purpose:
+                                            <field name="purpose"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.status.raw_value">
+                                            Status:
+                                            <field name="status"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.time_in.raw_value">
+                                            Time In:
+                                            <field name="time_in"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.time_out.raw_value">
+                                            Time Out:
+                                            <field name="time_out"/>
+                                        </t>
+                                    </li>
+                                </ul>
+                                <div class="o_kanban_buttons">
+                                    <button class="btn btn-primary o_kanban_in"
+                                            invisible="status in ['in', 'out']"
+                                            name="action_set_in"
+                                            type="object">
+                                        <span>In</span>
+                                    </button>
+                                    <button class="btn btn-primary o_kanban_out"
+                                            invisible="status in ['out', 'draft']"
+                                            name="action_set_out"
+                                            type="object">
+                                        <span>Out</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="visitor_gatepass_view_form" model="ir.ui.view">
+        <field name="name">visitor.gatepass.form</field>
+        <field name="model">visitor.gatepass</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <header>
+                    <button name="action_set_in" type="object" class="btn-primary" string="In"
+                            invisible="status in ['in', 'out']"/>
+                </header>
+                <header>
+                    <button name="action_set_out" type="object" class="btn-primary" string="Out"
+                            invisible="status in ['out', 'draft']"/>
+                </header>
+                <group>
+                    <group>
+                        <field name="pass_number" readonly="True"/>
+                        <field name="visitor_name" required="True" readonly="status in ['out']"/>
+                        <field name="visitor_id_number" readonly="status in ['out']"/>
+                        <field name="visitor_phone_number" readonly="status in ['out']"/>
+                        <field name="visitor_company" readonly="status in ['out']"/>
+                        <field name="visitor_vehicle_number" readonly="status in ['out']"/>
+                        <field name="visitor_type" readonly="status in ['out']"/>
+                    </group>
+                    <group>
+                        <field name="visiting_company" readonly="status in ['out']"/>
+                        <field name="person_to_see" options="{'no_create': True, 'no_open': True}"
+                               readonly="status in ['out']"/>
+                        <field name="purpose" readonly="status in ['out']"/>
+                        <field name="time_in" readonly="True"/>
+                        <field name="time_out" readonly="True"/>
+                        <field name="visitor_stay_duration" readonly="True"/>
+                        <field invisible="1" name="status"/>
+                        <field invisible="1" name="view_more"/>
+                    </group>
+                </group>
+
+                <br/>
+                            <p>
+                                Welcome to Nationwide Electrical Industries Limited. Your safety is our top priority.
+                                Please read the following guidelines carefully before entering our facility:
+                                <button name="see_more_details" type="object" string="Read more"/>
+                            </p>
+                            <p invisible="view_more != 'yes'">
+                                <b>Personal Protective Equipment (PPE):</b><br/> You will be required to wear appropriate PPE
+                                based on the areas you visit. Ensure that you comply with PPE requirements at all times.<br/>
+                                <b>Emergency Procedures:</b><br/> Familiarize yourself with the location of emergency exits, fire
+                                extinguishers and fire assembly point.<br/>
+                                <b>Restricted Areas:</b><br/> Access to certain areas of the facility is restricted. Do not enter
+                                areas with the restricted signage unless accompanied by an authorized company
+                                representative.<br/>
+                                <b>Hazard Awareness:</b><br/> Be aware of your surroundings. Watch out for moving machinery,
+                                forklifts, and other potential hazards. Follow all posted signs and warnings.<br/>
+                                <b>Reporting Incidents:</b><br/> Immediately report any accidents, injuries, or unsafe conditions
+                                to the nearest company representative.
+                            </p>
+                            <p>
+                                By checking the box below, you acknowledge that you have read, understood, and agree to comply with the above safety guidelines during your visit.
+                            </p><br/>
+                            <table>
+                                <tr>
+                                    <td><field name="agree" nolabel="1"/></td>
+                                    <td><p>I have read and agreed to the safety guidelines.</p></td>
+                                </tr>
+                            </table>
+
+            </form>
+        </field>
+    </record>
+</odoo>

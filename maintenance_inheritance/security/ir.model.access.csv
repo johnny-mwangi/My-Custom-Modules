@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+maintenance_inheritance.access_maintenance_assign,access_maintenance_assign,model_maintenance_assign,base.group_user,1,1,1,1
+maintenance_inheritance.access_check_asset,access_check_asset,model_check_asset,base.group_user,1,1,1,1
+maintenance_inheritance.access_frequency_model,access_frequency_model,model_frequency_model,base.group_user,1,1,1,1
+maintenance_inheritance.access_assessment_questions,access_assessment_questions,model_assessment_questions,base.group_user,1,1,1,1
+maintenance_inheritance.access_spare_store,access_spare_store,model_spare_store,base.group_user,1,1,1,1
+maintenance_inheritance.access_delay_reason,access_delay_reason,model_delay_reason,base.group_user,1,1,1,1
+maintenance_inheritance.access_add_line,access_add_line,model_add_line,base.group_user,1,1,1,1

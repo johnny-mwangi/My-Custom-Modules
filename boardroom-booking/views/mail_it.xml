@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_it_notice" model="mail.template">
+            <field name="name">IT Team</field>
+            <field name="model_id" ref="boardroom-booking.model_boardroom_booking"/>
+            <field name="email_from">info@neiltd.com</field>
+            <field name="email_to">info@neiltd.com ; marketing@neiltd.com</field>
+            <field name="subject">Meeting Equipment Request</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 11px">
+                        To Nationwide IT Team,
+                        <br></br>
+                        Kindly note that a boardroom booking request, raised by ${object.Requester.name}, for meeting starting at
+                        ${object.From} to ${object.To}, has been approved. The meeting will require the use of a
+                        projector and speakers.<br></br>
+                        Please make the necessary arrangements to provide the equipment.
+                        <br></br>
+                        Regards,<br></br>
+                        Nationwide HR.
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

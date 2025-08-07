@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+Vendor_complaint.access_vendor_complaint,access_vendor_complaint,Vendor_complaint.model_vendor_complaint,base.group_user,1,1,1,1
+Vendor_complaint.access_search_product,access_search_product,Vendor_complaint.model_search_product,base.group_user,1,1,1,1

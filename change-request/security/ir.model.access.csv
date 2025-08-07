@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+change-request.access_change_request,access_change_request,model_change_request,base.group_user,1,1,1,1
+change-request.access_create_document,access_create_document,model_create_document,base.group_user,1,1,1,1
+change-request.access_change_comments,access_change_comments,model_change_comments,base.group_user,1,1,1,1
+change-request.access_change_history,access_change_history,model_change_history,base.group_user,1,1,1,1
+change-request.access_qms,access_qms,model_qms,base.group_user,1,1,1,1

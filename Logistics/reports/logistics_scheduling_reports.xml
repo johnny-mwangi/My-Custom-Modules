@@ -1,0 +1,125 @@
+<odoo>
+    <template id="Logistics.logistics_scheduling_reports">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; padding: 20px;">
+                        <div class="text-center">
+                            <h1 style="font-size: 24px; color: #333;">Logistics Scheduling Report</h1>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; text-align: center; margin-top: 20px;">
+
+                            <tr>
+                                <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">Vehicle
+                                </th>
+                                <td style="padding: 10px; border: 1px solid #ccc;">
+                                    <span t-field="o.vehicles_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <tr>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">
+                                        Driver/Passengers
+                                    </th>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <ul style="list-style: none; margin: 0; padding-left: 20px;">
+                                            <t t-foreach="o.driver" t-as="employee">
+                                                <li style="margin-bottom: 5px;">
+                                                    <span t-field="employee.name"/>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+
+                                <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">Projected
+                                    Date
+                                </th>
+                                <td style="padding: 10px; border: 1px solid #ccc;">
+                                    <span t-field="o.projected_date"/>
+                                </td>
+                            </tr>
+                            <!--                            <tr t-if="o.status == 'completed'">-->
+                            <!--                                <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">Dispatch-->
+                            <!--                                    Date-->
+                            <!--                                </th>-->
+                            <!--                                <td style="padding: 10px; border: 1px solid #ccc;">-->
+                            <!--                                    <span t-field="o.dispatch_date"/>-->
+                            <!--                                </td>-->
+                            <!--                            </tr>-->
+                            <tr>
+                                <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">
+                                    Locations
+                                </th>
+                                <td style="padding: 10px; border: 1px solid #ccc;">
+                                    <ul style="list-style: none; margin: 0; padding-left: 20px;">
+                                        <t t-foreach="o.location_id" t-as="location">
+                                            <li style="margin-bottom: 5px;">
+                                                <span t-field="location.route"/>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <!-- Add more rows with similar styling here -->
+
+
+                        </table>
+
+                        <div style="text-align: center;"> <!-- Center-align the header -->
+                            <h2 style="font-size: 20px; color: #333; margin: 20px 0;">Logistics Requests</h2>
+                        </div>
+
+
+                        <table style="width: 100%; border-collapse: collapse;text-align: center; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">
+                                        Requestor
+                                    </th>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">Item
+                                        Name
+                                    </th>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">Due
+                                        Date
+                                    </th>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">
+                                        Package
+                                        Size
+                                    </th>
+                                    <th style="padding: 10px; background-color: #f5f5f5; border: 1px solid #ccc;">
+                                        Location
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.logistics_requests_id" t-as="request">
+                                    <tr>
+                                        <td style="padding: 10px; border: 1px solid #ccc;">
+                                            <t t-esc="request.requestor.name"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ccc;">
+                                            <t t-esc="request.item_name.name"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ccc;">
+                                            <t t-esc="request.due_date"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ccc;">
+                                            <t t-esc="request.package_size"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ccc;">
+                                            <t t-esc="request.location_id.route"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_hr" model="mail.template">
+            <field name="name">Petty cash Emails</field>
+            <field name="model_id" ref="internal-expense-request.model_petty_cash"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

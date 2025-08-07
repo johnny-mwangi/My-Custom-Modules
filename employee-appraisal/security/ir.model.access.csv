@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+employee-appraisal.access_login,access_login,model_login,base.group_user,1,1,1,1
+employee-appraisal.access_appraisal,access_appraisal,model_appraisal,base.group_user,1,1,1,1
+employee-appraisal.access_probation,access_probation,model_probation,base.group_user,1,1,1,1
+employee-appraisal.access_employee_probation,access_employee_probation,model_employee_probation,base.group_user,1,1,1,1
+employee-appraisal.access_login_probation,access_login_probation,model_login_probation,base.group_user,1,1,1,1
+employee-appraisal.access_appraisal_history,access_appraisal_history,model_appraisal_history,base.group_user,1,1,1,1
+employee-appraisal.access_extend_probation,access_extend_probation,model_extend_probation,base.group_user,1,1,1,1

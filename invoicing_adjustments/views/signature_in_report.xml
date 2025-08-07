@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Signature print in invoice/bill report -->
+        <template id="adding_nps_signatures" inherit_id="account.report_invoice_document">
+            <xpath expr="//div[hasclass('page')]" position="inside">
+                <t t-if="o.company_id.id == 1">
+                    <t t-if="o.top_approval">
+                        <t t-if="o.finance_approval">
+                            <div class="offset-8">
+                                <table cstyle="float:right;">
+                                    <tr>
+                                        <td>
+                                            <t t-if="o.top_approval">
+                                            <img t-att-src="image_data_uri(o.top_approval)" style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                            <strong>HOD Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <t t-if="o.finance_approval">
+                                            <img t-att-src="image_data_uri(o.finance_approval)" style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                            <strong>Finance Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

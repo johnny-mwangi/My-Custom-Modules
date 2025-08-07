@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnd_inputs" model="ir.ui.view">
+        <field name="name">View Parameters</field>
+        <field name="model">dnd.inputs</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <group>
+                        <field name="parent_dnd"/>
+                        <field name="dnd_priority"/>
+                        <field name="estimated_costing" invisible="require_comp_budget != True"/>
+                        <field invisible="1" name="require_comp_budget"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <h3>
+                        <center>
+                            Inputs
+                        </center>
+                    </h3>
+                    <field name="input_ids" readonly="state != 'new'">
+                        <tree editable="bottom">
+                            <field name="parameter_name"/>
+                            <field invisible="met == 'no'" name="met"/>
+                            <button class="oe_highlight" invisible="met == 'yes'" name="mark_as_met" string="Met"
+                                    type="object"/>
+                            <field optional="hide" name="status"/>
+                        </tree>
+                    </field>
+                    <table>
+                        <tr>
+                            <td>
+                                <button class="oe_highlight" invisible="state != 'new'" name="action_request_for_inputs"
+                                        string="Request For Inputs" type="object"/>
+                            </td>
+                            <td>
+                                <button class="oe_highlight" invisible="state != 'new'" name="action_escalation_request"
+                                        string="Extension Request" type="object"/>
+                            </td>
+                            <td>
+                                <button class="oe_highlight" invisible="state != 'new'" name="next" string="Submit DND Inputs"
+                                        type="object"/>
+                            </td>
+                        </tr>
+                    </table>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+<!--    # Three d model verification-->
+    <record id="three_d_model_verification" model="ir.ui.view">
+        <field name="name">3 D Model Verification</field>
+        <field name="model">dnd.inputs</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <group>
+                        <field name="parent_dnd"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <field name="input_ids" readonly="state != 'new'">
+                        <tree editable="bottom">
+                            <field name="parameter_name"/>
+                            <field invisible="met == 'no'" name="met"/>
+                            <button class="oe_highlight" invisible="met == 'yes'" name="mark_as_met" string="Met"
+                                    type="object"/>
+                        </tree>
+                    </field>
+                    <button class="oe_highlight" name="action_confirm_verification"
+                                        string="Confirm Verification" type="object"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="more_sales_input_request" model="ir.ui.view">
+        <field name="name">Inputs Request</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="input_remarks"/>
+                </group>
+                <footer>
+                    <button name="action_input_request" string="Send Request" class="oe_highlight" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="more_sales_input_request_with_delay" model="ir.ui.view">
+        <field name="name">Inputs Request</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="input_remarks"/>
+                    <field name="delay_reason"/>
+                </group>
+                <footer>
+                    <button name="action_input_request" string="Send Request" class="oe_highlight" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="escalation_date_request" model="ir.ui.view">
+        <field name="name">Escalation Request</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="escalation_remarks"/>
+                    <field name="escalation_time_request"/>
+                </group>
+                <footer>
+                    <button name="action_submit_escalation_request" string="Send Request" class="oe_highlight" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="approve_escalation_request" model="ir.ui.view">
+        <field name="name">Approve/Reject Escalation Request</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="escalation_comments"/>
+                </group>
+                <footer>
+                    <button name="approve_escalation_request" string="Approve Request" class="oe_highlight" type="object"/>
+                    <button name="reject_escalation_request" string="Reject Request" class="btn-danger" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+<!--    Approving Budgetary Costing-->
+    <record id="approve_budgetary_costing" model="ir.ui.view">
+        <field name="name">Approve/Reject Budgetary Costing</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="budget_costing" readonly="1"/>
+                    <field name="budget_approval_comments"/>
+                </group>
+                <footer>
+                    <button name="action_approve_budget" string="Approve Budgetary Costing" class="oe_highlight" type="object"/>
+                    <button name="action_reject_budget" string="Reject Budgetary Costing" class="btn-danger" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+<!--    Client Budgetary Approval-->
+    <record id="client_approve_budgetary_costing" model="ir.ui.view">
+        <field name="name">Approve/Reject Budgetary Costing</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <group>
+                    <field name="budget_approval_comments"/>
+                    <field name="budget_attachment"/>
+                </group>
+                <footer>
+                    <button name="action_client_approve_budget" string="Approve Budgetary Costing" class="oe_highlight" type="object"/>
+                    <button name="action_client_reject_budget" string="Reject Budgetary Costing" class="btn-danger" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

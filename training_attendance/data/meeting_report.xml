@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="meeting_attendance_final_report">
+            <t t-call="web.html_container">
+
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <span>
+                                            <div style="position: absolute; top: 5; right: 0;">
+                                                <p>
+                                                    DOCUMENT NUMBER: NEI/HR/FRM/10
+                                                    <br/>
+                                                    REVISION STATUS:02
+                                                    <br/>
+                                                    ISSUE DATE:14/06/2021
+                                                    <br/>
+                                                </p>
+                                            </div>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <h2>
+                                            <center>MEETING ATTENDANCE SHEET</center>
+                                        </h2>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Time of Meeting</th>
+                                    <th style="border: 1px solid #000;">Place of Meeting</th>
+                                    <th style="border: 1px solid #000;">Hours</th>
+                                    <th style="border: 1px solid #000;">Subject</th>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.start_time"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.place.place"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.hours"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.subject"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br>
+                                <br></br>
+                            </br>
+                            <h3>
+                                <center>LIST OF PARTICIPANTS</center>
+                            </h3>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">S.N</th>
+                                    <th style="border: 1px solid #000;">Name</th>
+                                    <th style="border: 1px solid #000;">Department</th>
+                                    <th style="border: 1px solid #000;">Designation</th>
+                                    <th style="border: 1px solid #000;">Signature</th>
+                                </tr>
+                                <t t-set="serial_number" t-value="1"/>
+                                <t t-foreach="doc.signed_trainee" t-as="sign_item">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="serial_number"/>
+                                            <t t-set="serial_number" t-value="serial_number + 1"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="sign_item.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="sign_item.department"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="sign_item.designation"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <!--                                            <img t-att-src="'data:image/png;base64,%s' % to_text(sign_item.signature)"-->
+                                            <!--                                                 style="max-height: 4cm; max-width: 5cm;"/>-->
+                                            <!--                                            <img t-att-src="image_data_uri(sign_item.signature)" style="max-height: 4cm; width: 5cm;" alt="signature"/>-->
+                                            <div t-if="sign_item.signature" t-field="sign_item.signature"
+                                                 t-options="{'widget': 'image', 'width': 200, 'height': 90, 'img_style': 'max-height:50pt;max-width:50%;', 'img_align': 'center'}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="meeting_attendance_report" model="ir.actions.report">
+            <field name="name">Meeting Attendance Report</field>
+            <field name="model">training.attendance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">training_attendance.meeting_attendance_final_report</field>
+            <field name="report_file">training_attendance.meeting_attendance_final_report</field>
+            <field name="print_report_name">'Training/Meeting Attendance Rep'</field>
+            <field name="binding_model_id" ref="training_attendance.model_training_attendance"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

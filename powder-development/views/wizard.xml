@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Sample Request form-->
+    <record id="start_sample_development" model="ir.ui.view">
+        <field name="name">Powder Sample Development Requests Start Wizard</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_name"/>
+                    </group>
+                    <footer>
+                        <button name="action_start" string="Confirm Start" type="object" class="oe_highlight"/>
+                        <button name="action_decline" string="Eliminate Request" type="object" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="adjust_product_details" model="ir.ui.view">
+        <field name="name">Powder Sample Development Requests Start Wizard</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_name"/>
+                        <field name="suggested_ref"/>
+                    </group>
+                    <footer>
+                        <button name="action_adjust" string="Apply" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="product_reference_form_id" model="ir.ui.view">
+        <field name="name">Powder Reference Number</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_reference"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_code" string="Confirm Code" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="eliminate_sample_development" model="ir.ui.view">
+        <field name="name">Eliminating Powder Sample Development Requests Wizard</field>
+        <field name="model">eliminate.sample</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="elimination_reason"/>
+                    </group>
+                    <footer>
+                        <button name="confirm" type="object" string="Confirm" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="client_approval_comments" model="ir.ui.view">
+        <field name="name">Powder Sample Development Client Approval Wizard</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="sample_attachment"/>
+                        <field name="client_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_sample" string="Approve Sample" type="object"
+                                class="oe_highlight"/>
+                        <button name="action_decline_sample" string="Reject Sample" type="object" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="approve_raw_material_request" model="ir.ui.view">
+        <field name="name">Wizard To Approve Raw Material Requisition</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_requisition" string="Confirm" type="object" class="oe_highlight"/>
+                        <button name="action_decline_requisition" string="Decline" type="object" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="coa_rejection_wizard" model="ir.ui.view">
+        <field name="name">COA Rejection Reason</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="coa_reason"/>
+                    </group>
+                    <footer>
+                        <button name="action_reject_coa" string="Decline" type="object" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Manufacturing Order Form-->
+    <record id="manufacturing_quantity_form" model="ir.ui.view">
+        <field name="name">Powder Sample Manufacturing Order</field>
+        <field name="model">start.development</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <label for="producing_quantity" string="Manufacturing Quantity"/>
+                        <div class="o_row g-0 d-flex">
+                                <field name="producing_quantity"/>
+                                <div class="o_row flex-grow-0">
+                                    /
+                                </div>
+                                <field name="uom"/>
+                            </div>
+                    </group>
+                    <footer>
+                        <button name="action_create_the_manufacturing_order" type="object" string="Confirm" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

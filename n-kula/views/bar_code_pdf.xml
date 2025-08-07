@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_simple_label_main">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-foreach="docs" t-as="employee">
+                        <div style="width: 32%; display: inline-table; height:14rem;">
+                            <table class="table table-bordered mb-0" style="border: 2px solid black;">
+                                <tr>
+                                    <th class="table-active text-left" style="height: 4rem;">
+                                        <center>
+                                            <strong t-field="employee.name"/>
+                                        </center>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="text-center align-middle" style="height: 6rem">
+                                        <t t-if="employee.barcode">
+                                            <span style="margin-left:-10px;">
+                                                <img t-att-src="'/report/barcode/?barcode_type=EAN13&amp;value=%s&amp;width=265&amp;height=80' % (employee.barcode)"
+                                                     style="width:230px;height:70px;"/>
+                                            </span>
+                                            <div style="margin-left:-10px" t-field="employee.barcode"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="text-muted">No barcode available</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </template>
+
+
+        <record id="report_simple_label_action" model="ir.actions.report">
+            <field name="name">Employee Barcode</field>
+            <field name="model">hr.employee</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">n-kula.report_simple_label_main</field>
+            <field name="report_file">n-kula.report_simple_label_main</field>
+            <field name="print_report_name">'Barcode'</field>
+            <field name="binding_model_id" ref="n-kula.model_hr_employee"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

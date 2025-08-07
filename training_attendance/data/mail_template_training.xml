@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_training" model="mail.template">
+            <field name="name">Training Attendance Emails</field>
+            <field name="model_id" ref="training_attendance.model_training_attendance"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="send_token_number" model="mail.template">
+            <field name="name">Training Attendance Emails</field>
+            <field name="model_id" ref="training_attendance.model_token_number"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

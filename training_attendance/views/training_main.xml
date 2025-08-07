@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="training_attendance_form" model="ir.ui.view">
+        <field name="name">Training &amp; Meeting Attendance</field>
+        <field name="model">training.attendance</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+                <header>
+                    <button calass="oe_highlight" invisible="token_state == 'Done'" name="confirm_meeting" string="Confirm" type="object"/>
+                    <button calass="oe_highlight" invisible="state != 'open'" name="take_attendance" string="Take Attendance" type="object"/>
+                    <button class="btn btn-primary" invisible="state != 'open'" name="close_the_training" string="Mark As Done" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                    <field invisible="1" name="token_state"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="training_number"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="state != 'new'"/>
+                            <field name="subject" readonly="state != 'new'"/>
+                            <field name="created_by" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            <field invisible="type != 'internal'" name="trainer" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            <field invisible="type != 'external'" name="external_trainer" readonly="state != 'new'"/>
+                            <field name="participants" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="place" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            <field invisible="1" name="hours"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="random_number" invisible="1"/>
+                            <field invisible="type == 'meeting'" name="trainer_signature" widget="signature"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form></field>
+    </record>
+    <record id="training_attendance_tree" model="ir.ui.view">
+        <field name="name">Training &amp; Meeting Attendance</field>
+        <field name="model">training.attendance</field>
+        <field name="arch" type="xml">
+            <tree delete="false">
+                <field name="trainer"/>
+                <field name="subject"/>
+                <field name="type"/>
+                <field name="participants"/>
+                <field name="place"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+            </tree></field>
+    </record>
+    <record id="training_attendance_kanban_view" model="ir.ui.view">
+        <field name="name">Training &amp; Meeting Attendance</field>
+        <field name="model">training.attendance</field>
+        <field name="arch" type="xml">
+            <kanban create="1" delete="0">
+                <field name="trainer"/>
+                <field name="trainer"/>
+                <field name="subject"/>
+                <field name="participants"/>
+                <field name="place"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="type"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t t-if="record.training_number.raw_value">
+                                        <b>
+                                            <field name="training_number"/>
+                                        </b>
+                                        <br/>
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t t-if="record.subject.raw_value">
+                                            <b>
+                                                Subject
+                                            </b>
+                                            :
+                                            <field name="subject"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.subject.raw_value">
+                                            <b>
+                                                Type
+                                            </b>
+                                            :
+                                            <field decoration-danger="type== 'meeting'" decoration-muted="type== 'external'" decoration-success="type=='internal'" name="type" widget="badge"/>
+                                        </t>
+                                    </li>
+                                    <br/>
+                                    <li>
+                                        <t t-if="record.place.raw_value">
+                                            <b>
+                                                Venue
+                                            </b>
+                                            :
+                                            <field name="place"/>
+                                        </t>
+                                    </li>
+                                    <br/>
+                                    <li>
+                                        <t t-if="record.trainer.raw_value">
+                                            <b>
+                                                Trainer
+                                            </b>
+                                            :
+                                            <field name="trainer"/>
+                                        </t>
+                                    </li>
+                                    <br/>
+                                    <li>
+                                        <t t-if="record.state.raw_value">
+                                            <b>
+                                                State
+                                            </b>
+                                            <field decoration-danger="state== 'open'" decoration-muted="state== 'new'" decoration-success="state=='closed'" name="state" widget="badge"/>
+                                        </t>
+                                    </li>
+                                    <br/>
+                                    <li>
+                                        <table>
+                                            <tr>
+                                                <td>
+                                                    From
+                                                </td>
+                                                <td>
+                                                    To
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <button class="btn btn-secondary" style="border-radius: 10px">
+                                                        <t t-esc="record.start_time.value"/>
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-secondary" style="border-radius: 10px">
+                                                        <t t-esc="record.end_time.value"/>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <button class="btn btn-primary" invisible="state == 'cancel'" name="take_attendance" type="object">
+                                                        <span>
+                                                            Take Attendance
+                                                        </span>
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-primary" invisible="type != 'meeting' or state == 'cancel'" name="create_open_minutes" type="object">
+                                                        <span>
+                                                            Minutes
+                                                        </span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban></field>
+    </record>
+</odoo>

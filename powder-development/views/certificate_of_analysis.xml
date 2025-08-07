@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="certificate_of_analysis_form_id" model="ir.ui.view">
+        <field name="name">Certificate Of Analysis</field>
+        <field name="model">certificate.analysis</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="send_for_approval" string="Submit COA" type="object" class="oe_highlight"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <center>CERTIFICATE OF ANALYSIS</center>
+                    <group>
+                        <field name="product_name" readonly="1"/>
+                        <field name="date_developed" readonly="1"/>
+                        <field name="lot_number" readonly="0"/>
+                        <field name="chem" readonly="0"/>
+                        <field name="product_finish" readonly="1"/>
+                        <field name="create_date"/>
+                    </group>
+                    <field name="parameters_id" options="{'no_create': True}">
+                        <tree editable="bottom" create="0" delete="0">
+                            <field name="parameter" readonly="1"/>
+                            <field name="methods" readonly="1"/>
+                            <field name="result" readonly="0"/>
+                        </tree>
+                    </field>
+                    <hr/>
+                    <br/>
+                    <br/>
+                    <field name="responsible_id" options="{'no_create': True}">
+                        <tree editable="bottom" create="0" delete="0">
+                            <field name="designation" readonly="1"/>
+                            <field name="name"/>
+                            <field name="sign" widget="signature"/>
+                            <field name="date_signed"/>
+                        </tree>
+                    </field>
+                    <table>
+                        <tr>
+                            <td>
+                                <button name="approve_coa" string="Approve" type="object" class="oe_highlight"
+                                        invisible="state != 'verification'"/>
+                            </td>
+                            <td>
+                                <button name="reject_coa" string="Reject" type="object" class="btn-danger"
+                                        invisible="state != 'verification'"/>
+                            </td>
+                        </tr>
+                    </table>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="certificate_of_analysis_tree_id" model="ir.ui.view">
+        <field name="name">Certificate Of Analysis</field>
+        <field name="model">certificate.analysis</field>
+        <field name="arch" type="xml">
+            <tree create="0">
+                <field name="reference"/>
+                <field name="create_date"/>
+                <field name="product_name"/>
+                <field name="date_developed"/>
+                <field name="lot_number"/>
+                <field name="chem"/>
+                <field name="product_finish"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

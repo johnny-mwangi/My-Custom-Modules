@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="notification_menu_item"
+              name="Notification"
+              sequence="1"
+              action="action_open_notification"
+    />
+</odoo>

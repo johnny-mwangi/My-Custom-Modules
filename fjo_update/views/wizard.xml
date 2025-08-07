@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fjo_sublist_view" model="ir.ui.view">
+        <field name="name">FJO Requests</field>
+        <field name="model">fjo.sub</field>
+        <field name="arch" type="xml">
+            <tree create="1" default_order="id desc" delete="0">
+                <field name="parent_fjo"/>
+                <field name="sub_fjo"/>
+                <field name="product"/>
+                <field name="quantity"/>
+                <field name="sales_person"/>
+                <field name="customer"/>
+                <field name="raise_date"/>
+                <field decoration-danger="state== 'sent'" decoration-success="state=='done'" name="state" widget="badge"/>
+            </tree></field>
+    </record>
+    <record id="fjo_sublist_form_view" model="ir.ui.view">
+        <field name="name">FJO Requests</field>
+        <field name="model">fjo.sub</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product" readonly="state == 'sent' or state == 'done'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="quantity" readonly="state == 'sent' or state == 'done'"/>
+                            <field name="attachment" readonly="state == 'sent' or state == 'done'"/>
+                            <field name="customers" readonly="state == 'sent' or state == 'done'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="parent_fjo"/>
+                            <field invisible="1" name="state"/>
+                        </group>
+                        <group>
+                            <field name="sales_person"/>
+                            <field name="raise_date"/>
+                        </group>
+                        <group>
+                            <field name="fjo_product" widget="many2many_tags" invisible="1"/>
+                        </group>
+                    </group>
+                    <button class="oe_highlight" invisible="state == 'sent' or state == 'done'" name="raise_stork_fjo_function" string="Raise FJO" type="object"/>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="fjo_parent_view" model="ir.ui.view">
+        <field name="name">Raise FJO</field>
+        <field name="model">parent.fjo</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="sale_order_id"/>
+                        <field invisible="1" name="parent_fjo"/>
+                        <field name="product"/>
+                        <field name="attachment"/>
+                        <field name="fjo_remarks"/>
+                        <field name="bom_type" invisible="1"/>
+                        <field invisible="1" name="bom_product"/>
+                    </group>
+                    <h3>
+                        <center>
+                            Products
+                        </center>
+                    </h3>
+                    <field invisible="bom_type != 'Kit'" name="available_item_ids" options="{'no_create': True, 'no_open': True}">
+                        <tree editable="bottom" create="0">
+                            <field name="product_id" readonly="1"/>
+                            <field name="quantity_requested" readonly="0"/>
+                            <field name="request_quantity" readonly="1"/>
+                            <field name="quantity_on_hand" readonly="1"/>
+                            <field name="forecasted_quantity" readonly="1"/>
+                        </tree></field>
+                    <field invisible="bom_type == 'Kit'" name="manufactured_product" options="{'no_create': True, 'no_open': True}">
+                        <tree editable="bottom" create="0">
+                            <field name="name" readonly="1"/>
+                            <field name="request_quantity" readonly="0"/>
+                            <field name="qty_available" readonly="1"/>
+                            <field name="virtual_available" readonly="1"/>
+                        </tree></field>
+                    <footer>
+                        <button class="oe_highlight" name="create_mo" string="Raise FJO" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+    <!--    Stork FJO Form-->
+    <record id="stork_fjo_form" model="ir.ui.view">
+        <field name="name">Raise Stock FJO</field>
+        <field name="model">product.log</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product"/>
+                            <field name="customers" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="quantity"/>
+                        </group>
+
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="create_mo" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="mo_approval" model="ir.ui.view">
+        <field name="name">MO Approval</field>
+        <field name="model">mo.approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="approve" string="Approve Request" type="object"/>
+                        <button class="btn-danger" name="rejected_mo" string="Reject Request" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+</odoo>

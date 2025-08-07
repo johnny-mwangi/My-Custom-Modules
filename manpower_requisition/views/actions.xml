@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="manpower_requisition_main_action" model="ir.actions.act_window">
+            <field name="name">Manpower Requisition</field>
+            <field name="res_model">login.manpower</field>
+            <field name="view_mode">form</field>
+        </record>
+    <record id="manpower_requisition_main_action_id" model="ir.actions.act_window">
+        <field name="name">Manpower Requisition</field>
+        <field name="res_model">manpower.requisition</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

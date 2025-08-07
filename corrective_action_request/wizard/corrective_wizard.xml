@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="raise_nc_wizard_form" model="ir.ui.view">
+        <field name="name">add_corrective_action_form</field>
+        <field name="model">add.corrective.action.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Certificate">
+                <sheet>
+                    <group string="Certificate Details">
+                        <group>
+                            <field name="issued_by"/>
+                            <field name="issued_to"/>
+                        </group>
+                        <group>
+                            <field name="issued_department"/>
+                            <field name="fp_date"/>
+                        </group>
+                        <group>
+                            <field name="nc"/>
+                            <field name="nc_description"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Raise Corrective Action" name="raise_nc" type="object" class="oe_highlight"/>
+                        <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="add_root_cause_analysis" model="ir.ui.view">
+        <field name="name">add_immediate_action_wizard_form</field>
+        <field name="model">immediate.corrective.action.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Immediate Action">
+                <sheet>
+                    <group>
+                        <field name="nc_id" invisible="1"/>
+                        <field name="pin"/>
+                        <field name="root_cause_analysis"/>
+                    </group>
+                    <footer>
+                        <button string="Submit Cause Analysis" name="update_nc_root" type="object" class="oe_highlight"/>
+                        <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="add_immediate_action_wizard_form" model="ir.ui.view">
+        <field name="name">add_immediate_action_wizard_form</field>
+        <field name="model">immediate.corrective.action.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Immediate Action">
+                <sheet>
+                    <group>
+                        <field name="nc_id" invisible="1"/>
+                        <field name="pin"/>
+                        <field name="im_action"/>
+                    </group>
+                    <footer>
+                        <button string="Submit Correction" name="update_nc" type="object" class="oe_highlight"/>
+                        <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fill_corrective_action_wizard_form" model="ir.ui.view">
+        <field name="name">fill_corrective_action_wizard_form</field>
+        <field name="model">fill.corrective.action.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Corrective Action">
+                <sheet>
+                    <group>
+                        <field name="nc_id" invisible="1"/>
+                        <field name="pin"/>
+                        <field name="cr_action"/>
+<!--                        <field name="rt_analysis"/>-->
+                    </group>
+                    <footer>
+                        <button string="Submit Corrective Action" name="update_nc" type="object" class="oe_highlight"/>
+                        <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="app_nc_action_wizard_form" model="ir.ui.view">
+        <field name="name">app_nc_action_wizard_form</field>
+        <field name="model">mr.corrective.action.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Review Corrective Action">
+                <sheet>
+                    <group>
+                        <field name="nc_id" invisible="1"/>
+                        <field name="ass_mr" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="ass_mr_remarks"/>
+                    </group>
+                    <footer>
+                        <button string="Approve Corrective Action" name="approve_nc" type="object" class="oe_highlight"/>
+                        <button string="Reject Corrective Action" name="reject_nc" type="object" class="oe_highlight"/>
+                        <button string="Terminate Corrective Action" name="terminate_nc" type="object" class="oe_highlight"/>
+                        <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

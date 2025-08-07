@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="add_quantity_to_produce_field" model="ir.ui.view">
+        <field name="name">Add The Quantity To Produce Field</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <group>
+                <group>
+                    <field name="quantity_can_produce"/>
+<!--                    <field name="quantity_set"/>-->
+                </group>
+            </group>
+        </field>
+    </record>
+    <record id="add_quantity_to_produce_to_tree" model="ir.ui.view">
+        <field name="name">Add The Quantity To Produce Field</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="production_id" position="after">
+                <field name="qty_production"/>
+            </field>
+        </field>
+    </record>
+</odoo>

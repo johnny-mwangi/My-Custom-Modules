@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="nei_sourcing_view" model="ir.actions.act_window">
+        <field name="name">sourcing</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sourcing.nei</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Do sourcing !
+            </p>
+        </field>
+        <field name="context">{"search_default_pending_sourcing":1}</field>
+    </record>
+    <record id="filter_for_pending_sourcing" model="ir.ui.view">
+        <field name="name">Pending Sourcing</field>
+        <field name="model">sourcing.nei</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Pending Sourcing" name="pending_sourcing" domain="[('sourcing_stages', '=', 'new')]"/>
+                <field name="product_id"/>
+            </search>
+        </field>
+    </record>
+</odoo>

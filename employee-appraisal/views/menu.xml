@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="main_app_menu_item"
+                  name="Performance Appraisal"
+                  action="login_action"
+                  sequence="1"/>
+        <menuitem id="appraisal_hist"
+                  name="Appraisal History"
+                  parent="main_app_menu_item"
+                  action="appraisal_hist_action"
+                  sequence="2"/>
+        <menuitem id="probation_evaluation_menuitem"
+                  name="Probation Evaluation"
+                  action="login_probation_evaluation"
+                  sequence="3"
+                  parent="main_app_menu_item"/>
+        <menuitem id="probation_evaluation_history"
+                  name="Probation Evaluation History"
+                  action="probation_evaluation_full_history"
+                  sequence="4"
+                  parent="main_app_menu_item"/>
+    </data>
+</odoo>

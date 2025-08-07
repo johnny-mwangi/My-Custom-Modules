@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <data>
+        <record id="corrective_action_request_raised_emails_template" model="mail.template">
+            <field name="name">Corrective Action Raised Email Template</field>
+            <field name="model_id" ref="corrective_action_request.model_corrective_action"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="corrective_action_request_corrected_emails_template" model="mail.template">
+            <field name="name">Corrective Action Taken Email Template</field>
+            <field name="model_id" ref="corrective_action_request.model_corrective_action"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="corrective_action_request_mr_emails_template" model="mail.template">
+            <field name="name">MR Corrective Action Email Template</field>
+            <field name="model_id" ref="corrective_action_request.model_corrective_action"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

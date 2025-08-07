@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_inherit_fleet" model="ir.ui.view">
+        <field name="name">hr.employee.inherit.fleet</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='coach_id']" position="after">
+                <field invisible="1" name="is_driver"/>
+                <field name="national_no"/>
+                <field invisible="is_driver != True" name="licence_no"/>
+                <field invisible="is_driver != True" name="passport_no"/>
+                <field invisible="is_driver != True" name="employment_date"/>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page invisible="is_driver != True" name="driver_next_of_kin" string="Driver Next of Kin">
+                    <field name="driver_next_of_kin_ids"><tree editable="bottom">
+                            <field name="name" required="1"/>
+                            <field name="national_no" required="1"/>
+                            <field name="phone" required="1"/>
+                            <field name="relationship_id" required="1"/>
+                        </tree></field>
+                </page>
+                <page invisible="is_driver != True" name="driver_recoverables" string="Driver Recoverables">
+                    <field name="driver_recoverable_ids" readonly="1">
+                        <tree editable="bottom">
+                            <field name="date"/>
+                            <field name="name"/>
+                            <field name="trip_id"/>
+                            <field invisible="1" name="currency_id"/>
+                            <field name="amount" sum="Balance"/>
+                            <field name="move_id" optional="hide"/>
+                            <field name="charge_id" optional="hide"/>
+                            <field name="expense_id" optional="hide"/>
+                        </tree></field>
+                </page>
+                <page invisible="is_driver != True" name="driver_documents" string="Driver Documents">
+                    <field name="driver_documents_ids"><tree editable="bottom">
+                            <field name="name"/>
+                            <field name="file"/>
+                            <field name="doc_type"/>
+                            <field name="expiration_date"/>
+                        </tree></field>
+                </page>
+            </xpath></field>
+    </record>
+    <!-- hr.expense inherit form view -->
+    <record id="fleet_trip_hr_expense_view_form" model="ir.ui.view">
+        <field name="name">hr.expense.inherit.view.form</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='analytic_tag_ids']" position="after">
+                <field invisible="1" name="company_id"/>
+                <field invisible="1" name="truck_id"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_ids']" position="before">
+                <field invisible="1" name="has_driver_recoverable"/>
+                <field invisible="has_driver_recoverable == False" name="short_recoverable" options="{'currency_field': 'currency_id'}" widget="monetary"/>
+                <field force_save="1" invisible="has_driver_recoverable == False" name="driver_recoverable_balance" options="{'currency_field': 'currency_id'}" readonly="1" widget="monetary"/>
+            </xpath>
+            <xpath expr="//field[@name='analytic_tag_ids']" position="attributes">
+                <attribute name="domain">
+                    [('truck_id', '=', truck_id), ('is_closed', '=', False), ('company_id', 'in', (company_id, False))]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <xpath expr="//field[@name='account_id']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='analytic_account_id']" position="attributes">
+                <attribute name="string">
+                    Truck</attribute>
+            </xpath>
+            <xpath expr="//field[@name='analytic_tag_ids']" position="attributes">
+                <attribute name="string">
+                    Trips</attribute>
+            </xpath>
+            <xpath expr="//field[@name='account_id']" position="attributes">
+                <attribute name="force_save">
+                    True</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <xpath expr="//field[@name='analytic_account_id']" position="move"/>
+                <xpath expr="//field[@name='analytic_tag_ids']" position="move"/>
+            </xpath></field>
+    </record>
+</odoo>

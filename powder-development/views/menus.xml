@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="powder_sampling_main_menu"
+              name="Powder Sample Development"
+              sequence="1"
+              action="sample_request_action_id"
+    />
+    <menuitem id="sub_main_menu_for_powder"
+              name="Powder Sample Development"
+              sequence="2"
+              parent="powder_sampling_main_menu"
+              action="sample_request_action_id"
+    />
+    <menuitem id="all_admin_powder_sample"
+              name="All Powder Sampling Requests"
+              sequence="3"
+              parent="powder_sampling_main_menu"
+              action="sample_request_action_admins"
+    />
+</odoo>

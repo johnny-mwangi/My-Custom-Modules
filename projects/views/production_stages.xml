@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="actions_npsl_production_stages" model="ir.actions.act_window">
+        <field name="name">NPSL Production Operation</field>
+        <field name="res_model">production.stages</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record model="ir.ui.menu" id="sub_menu_for_operations">
+        <field name="name">NPSL Production Operation</field>
+        <field name="sequence" eval="2"/>
+        <field name="parent_id" ref="project.menu_project_config"/>
+        <field name="action" ref="actions_npsl_production_stages"/>
+    </record>
+
+    <record id="npsl_production_stages_tree" model="ir.ui.view">
+        <field name="name">Nationwide Power System Production Stages</field>
+        <field name="model">production.stages</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="operation"/>
+                <field name="ratio"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

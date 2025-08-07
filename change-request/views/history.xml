@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="change_form" model="ir.ui.view">
+        <field name="name">Change History Form</field>
+        <field name="model">change.history</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+
+             <sheet>
+                    <group>
+                        <group string="Document Details:">
+                            <field name="document_name" readonly="1"/>
+                            <field name="document_no" readonly="1"/>
+                            <field name="revision" readonly="1"/>
+                        </group>
+                        <group string="Requester Details:">
+
+                            <field name="employee" readonly="1"/>
+                            <field name="department" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Request Details:">
+                            <field name="change_des" readonly="1"/>
+                            <field name="just" readonly="1"/>
+                            <field name="document" readonly="1"/>
+                        </group>
+                        <group string="Approval Details:">
+                            <field name="hod_comments" readonly="1"/>
+                            <field name="hod_date" readonly="1"/>
+                            <field name="qms_comments" readonly="1"/>
+                            <field name="qc_date" readonly="1"/>
+                            <field name="change_imp" invisible="1"/>
+                            <field name="IT"/>
+                            <field name="link"/>
+                            <field name="it_doc"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

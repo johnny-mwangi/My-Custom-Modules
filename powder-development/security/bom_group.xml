@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <record model="ir.module.category" id="powder_sampling_bom_group">
+    	<field name="name">Powder Sample BOM</field>
+        <field name="description">Members of this group can view powder sample BOM.</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="can_view_bom_group" model="res.groups">
+        <field name="name">Powder Sample BOM Group</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="powder_sampling_bom_group"/>
+    </record>
+</data>
+</openerp>

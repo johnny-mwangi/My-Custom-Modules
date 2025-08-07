@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="interview_evaluation_form" model="ir.ui.view">
+        <field name="name">Interview Evaluation Form</field>
+        <field name="model">interview.questions</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="1">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <!--                <sheet>-->
+                <group string="Details">
+                    <field name="interviewee"/>
+                    <field name="interviewer"/>
+                    <field name="job_position"/>
+                    <field name="department_id"/>
+                    <field name="interview_date"/>
+                    <field name="education_background"/>
+                    <field name="cv"/>
+                    <field invisible="1" name="state"/>
+                </group>
+                <group string="Rating Scale Guide">
+                    <group>
+                        <span>
+                            <h6>Excellent Exceeds requirements</h6>
+                        </span>
+                        <span>
+                            <field name="four_star" widget="priority"/>
+                        </span>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Competent- Acceptable proficiency
+                            </h6>
+                        </span>
+                        <span>
+                            <field name="three_star" widget="priority"/>
+                        </span>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Average- Average proficiency.
+                            </h6>
+                        </span>
+                        <span>
+                            <field name="tow_star" widget="priority"/>
+                        </span>
+
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Below Average- does not meet requirements
+                            </h6>
+                        </span>
+                        <div>
+                            <field name="one_star" widget="priority"/>
+                        </div>
+                    </group>
+                </group>
+                <br>
+                    <hr/>
+                </br>
+                <group string="Interview Evaluation Form">
+                    <group>
+                        <span>
+                            <h6>
+                                Leadership Skills/Management competencies
+                            </h6>
+                        </span>
+                        <field name="leadership" readonly="state == 'done'" nolabel="1" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Relevant educational background
+                            </h6>
+                        </span>
+                        <field name="education" readonly="state == 'done'" nolabel="1" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Related work experience
+                            </h6>
+                        </span>
+                        <field name="work_experience" readonly="state == 'done'" nolabel="1" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Verbal communication skills
+                                <p style="font-size: 12px; font-weight: 8px; font-style: italic;">
+                                    Self-expression:
+                                    <br></br>
+                                    Confidence:
+                                </p>
+                            </h6>
+                        </span>
+                        <field name="verbal_communication" readonly="state == 'done'" nolabel="1" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Technical skills
+                            </h6>
+                        </span>
+                        <field name="technical_skills" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Attention to detail
+                            </h6>
+                        </span>
+                        <field name="details_attention" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <p class="oe_form_description">
+                                <h6>
+                                    Stress Tolerance
+                                    <p style="font-size: 12px; font-weight: 8px; font-style: italic;">
+                                        Handling high pressure situations
+                                    </p>
+                                </h6>
+                            </p>
+                        </span>
+                        <field name="stress_tolerance" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Professional demeanor
+                            </h6>
+                        </span>
+                        <field name="professional_demeanor" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Interpersonal skills
+                                <p style="font-size: 12px; font-weight: 8px; font-style: italic;">
+                                    Approach to conflict resolution
+                                </p>
+                            </h6>
+                        </span>
+                        <field name="interpersonal_skills" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Organization fit
+                            </h6>
+                        </span>
+                        <field name="organization_fit" nolabel="1" readonly="state == 'done'" widget="priority"/>
+
+                    </group>
+                    <group>
+                        <span>
+                            <h6>
+                                Team player
+                            </h6>
+                        </span>
+                        <field name="team_player" nolabel="1" readonly="state == 'done'" widget="priority"/>
+                    </group>
+                </group>
+                <group string="Skills Matrix Guide">
+                    <group>
+                        <div>
+                            <field name="four_star" widget="priority"/>
+                            <div class="oe_inline">
+                                <p class="oe_form_description">
+                                    <h3>
+                                        Train Others to perform
+                                    </h3>
+                                    Trainer Level
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <field name="three_star" widget="priority"/>
+                            <div class="oe_inline">
+                                <p class="oe_form_description">
+                                    <h3>
+                                        Perform effectively
+                                    </h3>
+                                    Expert
+                                </p>
+                            </div>
+                        </div>
+                    </group>
+                    <group>
+                        <div>
+                            <field name="tow_star" widget="priority"/>
+                            <div class="oe_inline">
+                                <p class="oe_form_description">
+                                    <h3>
+                                        Perform.
+                                    </h3>
+                                    Moderate experience
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <field name="one_star" widget="priority"/>
+                            <div class="oe_inline">
+                                <p class="oe_form_description">
+                                    <h3>
+                                        Perform with help
+                                    </h3>
+                                    Basic awareness
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <field name="zero_star" widget="priority"/>
+                            <div class="oe_inline">
+                                <p class="oe_form_description">
+                                    <h3>
+                                        Can not perform
+                                    </h3>
+                                    Not familiar (Leave blank)
+                                </p>
+                            </div>
+                        </div>
+                    </group>
+                </group>
+                <hr/>
+                <field name="related_skills" readonly="state == 'done'">
+                    <tree editable="bottom">
+                        <field name="name"/>
+                        <field name="score" widget="priority"/>
+                    </tree>
+                </field>
+                <group>
+                    <field name="remarks" readonly="state == 'done'"/>
+                    <field name="interview_score" widget="progressbar"/>
+                    <field name="skills_score" widget="progressbar"/>
+                </group>
+                <button class="oe_highlight" invisible="state == 'done'" name="fill_remarks"
+                        string="Submit Evaluation" type="object"/>
+                <!--                </sheet>-->
+            </form>
+        </field>
+    </record>
+    <record id="interview_evaluation_tree" model="ir.ui.view">
+        <field name="name">Interview Evaluation Form</field>
+        <field name="model">interview.questions</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="1" edit="0">
+                <field name="interviewee"/>
+                <field name="interviewer"/>
+                <field name="job_position"/>
+                <field name="department_id"/>
+                <field name="education_background"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

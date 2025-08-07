@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="mail_template_md" model="mail.template">
+             <field name="name">To MD</field>
+            <field name="model_id" ref="internal-expense-request.model_petty_cash"/>
+            <field name="email_from">info@neiltd.com</field>
+            <field name="email_to">niraj@neiltd.com</field>
+            <field name="subject">Travel Request Approval</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 11px">
+                        To Managing Director,
+                        <br></br>
+                        Kindly note that a travel request raised by ${object.employee_id.name} has been sent to you for approval. <br></br>
+                        Total Budget Cost: ${object.total}<br></br>
+                        Your prompt response is appreciated.<br></br>
+                         Please click the link below to view the request:
+                        <br></br>
+                        https://odoo.nationwidegroup.co.ke/web#id=${object.id}&amp;view_type=form&amp;model=petty.cash
+                        <br></br>
+                        Kind regards,
+                    </p>
+                </div>
+            </field>
+        </record>
+        <record id="mail_template_finance_hr" model="mail.template">
+             <field name="name">To Finance</field>
+            <field name="model_id" ref="internal-expense-request.model_petty_cash"/>
+            <field name="email_from">info@neiltd.com</field>
+            <field name="email_to">accounts@neiltd.com</field>
+            <field name="subject">Travel Request Approval</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 11px">
+                        To NEI Accounts,
+                        <br></br>
+                        Kindly note that a travel request raised by ${object.employee_id.name} has been sent to md for approval. <br></br>
+                        The Total Budget Cost of the request is: ${object.total}<br></br>
+                        Please click the link below to view the request:
+                        <br></br>
+                        https://odoo.nationwidegroup.co.ke/web#id=${object.id}&amp;view_type=form&amp;model=petty.cash
+                        <br></br>
+                        Kind regards,
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="manpower_requisition_main_menu"
+                  name="Manpower Requisition"
+                  action="manpower_requisition_main_action"
+                  sequence="15"/>
+    </data>
+</odoo>

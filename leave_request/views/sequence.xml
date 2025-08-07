@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sequence_asset_itm" model="ir.sequence">
+            <field name="name">Leave Request Sequence</field>
+            <field name="code">leave.main</field>
+            <field name="prefix">LR-</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

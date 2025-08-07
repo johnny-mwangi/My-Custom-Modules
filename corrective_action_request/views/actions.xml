@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_non_conformity" model="ir.actions.act_window">
+        <field name="name">Non Conformity</field>
+        <field name="res_model">corrective.action</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+    <record id="action_non_conformity_access_rules" model="ir.actions.act_window">
+        <field name="name">Conformity Access</field>
+        <field name="res_model">user.employee.department</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+<!--    <record id="action_non_conformity_log" model="ir.actions.act_window">-->
+<!--        <field name="name">Non Conformity Log</field>-->
+<!--        <field name="res_model">corrective.action.log</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="view_mode">kanban,tree,form</field>-->
+<!--    </record>-->
+</odoo>

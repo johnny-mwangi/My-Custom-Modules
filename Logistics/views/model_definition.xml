@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record model="ir.model" id="model_logistics_scheduling">
+            <field name="name">Legal Certificate</field>
+            <field name="model">logistics.scheduling</field>
+            <!-- Other necessary fields for the model definition -->
+        </record>
+
+    </data>
+</odoo>

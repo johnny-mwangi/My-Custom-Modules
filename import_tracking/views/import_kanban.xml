@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="import_tracking_kanban_view" model="ir.ui.view">
+        <field name="name">Import Tracking</field>
+        <field name="model">import.tracking</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" delete="0" records_draggable="0" sample="1">
+                <field name="name"/>
+                <field name="vendor"/>
+                <field name="purchase_id"/>
+                <field name="stage_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t t-if="record.name.raw_value">
+                                        <field name="name"/>
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t t-if="record.purchase_id.raw_value">
+                                            OPO:
+                                            <field name="purchase_id"/>
+                                        </t>
+                                    </li>
+                                     <li>
+                                        <t t-if="record.vendor.raw_value">
+                                            <field name="vendor" widget="badge"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.platform_id.raw_value">
+                                            Platform:
+                                            <field name="platform_id"/>
+                                        </t>
+                                    </li>
+
+                                    <br/>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

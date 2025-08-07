@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+n-kula.access_lunch_log,access_lunch_log,model_lunch_log,base.group_user,1,1,1,1
+n-kula.access_employee_scanner,access_employee_scanner,model_employee_scanner,base.group_user,1,1,1,1
+n-kula.access_dynamic_deduction,access_dynamic_deduction,model_dynamic_deduction,base.group_user,1,1,1,1
+n-kula.access_admin_code,access_admin_code,model_admin_code,base.group_user,1,1,1,1

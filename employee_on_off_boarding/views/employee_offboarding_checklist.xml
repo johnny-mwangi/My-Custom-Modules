@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="offboarding_checklist" model="ir.ui.view">
+        <field name="name">Employee Offboarding Checklist</field>
+        <field name="model">offboarding.checklist</field>
+        <field name="arch" type="xml">
+            <form>
+                <group style="width: 90%; margin: 80px;">
+                    <group>
+                        <field name="employee_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="department" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="phone" readonly="1"/>
+                        <field name="handover_attachment" readonly="0"/>
+                    </group>
+                    <group>
+
+                        <field name="id_number" readonly="1"/>
+                        <field name="designation" readonly="1"/>
+                        <field name="join_date"/>
+                    </group>
+                </group>
+                <center>
+                    <table style="width: 90%">
+                        <tr>
+                            <th style="width: 15%; border: 1px solid #000;">ACTIVITY TYPE</th>
+                            <th style="width: 43%; border: 1px solid #000;">GENERAL DESCRIPTION</th>
+                            <th style="width: 43%; border: 1px solid #000;">STATUS</th>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>DOCUMENTATION</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Resignation Letter
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="resignation"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Termination Letter
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="termination_letter"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>COMMUNICATION</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Managers Notified
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="manager_notified"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Employee's Notified
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="employee_notified"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Customers Notified
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="customers_notified"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>COMPANY ASSETS</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Mobile Phone Returned
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="phone_returned"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Laptop / PC Returned
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="laptop"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                PPE'S Returned
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="ppe"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Company Vehicle Returned
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="car"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>COMPENSATION</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Issuance of last pay check
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="last_pay"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Outstanding reimbursement
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="outstanding"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>TRANSITION OF WORK</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Designating the resigning employee's responsibilities
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="designating"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Employee write up outstanding job details &amp; duties
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Ongoing tasks,Current &amp; Upcoming projects &amp; deadlines
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="write_up"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <b>EXIT INTERVIEW</b>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Exit interview questionnaire
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="exit_interview"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Have discussion after survey
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="after_survey"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Analyze the data collected
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="data_analysis"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                Retrieve Insight
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="retrieve_insight"/>
+                            </td>
+                        </tr>
+                    </table>
+                </center>
+            </form>
+        </field>
+    </record>
+</odoo>

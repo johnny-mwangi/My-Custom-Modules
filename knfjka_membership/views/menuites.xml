@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_open_contacts" model="ir.actions.act_window">
+        <field name="name">Group Contacts</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+    <menuitem id="res_partner_menu_contacts_id_pro"
+              name="Contacts Add"
+              parent="contacts.menu_contacts"
+              sequence="2"/>
+</odoo>
+
+
+        <!--<a class="dropdown-item o_nav_entry" role="menuitem" tabindex="0"-->
+        <!--   href="#menu_id=405&amp;action=595" -->
+        <!--   data-hotkey="1" data-menu-xmlid="contacts.res_partner_menu_contacts" data-section="405">Contacts</a>-->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="corrective_action_menu"
+              name="Corrective Action"
+              sequence="1"
+              action="action_non_conformity"
+    />
+
+    <menuitem id="corrective_action_nc_menu"
+              name="Corrective Actions Access"
+              sequence="1"
+              parent="corrective_action_menu"
+              action="action_non_conformity_access_rules"
+    />
+</odoo>

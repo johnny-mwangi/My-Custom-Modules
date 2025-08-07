@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="n_power_quotation_form" model="ir.ui.view">
+        <field name="name">Nationwide Power System Quotation</field>
+        <field name="model">n_power.quotation</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="costing_value"/>
+                    <field name="sales_quotation_amount"/>
+                    <field name="quotation_attachment" readonly="state != 'new'" filename="quotation_file_name"/>
+                    <field name="quotation_file_name" invisible="1"/>
+                    <field name="hand_drawing" invisible="state != 'new'"/>
+                    <field name="comments" invisible="state == 'new'" readonly="state == 'new' or state == 'done'"/>
+                    <field name="state" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_submit_quotation" type="object" class="oe_highlight" string="Submit Quotation"
+                            invisible="state != 'new'"/>
+                    <button name="action_approve_quotation" type="object" class="oe_highlight"
+                            string="Approve Quotation"
+                            invisible="state != 'p_approval'"/>
+                    <button name="action_decline_quotation" type="object" class="btn-danger"
+                            string="Reject Quotation"
+                            invisible="state != 'p_approval'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--      Drawing Upload And Approval-->
+    <record id="n_power_drawing_form" model="ir.ui.view">
+        <field name="name">Nationwide Power System Drawing</field>
+        <field name="model">n_power.quotation</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="drawing_attachment" readonly="drawing_state != 'new'" filename="drawing_file_name"/>
+                    <field name="drawing_file_name" invisible="1"/>
+                    <field name="comments" invisible="drawing_state == 'new'"/>
+                    <field name="drawing_approval_attachment" invisible="drawing_state != 'p_c_approval'"/>
+                    <field name="drawing_state" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_submit_drawing" type="object" class="oe_highlight" string="Submit Drawing"
+                            invisible="drawing_state != 'new'"/>
+                    <button name="action_approve_drawing" type="object" class="oe_highlight"
+                            string="Approve Drawing"
+                            invisible="drawing_state != 'p_approval'"/>
+                    <button name="action_decline_drawing" type="object" class="btn-danger"
+                            string="Reject Drawing"
+                            invisible="drawing_state != 'p_approval'"/>
+                    <button name="action_client_approve_drawing" type="object" class="oe_highlight"
+                            string="Approve Drawing"
+                            invisible="drawing_state != 'p_c_approval'"/>
+                    <button name="action_client_decline_drawing" type="object" class="btn-danger"
+                            string="Reject Drawing"
+                            invisible="drawing_state != 'p_c_approval'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

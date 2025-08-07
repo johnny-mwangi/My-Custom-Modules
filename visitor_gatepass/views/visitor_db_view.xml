@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="visitor_gatepass_db_view_tree" model="ir.ui.view">
+        <field name="name">visitor.gatepass.db.tree</field>
+        <field name="model">visitor.db</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="visitor_name"/>
+                <field name="visitor_id_number"/>
+                <field name="visitor_phone_number"/>
+                <field name="visitor_vehicle_number"/>
+                <field name="visitor_company"/>
+                <field name="visitor_type"/>
+                <field name="visiting_company"/>
+                <field name="person_to_see"/>
+
+                <field domain="[('create_uid', '=', context.uid)]" invisible="1" name="create_uid"/>
+            </tree></field>
+    </record>
+<!--    <record id="logistics_request_view_search" model="ir.ui.view">-->
+<!--        <field name="name">logistics.request.search</field>-->
+<!--        <field name="model">logistics.request</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search>-->
+<!--                <filter domain="[('create_uid', '=', uid)]" name="created_by_me" string="Created by Me"/>-->
+<!--            </search></field>-->
+<!--    </record>-->
+    <record id="visitor_gatepass_db_view_form" model="ir.ui.view">
+        <field name="name">visitor.gatepass.db.form</field>
+        <field name="model">visitor.db</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="visitor_name" />
+                        <field name="visitor_id_number"/>
+                        <field name="visitor_phone_number"/>
+<!--                        <field name="visitor_phone_number" readonly="status == 'completed'"/>-->
+                        <field name="visitor_company"/>
+                        <field name="visitor_vehicle_number"/>
+                        <field name="visitor_type"/>
+                    </group>
+                    <group>
+                        <field name="visiting_company"/>
+                        <field name="person_to_see" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+            </form></field>
+    </record>
+</odoo>

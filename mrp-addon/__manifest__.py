@@ -1,0 +1,25 @@
+{
+    'name': 'MRP Addons',
+    'price': 10,
+    'currency': "EUR",
+    'author': 'Nationwide IT',
+    'summary': 'Odoo 14 Development',
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'multi_company': True,
+    'data': [
+        'views/mrp_inheritance.xml',
+        'views/wizard.xml',
+        'views/mail_template.xml',
+        'security/ir.model.access.csv',
+    ],
+    'depends': [
+        'mrp',
+        'mrp_account',
+        'mrp_landed_costs',
+        'mail',
+    ],
+    'images': ['static/description/banner.png'],
+}

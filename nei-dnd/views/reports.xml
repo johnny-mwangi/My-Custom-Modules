@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="three_d_analysis" model="ir.ui.view">
+        <field name="name">3D Analysis</field>
+        <field name="model">dnd.main</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="assigned_to" type="row"/>
+                <field name="three_d_time_spent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+        <record id="dnd_analysis" model="ir.ui.view">
+        <field name="name">DND Prototype Analysis</field>
+        <field name="model">prototype.cad</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="cad_assigned_to" type="row"/>
+                <field name="time_spent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="dnd_mass_analysis" model="ir.ui.view">
+        <field name="name">DND Mass Analysis</field>
+        <field name="model">cad_mass.time</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="cad_mass_to" type="row"/>
+                <field name="time_spent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="full_dnd_analysis" model="ir.ui.view">
+        <field name="name">Full DND Analysis</field>
+        <field name="model">full.dnd</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="product" type="row"/>
+                <field name="time_spent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="cad_cam_prototype_tree" model="ir.ui.view">
+        <field name="name">CAD/CAM Prototype</field>
+        <field name="model">prototype.cad</field>
+        <field name="arch" type="xml">
+            <tree delete="0" create="0">
+                <field name="dnd_num"/>
+                <field name="cad_assigned_to"/>
+                <field name="time_spent"/>
+                <field name="value"/>
+            </tree>
+        </field>
+    </record>
+    <record id="cad_cam_mass_tree" model="ir.ui.view">
+        <field name="name">CAD/CAM Mass</field>
+        <field name="model">cad_mass.time</field>
+        <field name="arch" type="xml">
+            <tree delete="0" create="0">
+                <field name="dnd_num"/>
+                <field name="cad_mass_to"/>
+                <field name="time_spent"/>
+                <field name="value"/>
+            </tree>
+        </field>
+    </record>
+    <record id="full_dnd_tree" model="ir.ui.view">
+        <field name="name">Full DND</field>
+        <field name="model">full.dnd</field>
+        <field name="arch" type="xml">
+            <tree delete="0" create="0">
+                <field name="dnd_num"/>
+                <field name="product"/>
+                <field name="time_spent"/>
+                <field name="value"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

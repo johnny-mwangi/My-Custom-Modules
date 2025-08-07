@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+help-desk.access_helpdesk_ticket_user,Helpdesk Ticket User,model_helpdesk_ticket,,1,1,1,1
+help-desk.access_help_desk_wizard,access_help_desk_wizard,help-desk.model_help_desk_wizard,base.group_user,1,1,1,1
+help-desk.access_helpdesk_stage,access_helpdesk_stage,help-desk.model_helpdesk_stage,base.group_user,1,1,1,1
+help-desk.access_helpdesk_subcategory,access_helpdesk_subcategory,help-desk.model_helpdesk_subcategory,base.group_user,1,1,1,1

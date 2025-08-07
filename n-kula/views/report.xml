@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="n_kula_report">
+            <t t-call="web.html_container">
+
+                <t t-call="web.external_layout">
+                    <style type="text/css">
+                        .mb-0{
+                        display: none;
+                        }
+                        .row{
+                        display: none;
+                        }
+                    </style>
+                    <div class="page">
+                        <header style="font-size: 20px;">
+                            <center><b>LUNCH PROGRAM PAYMENT CLAIM FORM</b></center>
+                        </header><br></br><br></br>
+                        <span>
+                            <div style="position: absolute; top: 5; left: 5;">
+                                <t t-set="first_doc" t-value="docs[0]"/>
+                                <h6>FROM:
+                                    <t t-esc="first_doc.partner_id.name"/>
+                                </h6>
+                                <h6>P.O BOX:
+                                    <t t-esc="first_doc.partner_id.street"/>
+                                </h6>
+                                <h6>
+                                    <t t-esc="first_doc.partner_id.city"/>
+                                </h6>
+                            </div>
+                        </span>
+                        <br></br>
+                        <br></br>
+
+
+                        <table style="border-collapse: collapse; width: 100%;">
+                            <tr>
+                                <th style="border: 1px solid #000;">Employee Name</th>
+                                <th style="border: 1px solid #000;">Date</th>
+                                <th style="border: 1px solid #000;">Amount</th>
+                                <th style="border: 1px solid #000;">Total</th>
+                            </tr>
+                            <t t-set="total_amount" t-value="0"/>
+                            <t t-set="rate_amount" t-value="0"/>
+                            <t t-set="total_scanned" t-value="0"/>
+                            <t t-set="min_date" t-value="docs[0].day if docs else ''"/>
+                            <t t-set="max_date" t-value="docs[0].day if docs else ''"/>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.employee_name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.day"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.amount"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.amount"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_amount" t-value="total_amount + doc.amount"/>
+
+                                <t t-set="total_scanned" t-value="total_scanned + 1"/>
+                                <t t-if="doc.day &lt; min_date or not min_date">
+                                    <t t-set="min_date" t-value="doc.day"/>
+                                </t>
+                                <t t-if="doc.day &gt; max_date or not max_date">
+                                    <t t-set="max_date" t-value="doc.day"/>
+                                </t>
+                                <t t-set="rate_amount" t-value="doc.amount"/>
+                            </t>
+                            <tr>
+                                <td colspan="3" style="text-align: right; border: 1px solid #000;">Total Amount:
+                                </td>
+                                <td style="border: 1px solid #000;">
+                                    <t t-esc="total_amount"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Additional Table -->
+                        <table style="border-collapse: collapse; width: 100%; margin-top: 50px;">
+                            <tr>
+                                <th style="border: 1px solid #000;">SR.NO</th>
+                                <th style="border: 1px solid #000;">DESCRIPTION</th>
+                                <th style="border: 1px solid #000;">PERIOD</th>
+                                <th style="border: 1px solid #000;">TOTAL SCANNED</th>
+                                <th style="border: 1px solid #000;">RATE</th>
+                                <th style="border: 1px solid #000;">AMOUNT</th>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000;">1</td>
+                                <td style="border: 1px solid #000;">STAFF CODE SCANNED</td>
+                                <td style="border: 1px solid #000; text-align: center;">
+                                    <t t-esc="min_date"/>
+                                    -
+                                    <t t-esc="max_date"/>
+                                </td>
+                                <td style="border: 1px solid #000; text-align: center;">
+                                    <t t-esc="total_scanned"/>
+                                </td>
+                                <td style="border: 1px solid #000; text-align: center;">
+                                    <t t-esc="rate_amount"/>
+                                </td>
+                                <td style="border: 1px solid #000; text-align: center;">
+                                    <t t-esc="total_amount"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br></br>
+                        <div>
+                            <h6>GENERATED BY:</h6>
+                            <h6>CHECKED BY:</h6>
+                            <h6>APPROVED BY:</h6>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="ppe_issuance_report_action" model="ir.actions.report">
+            <field name="name">Canteen Report</field>
+            <field name="model">lunch.log</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">n-kula.n_kula_report</field>
+            <field name="report_file">nkula.n_kula_report</field>
+            <field name="print_report_name">'Canteen Report'</field>
+            <field name="binding_model_id" ref="n-kula.model_lunch_log"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

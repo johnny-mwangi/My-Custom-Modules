@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_job_inheritance_update" model="ir.ui.view">
+        <field name="name">Application</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button invisible="state != 'new'" name="create_interview_forms" string="Create Interview"
+                        type="object"/>
+                <button invisible="state != 'hr_feedback'" name="hr_feedback_submit" string="Submit HR Recommendation"
+                        type="object"/>
+                <button invisible="state != 'md'" name="md_feedback" string="Approve/Reject Candidate" type="object"/>
+                <button class="oe_highlight o_create_employee" invisible="state != 'background'"
+                        name="action_submit_background" string="Approve/Decline Background" type="object"/>
+            </header>
+            <button name="create_employee_from_applicant" position="replace">
+                <button class="oe_highlight o_create_employee" groups="leave_request.hr_approval_group"
+                        invisible="state != 'done'" name="create_employee_from_applicant" string="Create Employee"
+                        type="object"/>
+            </button>
+            <widget name="web_ribbon" position="replace">
+                <widget bg_color="bg-success" invisible="active != False" name="web_ribbon" title="Done"/>
+            </widget>
+            <button name="archive_applicant" position="replace">
+                <button class="btn-danger" invisible="1" name="archive_applicant" string="Decline" type="object"/>
+            </button>
+            <field name="department_id" position="after">
+                <field name="interviewers" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"
+                       widget="many2many_tags"/>
+            </field>
+            <field name="interviewers" position="after">
+                <field name="interview_date" readonly="state != 'new'"/>
+            </field>
+            <field name="interview_date" position="after">
+                <field name="attachment" readonly="state != 'new'"/>
+            </field>
+            <field name="attachment" position="before">
+                <field name="is_online" readonly="state != 'new'"/>
+            </field>
+            <field name="is_online" position="after">
+                <field name="meeting_link" readonly="state != 'new'" required="is_online == True" invisible="is_online != True"/>
+            </field>
+            <field name="stage_id" position="replace">
+                <field name="state" widget="statusbar"/>
+            </field>
+            <field name="refuse_reason_id" position="replace">
+                <field invisible="state != 'reject'" name="decline_reason"/>
+            </field>
+            <!--            <xpath expr="//div[@class='oe_title']/h1/field[@name='name']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//div[@class='oe_title']/h1/field[@name='name']" position="attributes">-->
+            <!--                <attribute name="required">0</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//label[@class='oe_edit_only']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <button name="toggle_active" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <field name="categ_ids" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="priority" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//sheet" position="inside">
+                <group>
+                    <field name="hod_recommendation" readonly="1"/>
+                    <field name="hod_remarks" readonly="1"/>
+                    <field name="hr_recommendation" readonly="1"/>
+                    <field name="hr_remarks" readonly="1"/>
+                    <field name="md_remarks" readonly="1"/>
+                    <field name="comments"/>
+                </group>
+            </xpath>
+            <field name="description" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-eye" name="open_interviews" type="object">
+                    <div class="o_stat_info">
+                        <field name="interviews_done" nolabel="1" readonly="1"/>
+                        <span class="o_stat_text">
+                            Interviews
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_job_inheritance_update_tree" model="ir.ui.view">
+        <field name="name">Application</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="replace">
+                <field decoration-danger="state== 'md'" decoration-info="state== 'hod_comments'"
+                       decoration-muted="state== 'hr_feedback'" decoration-success="state=='done'" name="state"
+                       widget="badge"/>
+            </field>
+        </field>
+    </record>
+    <record id="hr_job_applicant_kanban" model="ir.ui.view">
+        <field name="name">Applications</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban[@class='o_kanban_applicant']" position="replace">
+                <kanban class="o_kanban_applicant" default_group_by="state"
+                        quick_create_view="hr_recruitment.quick_create_applicant_form" records_draggable="0" sample="1">
+                    <field name="stage_id" options='{"group_by_tooltip": {"requirements": "Requirements"}}'/>
+                    <field name="color"/>
+                    <field name="priority"/>
+                    <field name="user_id"/>
+                    <field name="user_email"/>
+                    <field name="partner_name"/>
+                    <field name="type_id"/>
+                    <field name="partner_id"/>
+                    <field name="job_id"/>
+                    <field name="department_id"/>
+                    <field name="attachment_number"/>
+                    <field name="active"/>
+                    <field name="activity_ids"/>
+                    <field name="activity_state"/>
+                    <progressbar colors='{"planned": "success", "overdue": "danger", "today": "warning"}'
+                                 field="activity_state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="{{!selection_mode ? 'oe_kanban_color_' + kanban_getcolor(record.color.raw_value) : ''}} oe_kanban_card oe_kanban_global_click oe_applicant_kanban oe_semantic_html_override">
+                                <span class="badge badge-pill badge-danger pull-right mr-4" invisible="active == True">
+                                    Refused
+                                </span>
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a aria-label="Dropdown menu" class="dropdown-toggle o-no-caret btn"
+                                       data-display="static" data-toggle="dropdown" href="#" role="button"
+                                       title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.deletable">
+                                            <a class="dropdown-item" role="menuitem" type="delete">
+                                                Delete
+                                            </a>
+                                        </t>
+                                        <a class="dropdown-item" name="action_makeMeeting" role="menuitem"
+                                           type="object">
+                                            Schedule Interview
+                                        </a>
+                                        <div class="dropdown-divider" role="separator"/>
+                                        <ul class="oe_kanban_colorpicker text-center" data-field="color"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <b class="o_kanban_record_title mt8" t-if="record.partner_name.raw_value">
+                                                <field name="partner_name"/>
+                                                <br/>
+                                            </b>
+                                            <t t-else="1">
+                                                <i class="o_kanban_record_title">
+                                                    <field name="name"/>
+                                                </i>
+                                                <br/>
+                                            </t>
+                                            <div class="o_kanban_record_subtitle"
+                                                 invisible="context.get('search_default_job_id', False)">
+                                                <field name="job_id"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <field name="categ_ids" options="{'color_field': 'color'}" widget="many2many_tags"/>
+                                    <t t-if="record.partner_mobile.raw_value">
+                                        <i aria-label="Mobile" class="fa fa-mobile mr4" role="img" title="Mobile"/>
+                                        <field name="partner_mobile" widget="phone"/>
+                                        <br/>
+                                    </t>
+                                    <div class="o_kanban_record_bottom mt4">
+                                        <div class="oe_kanban_bottom_left">
+                                            <div class="float-left mr4" groups="base.group_user">
+                                                <field name="priority" widget="priority"/>
+                                            </div>
+                                            <div class="o_kanban_inline_block mr8">
+                                                <field name="activity_ids" widget="kanban_activity"/>
+                                            </div>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <a name="action_get_attachment_tree_view" type="object">
+                                                <span title="Documents">
+                                                    <i aria-label="Documents" class="fa fa-paperclip" role="img"/>
+                                                    <t t-esc="record.attachment_number.raw_value"/>
+                                                </span>
+                                            </a>
+                                            <div class="o_kanban_state_with_padding ml-1 mr-2">
+                                                <field name="kanban_state" widget="kanban_state_selection"/>
+                                                <field invisible="1" name="legend_normal"/>
+                                                <field invisible="1" name="legend_blocked"/>
+                                                <field invisible="1" name="legend_done"/>
+                                            </div>
+                                            <field name="user_id" widget="many2one_avatar_user"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="oe_clear"/>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sales_order_inherited" model="ir.ui.view">
+        <field name="name">Sales Order Inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-eye" invisible="fjo_state != 'created'" name="create_mo_fjo_sub" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            View FJO
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field invisible="0" name="fjo_no"/>
+            </xpath>
+            <xpath expr="//field[@name='fjo_no']" position="after">
+                <field invisible="1" name="fjo_state"/>
+            </xpath>
+            <data>
+                <xpath expr="//field[@name='order_line']/tree" position="inside">
+                    <field invisible="1" name="fjo_state"/>
+                    <button class="oe_highlight" invisible="fjo_state == 'created'" name="raise_fjo_function" string="Raise FJO" type="object"/>
+                </xpath>
+            </data></field>
+    </record>
+    <record id="update_manufacturing" model="ir.ui.view">
+        <field name="name">Update For FJO</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <!--                Adding fields-->
+            <group>
+                <group>
+                    <field invisible="0" name="sub_fjo"/>
+                    <field name="quantity_requested" readonly="1"/>
+                    <field name="attachment" readonly="1"/>
+                    <field name="fjo_remarks" readonly="1"/>
+                </group>
+            </group></field>
+    </record>
+    <!--    sales sublist inheritance-->
+    <!--        <record id="sales_order_line_inherited" model="ir.ui.view">-->
+    <!--        <field name="name">Sales Order Line Inherit</field>-->
+    <!--        <field name="model">sale.order.line</field>-->
+    <!--        <field name="inherit_id" ref="sale.view_order_line_tree"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--</field>-->
+    <!--            <field name="currency_id" position="after">-->
+    <!--                <button name="raise_fjo_function" type="object" class="oe_highlight" string="Raise FJO"/>-->
+    <!--</field>-->
+    <!--        </record>-->
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="batch_powder_raw_material_form_view" model="ir.ui.view">
+        <field name="name">Batch Raw Materials</field>
+        <field name="model">batch.raw.material</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference" readonly="1"/>
+                            <field name="color_code"/>
+                            <field name="fjo_no" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="producing_quantity"/>
+                        </group>
+                        <field name="raw_material_ids">
+                            <tree create="0" editable="bottom">
+                                <field name="product_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="bags" readonly="1"/>
+                                <field name="big_scale" readonly="1" sum="Total Quantity"/>
+                                <field name="small_scale" readonly="1" sum="Total Quantity"/>
+                                <field name="remarks" readonly="0"/>
+                                <field name="checks" readonly="0"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="batch_powder_raw_material_tree_view" model="ir.ui.view">
+        <field name="name">Batch Raw Materials</field>
+        <field name="model">batch.raw.material</field>
+        <field name="arch" type="xml">
+            <tree create="0">
+                <field name="parent_mo"/>
+                <field name="color_code"/>
+                <field name="fjo_no"/>
+                <field name="create_date"/>
+                <field name="producing_quantity"/>
+            </tree>
+        </field>
+    </record>
+    <record id="mrp_batch_smart_btn" model="ir.ui.view">
+        <field name="name">MRP Form Inherit</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-pencil" name="view_batch_generated" type="object" invisible="batch_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Batch
+                            <br/>
+                            <field name="batch_count" readonly="1" nolabel="1"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

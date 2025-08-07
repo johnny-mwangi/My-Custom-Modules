@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_material_gatepass_form" model="ir.ui.view">
+        <field name="name">MaterialGatePassAOB</field>
+        <field name="model">gate.pass</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+                <header>
+                    <button class="oe_highlight" invisible="status != 'draft'" name="gate_pass_approval" state="Pending Authorization" string="Send Approval Request" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'req'" name="action_change_status" state="Pending Check" string="Approve" style="margin-right: 10px;" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'sec'" name="check_gate_pass" state="Pending Check" string="Approve/Reject Gate pass" style="margin-right: 10px;" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'req'" name="action_reject_status" state="Rejected" string="Reject" style="text-align: right;" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'open'" name="gate_pass_return" string="Approve Return" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="Req" options="{'no_create': True}" readonly="status != 'draft'"/>
+                        <field name="Dept" options="{'no_create': True}" readonly="status != 'draft'"/>
+                        <field name="Name" readonly="status != 'draft'"/>
+                        <field name="phone_no" readonly="status != 'draft'"/>
+                        <field name="Id_No" readonly="status != 'draft'"/>
+                        <field name="VehicleNumber" readonly="status != 'draft'"/>
+                        <field name="GatePassDate" readonly="status != 'draft'"/>
+                        <field name="Reason" readonly="status != 'draft'"/>
+                        <field name="invoice" readonly="status != 'draft'"/>
+                        <field name="lpo" readonly="status != 'draft'"/>
+                        <field invisible="1" name="status"/>
+                        <field name="repeating_item_ids" readonly="status == 'reject' or status == 'sec' or status == 'open' or status == 'closed'" widget="One2many_list">
+                            <tree>
+                                <field name="material"/>
+                                <field name="quantity"/>
+                                <field name="Returnable"/>
+                                <field name="UnitOfMeasure"/>
+                                <field invisible="1" name="gate_pasy_status"/>
+                                <field name="retdate"/>
+                                <field decoration-danger="Issue== 'dm'" decoration-success="Issue=='gc'" name="Issue" widget="badge"/>
+                                <button class="oe_highlight" invisible="gate_pasy_status != 'open' or Returnable != 'Returnable'" name="Return" string="Return" type="object"/>
+                                <button class="oe_highlight" invisible="gate_pasy_status != 'open' or Returnable != 'Returnable'" name="damaged" string="Damaged" type="object"/>
+                            </tree></field>
+                    </group>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="view_material_gatepass_tree" model="ir.ui.view">
+        <field name="name">Material Gate Pass AOB</field>
+        <field name="model">gate.pass</field>
+        <field name="arch" type="xml">
+            <tree delete="false">
+                <field name="Req"/>
+                <field name="VehicleNumber"/>
+                <field name="GatePassDate"/>
+                <field name="Reason"/>
+                <field name="Dept"/>
+                <field name="Name"/>
+                <field name="Id_No"/>
+                <field name="invoice"/>
+                <field name="lpo"/>
+                <field decoration-danger="status== 'Reject'" decoration-info="status== 'open'" decoration-muted="status== 'Approved'" decoration-success="status=='draft'" name="status" widget="badge"/>
+            </tree></field>
+    </record>
+    <record id="view_material_security_pin" model="ir.ui.view">
+        <field name="name">Security Pin</field>
+        <field name="model">security.pin</field>
+        <field name="arch" type="xml">
+            <form save="0">
+                <field name="pin"/>
+                <footer>
+                    <button class="oe_highlight" name="security_approve_gate_pass" string="Approve" type="object"/>
+                    <button class="oe_highlight" name="security_reject_gate_pass" string="Reject" type="object"/>
+                </footer>
+            </form></field>
+    </record>
+    <record id="action_material_gate_pass" model="ir.actions.act_window">
+        <field name="name">MaterialGatePass</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">gate.pass</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_material_authorize" model="ir.actions.act_window">
+        <field name="name">MaterialGatePass</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">gate.pass</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">['&amp;',('status','=','req'),('Dept','=', uid)]</field>
+        <!--        <search>-->
+        <!--            <filter string="Pending My Approval" name="my_approval" domain="[('status', '=', 'req')]"/>
+/home/odoostaging/Documents/odoo141/odoo14/custom-addons/mtg/models/gatepass.py-->
+        <!--        </search>-->
+    </record>
+    <record id="action_material_check" model="ir.actions.act_window">
+        <field name="name">MaterialGatePass</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">gate.pass</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('status','=','sec')]</field>
+    </record>
+    <record id="action_material_return" model="ir.actions.act_window">
+        <field name="name">MaterialGatePass</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">gate.pass</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('status','=','open')]</field>
+    </record>
+    <!--&lt;!&ndash;    Pop up pin&ndash;&gt;-->
+    <!--    <record id="action_enter_pin" model="ir.actions.act_window">-->
+    <!--        <field name="name">Security password</field>-->
+    <!--        <field name="res_model">security.pin</field>-->
+    <!--        <field name="view_mode">form</field>-->
+    <!--        <field name="target">new</field>-->
+    <!--    </record>-->
+    <menuitem action="action_material_check" id="menu_gate_pass_check" name="Check" parent="menu_gate_pass_authorize" sequence="15"/>
+    <menuitem action="action_material_return" id="menu_gate_pass_return" name="Return Materials" parent="menu_gate_pass_authorize" sequence="15"/>
+    <menuitem action="action_material_gate_pass" id="menu_gate_pass_root" name="Material Gate Pass" sequence="10"/>
+    <menuitem action="action_material_authorize" id="menu_gate_pass_au" name="Authorize" parent="menu_gate_pass_authorize" sequence="10"/>
+</odoo>

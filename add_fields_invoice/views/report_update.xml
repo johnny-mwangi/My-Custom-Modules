@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_invoice_with_payments" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <div>
+                <span>
+                    <strong>Paybill Nubmber:</strong>
+                </span>
+                <span>910219</span>
+            </div>
+            <div class="row">
+                <div class="col-xs-6">
+                    <span>
+                        <strong>Collected By:</strong>
+                    </span>
+                    <span t-field="docs.collected_by"/>
+                    <br/>
+                    <span>
+                        <strong>ID Number:</strong>
+                    </span>
+                    <span t-field="docs.id_number"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+    <template id="add_pay_bill_to_sale_order" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[hasclass('clearfix')]" position="after">
+            <div>
+                <span>
+                    <strong>Paybill Nubmber:</strong>
+                </span>
+                <span>910219</span>
+            </div>
+        </xpath>
+    </template>
+</odoo>

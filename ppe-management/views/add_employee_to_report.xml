@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="ppe_issuance_pdf_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h3>PPE ISSUANCE REPORT</h3>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Employee Name</th>
+                                    <th style="border: 1px solid #000;">Department</th>
+                                    <th style="border: 1px solid #000;">Employee Number</th>
+                                    <th style="border: 1px solid #000;">Designation</th>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.employee.display_name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.department.name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.emp_no"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.designation"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <h4>PPE ISSUED:</h4>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Item Name</th>
+                                    <th style="border: 1px solid #000;">Quantity</th>
+                                    <th style="border: 1px solid #000;">Date Issued</th>
+                                    <th style="border: 1px solid #000;">Signature</th>
+                                </tr>
+                                <t t-foreach="doc.ppe_items" t-as="ppe_item">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.ppe_name.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.quantity"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.date_issued"/>
+                                        </td>
+<!--                                        <td style="border: 1px solid #000;">-->
+<!--                                            <t t-esc="ppe_item.signature_b"/>-->
+<!--                                        </td>-->
+                                        <td style="border: 1px solid #000;">
+                                            <img t-att-src="'data:image/png;base64,' + ppe_item.signature_b.decode('utf-8')"
+                                                 style="max-width: 100px; max-height: 50px;"/>
+                                        </td>
+
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="ppe_issuance_report_action" model="ir.actions.report">
+            <field name="name">PPE ISSUANCE REPORT</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ppe-management.ppe_issuance_pdf_report</field>
+            <field name="report_file">ppe-management.ppe_issuance_pdf_report</field>
+            <field name="print_report_name">'PPE REPORT'</field>
+            <field name="binding_model_id" ref="ppe-management.model_ppe_management"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

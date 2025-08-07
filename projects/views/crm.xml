@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Editing The Kanban View-->
+    <record id="crm_project_adjustments_kanban" model="ir.ui.view">
+        <field name="name">Project CRM Adjustments</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_kanban_content flex-grow-1']" position="inside">
+                <div class="custom-content">
+                    <field name="is_project"/>
+                </div>
+                <div class="custom-content">
+                    <field name="project_type"/>
+                </div>
+                <div class="custom-content">
+                    <field name="location"/>
+                </div>
+                <div class="custom-content">
+                    <field name="mounting_type"/>
+                </div>
+                <div class="custom-content">
+                    <field name="solar_system"/>
+                </div>
+                <div class="custom-content">
+                    <field name="system_phase"/>
+                </div>
+                <div class="custom-content">
+                    <field name="electricity_bill"/>
+                </div>
+                <div class="custom-content">
+                    <field name="quotation_deadline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    Edit Form View-->
+    <record id="crm_project_adjustments_form" model="ir.ui.view">
+        <field name="name">Project CRM Adjustments</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='lead_info']" position="after">
+                <group>
+                    <field name="is_project"/>
+                    <field name="project_name" invisible="1"/>
+                    <field name="project_type" invisible="is_project != True" required="is_project == True"
+                           options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <xpath expr="//group[@name='opportunity_partner']" position="inside">
+                    <table>
+                        <tr>
+                            <td><label for="email_tow"/></td>
+                            <td><field name="email_tow" string="Email 2" widget="email"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="email_three"/></td>
+                            <td><field name="email_three" string="Email 3" widget="email"/></td>
+                        </tr>
+                    </table>
+                </xpath>
+                <group string='Project Details' invisible="is_project != True or project_name != 'Solar Projects'">
+                    <field name="location" required="project_name == 'Solar Projects'"/>
+                    <field name="mounting_type" required="project_name == 'Solar Projects'"/>
+                    <field name="solar_system" required="project_name == 'Solar Projects'"/>
+                    <field name="system_phase" required="project_name == 'Solar Projects'"/>
+                    <field name="quotation_deadline" required="project_name == 'Solar Projects'"/>
+                    <field name="electricity_bill"/>
+                </group>
+                <!--                NPSL Group Fields-->
+                <group string='Project Details' invisible="is_project != True or project_name != 'NPSL Projects'">
+                    <field name="drawing_attachment"/>
+                    <field name="boq"/>
+                    <field name="load_schedule"/>
+                    <field name="other_attachment" widget="many2many_binary"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

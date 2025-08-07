@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="stage_0_pro" model="it.project.stage">
+            <field name="name">Pending Assignment</field>
+            <field name="sequence" eval="1"/>
+            <field name="fold" eval="False"/>
+        </record>
+        <record id="stage_1_pro" model="it.project.stage">
+            <field name="name">Assigned</field>
+            <field name="sequence" eval="2"/>
+            <field name="fold" eval="False"/>
+        </record>
+        <record id="stage_3_pro" model="it.project.stage">
+            <field name="name">In Progress</field>
+            <field name="sequence" eval="3"/>
+            <field name="fold" eval="False"/>
+            <field name="done" eval="False"/>
+        </record>
+        <record id="stage_4_pro" model="it.project.stage">
+            <field name="name">Alpha Test</field>
+            <field name="sequence" eval="4"/>
+            <field name="fold" eval="False"/>
+            <field name="done" eval="False"/>
+        </record>
+        <record id="stage_5_pro_max" model="it.project.stage">
+            <field name="name">Beta Test</field>
+            <field name="sequence" eval="5"/>
+            <field name="fold" eval="False"/>
+            <field name="done" eval="False"/>
+        </record>
+        <record id="stage_5_classy" model="it.project.stage">
+            <field name="name">Client Approval</field>
+            <field name="sequence" eval="6"/>
+            <field name="fold" eval="False"/>
+            <field name="done" eval="False"/>
+        </record>
+        <record id="stage_6_pro" model="it.project.stage">
+            <field name="name">Released</field>
+            <field name="sequence" eval="7"/>
+            <field name="fold" eval="False"/>
+            <field name="done" eval="True"/>
+        </record>
+    </data>
+</odoo>

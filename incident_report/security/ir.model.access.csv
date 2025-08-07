@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+incident_report.access_incident_report,access_incident_report,incident_report.model_incident_report,base.group_user,1,1,1,1
+incident_report.access_incident_wizards,access_incident_wizards,incident_report.model_incident_wizards,base.group_user,1,1,1,1
+incident_report.access_security_report,access_security_report,incident_report.model_security_report,base.group_user,1,1,1,1

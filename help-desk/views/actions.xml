@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="action_help_desk_tickets" model="ir.actions.act_window">
+            <field name="name">Help Desk Tickets</field>
+            <field name="res_model">helpdesk.ticket</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+        <record id="case_sub_category" model="ir.actions.act_window">
+            <field name="name">Case Subcategory</field>
+            <field name="res_model">helpdesk.subcategory</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record id="action_helpdesk_report" model="ir.actions.act_window">
+        <field name="name">IT Helpdesk Report</field>
+        <field name="res_model">helpdesk.ticket</field>
+        <field name="view_mode">graph</field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="it_project_action" model="ir.actions.act_window">
+        <field name="name">IT Project</field>
+        <field name="res_model">it.project</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

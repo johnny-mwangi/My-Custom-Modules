@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+batch_powder_raw_material.access_batch_raw_material,access_batch_raw_material,batch_powder_raw_material.model_batch_raw_material,base.group_user,1,1,1,0
+batch_powder_raw_material.access_powder_raw_materials,access_powder_raw_materials,batch_powder_raw_material.model_powder_raw_materials,base.group_user,1,1,1,0

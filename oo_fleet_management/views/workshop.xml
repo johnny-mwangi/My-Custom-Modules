@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- fleet.workshop tree view -->
+    <record id="fleet_workshop_view_tree" model="ir.ui.view">
+        <field name="name">fleet.workshop.view.tree</field>
+        <field name="model">fleet.workshop</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="truck_id"/>
+                <field name="location_id"/>
+                <field name="date"/>
+                <field name="state"/>
+            </tree></field>
+    </record>
+    <!-- fleet.workshop search view -->
+    <record id="fleet_workshop_view_search" model="ir.ui.view">
+        <field name="name">fleet.workshop.view.search</field>
+        <field name="model">fleet.workshop</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="truck_id"/>
+                <field name="date"/>
+            </search></field>
+    </record>
+    <!-- fleet.workshop form view -->
+    <record id="fleet_workshop_view_form" model="ir.ui.view">
+        <field name="name">fleet.workshop.view.form</field>
+        <field name="model">fleet.workshop</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button class="oe_highlight" invisible="state not in ['draft']" name="action_start" string="Start" type="object"/>
+                    <button invisible="state not in ['draft','in_progress']" name="action_cancel" string="Cancel"/>
+                    <button class="oe_highlight" invisible="state not in ['in_progress']" name="action_complete" string="Complete" type="object"/>
+                    <button invisible="state not in ['in_progress','cancel']" name="action_draft" string="Reset to Draft" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-exchange" invisible="stock_move_ids == []" name="action_get_stock_move_lines" string="Product Moves" type="object"/>
+                        <button class="oe_stat_button" icon="fa-usd" invisible="move_ids == []" name="action_get_account_moves" string="Journal Entries" type="object"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field invisible="1" name="stock_move_ids"/>
+                            <field invisible="1" name="move_ids"/>
+                            <field name="truck_id" readonly="state != 'draft'"/>
+                            <field name="analytic_account_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field domain="[('truck_id', '=', truck_id), ('is_closed', '=', False), ('company_id', 'in', (company_id, False))]" name="analytic_tag_id" readonly="state != 'draft'"/>
+                            <field name="location_id" readonly="state != 'draft'"/>
+                            <field name="company_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group colspan="2" string="Materials">
+                            <field name="scrap_ids" nolabel="1" readonly="state != 'draft'">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="scrap_qty"/>
+                                    <field name="product_uom_id"/>
+                                    <field invisible="1" name="location_id"/>
+                                    <field invisible="1" name="state"/>
+                                    <field invisible="1" name="product_uom_category_id"/>
+                                    <field invisible="1" name="scrap_location_id"/>
+                                    <field invisible="1" name="company_id"/>
+                                    <field invisible="1" name="workshop_id"/>
+                                    <field name="name" optional="hide"/>
+                                </tree></field>
+                        </group>
+                    </group>
+                </sheet>
+            </form></field>
+    </record>
+</odoo>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="return_operation_type_requisition" model="stock.picking.type">
+            <field name="name">Requisition AOB Return</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">EMPERQ/OUT</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="operation_type_requisition" model="stock.picking.type">
+            <field name="name">Requisition AOB</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">EMPERQ</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="return_operation_type_requisition"/>
+        </record>
+        <record id="destination_location_requisition" model="stock.location">
+            <field name="name">Employees Requisition</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+        <record id="npsl_destination_location" model="stock.location">
+            <field name="name">NPSL Employee</field>
+            <field name="usage">internal</field>
+            <field name="company_id">2</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+<!--        NPSL receive from NEI-->
+        <record id="npsl_receive_from_nei" model="stock.picking.type">
+            <field name="name">NPSL Receive From NEI</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">NPSL/IN</field>
+            <field name="use_create_lots">false</field>
+            <field name="company_id">2</field>
+            <field name="warehouse_id">2</field>
+        </record>
+<!--        NEI issue to NPSL-->
+        <record id="nei_issue_npsl" model="stock.picking.type">
+            <field name="name">NEI Issue NPSL</field>
+            <field name="code">outgoing</field>
+            <field name="sequence_code">NEI/OUT</field>
+            <field name="use_create_lots">false</field>
+            <field name="company_id">1</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <!--        NEI receive from NPSL-->
+        <record id="nei_receive_from_npsl" model="stock.picking.type">
+            <field name="name">NEI Receive From NPSL</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">NEI/IN</field>
+            <field name="use_create_lots">false</field>
+            <field name="company_id">1</field>
+            <field name="warehouse_id">1</field>
+        </record>
+
+        <!--        NPSL issue to NEI-->
+        <record id="npsl_issue_nei" model="stock.picking.type">
+            <field name="name">NPSL Issue NEI</field>
+            <field name="code">outgoing</field>
+            <field name="sequence_code">NPSL/OUT</field>
+            <field name="use_create_lots">false</field>
+            <field name="company_id">2</field>
+            <field name="warehouse_id">2</field>
+        </record>
+
+<!--        Maintenance Operation types-->
+        <record id="return_maintenance_materials" model="stock.picking.type">
+            <field name="name">Maintenance Requisition Return</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">MAI/OUT</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="maintenance_material_issuance" model="stock.picking.type">
+            <field name="name">Maintenance Requisition</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">MAINT/REQ</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="return_maintenance_materials"/>
+        </record>
+        <record id="location_maintenance_department" model="stock.location">
+            <field name="name">Maintenance Stock</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+
+<!--        IT Operation & Location-->
+        <record id="it_requisition_return" model="stock.picking.type">
+            <field name="name">IT Requisition Return</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">IT/OUT</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="from_stock_to_it" model="stock.picking.type">
+            <field name="name">IT Requisition</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">IT/AREQ</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="it_requisition_return"/>
+        </record>
+        <record id="location_it_department_equipments" model="stock.location">
+            <field name="name">IT Inventory</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">true</field>
+        </record>
+
+
+    </data>
+</odoo>

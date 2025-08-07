@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="certificate_of_analysis_generation">
+            <t t-call="web.html_container">
+                <!--                <style type="text/css">-->
+                <!--                    .mb-0{-->
+                <!--                    display: none;-->
+                <!--                    }-->
+                <!--                    .row{-->
+                <!--                    display: none;-->
+                <!--                    }-->
+                <!--                </style>-->
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <div style="position: absolute; top: 15; right: 0;">
+                                            <p>
+                                                DOCUMENT NUMBER: NEI/QC/COA/01
+                                                <br></br>
+                                                REVISION STATUS:00
+                                                <br></br>
+                                                ISSUE DATE:14/12/2023
+                                                <br></br>
+                                            </p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="left: 0;">
+                                            <div t-if="doc.powder_logo" t-field="doc.powder_logo"
+                                                 t-options="{'widget': 'image', 'width': 150, 'height': 90, 'img_style': 'max-height:30pt;max-width:50%;', 'img_align': 'left'}"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <center>
+                                <b>
+                                    <h3>CERTIFICATE OF ANALYSIS</h3>
+                                </b>
+                            </center>
+                            <br/>
+                            <table>
+                                <tr>
+                                    <td>Product Name:</td>
+                                    <td>
+                                        <t t-esc="doc.product_name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Date:</td>
+                                    <td>
+                                        <t t-esc="doc.date_developed"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Lot Number:</td>
+                                    <td>
+                                        <t t-esc="doc.lot_number"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Chemistry:</td>
+                                    <td>
+                                        <t t-esc="doc.chem"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Product Finish:</td>
+                                    <td>
+                                        <t t-esc="doc.product_finish"/>
+                                    </td>
+                                </tr>
+
+                            </table>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Test Parameter</th>
+                                    <th style="border: 1px solid #000;">Test method/Specification</th>
+                                    <th style="border: 1px solid #000;">Result</th>
+                                </tr>
+                                <t t-foreach="doc.parameters_id" t-as="parameters">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="parameters.parameter"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="parameters.methods"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="parameters.result"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <br/>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Designation</th>
+                                    <th style="border: 1px solid #000;">Name</th>
+                                    <th style="border: 1px solid #000;">Sign</th>
+                                    <th style="border: 1px solid #000;">Date</th>
+                                </tr>
+                                <t t-foreach="doc.responsible_id" t-as="in_charge">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="in_charge.designation"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="in_charge.name"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000;">
+                                            <div t-if="in_charge.sign" t-field="in_charge.sign"
+                                                 t-options="{'widget': 'image', 'width': 200, 'height': 90, 'img_style': 'max-height:30pt;max-width:150%;', 'img_align': 'center'}"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="in_charge.date_signed"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="Certificate_of_analysis_report" model="ir.actions.report">
+            <field name="name">PDF Certificate Of Analysis</field>
+            <field name="model">certificate.analysis</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">powder-development.certificate_of_analysis_generation</field>
+            <field name="report_file">powder-development.certificate_of_analysis_generation</field>
+            <field name="print_report_name">'Certificate Of Analysis'</field>
+            <field name="binding_model_id" ref="powder-development.model_certificate_analysis"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

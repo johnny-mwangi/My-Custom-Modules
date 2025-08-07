@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="add_the_bypass_work_order" model="ir.ui.view">
+        <field name="name">Adding A Bypass Work Order Function</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <field name="sequence_code" position="after">
+                <field name="bypass_workorder" widget="boolean_toggle"/></field>
+        </field>
+    </record>
+</odoo>

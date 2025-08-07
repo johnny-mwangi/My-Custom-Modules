@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+graphic-design.access_graphic_design,access_graphic_design,model_graphic_design,base.group_user,1,1,1,1
+graphic-design.access_graphics_approvals,access_graphics_approvals,model_graphics_approvals,base.group_user,1,1,1,1

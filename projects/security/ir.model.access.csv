@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+projects.access_project_wizards,access_project_wizards,projects.model_project_wizards,base.group_user,1,1,1,1
+projects.access_project_boms,access_project_boms,projects.model_project_boms,base.group_user,1,1,1,1
+projects.access_tool_tracking,access_tool_tracking,projects.model_tool_tracking,base.group_user,1,1,1,1
+projects.access_project_time_sheet,access_project_time_sheet,projects.model_project_time_sheet,base.group_user,1,1,1,1
+projects.access_project_sub_tasks,access_project_sub_tasks,projects.model_project_sub_tasks,base.group_user,1,1,1,1
+projects.access_npsl_bom_products,access_npsl_bom_products,projects.model_npsl_bom_products,base.group_user,1,1,1,1
+projects.access_n_power_quotation,access_n_power_quotation,projects.model_n_power_quotation,base.group_user,1,1,1,1
+projects.access_project_logs,access_project_logs,projects.model_project_logs,base.group_user,1,1,1,1
+projects.access_production_stages,access_production_stages,projects.model_production_stages,base.group_user,1,1,1,0
+projects.access_production_stages_slave,access_production_stages_slave,projects.model_production_stages_slave,base.group_user,1,1,1,0
+projects.access_guidelines,access_guidelines,projects.model_guidelines,base.group_user,1,1,1,0

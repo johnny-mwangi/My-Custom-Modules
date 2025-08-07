@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+asset-management.access_component,access_component,model_component,base.group_user,1,1,1,1
+asset-management.access_asset_item,access_asset_item,model_asset_item,base.group_user,1,1,1,1
+asset-management.access_peripherals,access_peripherals,model_peripherals,base.group_user,1,1,1,1
+asset-management.access_software,access_software,model_software,base.group_user,1,1,1,1
+asset-management.access_selection_items,access_selection_items,model_selection_items,base.group_user,1,1,1,1
+asset-management.access_hod_approval,access_hod_approval,model_hod_approval,base.group_user,1,1,1,1
+asset-management.access_linked_asset,access_linked_asset,model_linked_asset,base.group_user,1,1,1,1
+asset-management.access_port_check,access_port_check,model_port_check,base.group_user,1,1,1,1
+asset-management.access_preventive_maintenance,access_preventive_maintenance,model_preventive_maintenance,base.group_user,1,1,1,1
+asset-management.access_renewal_log,access_renewal_log,model_renewal_log,base.group_user,1,1,1,1
+asset-management.access_dispose_asset,access_dispose_asset,model_dispose_asset,base.group_user,1,1,1,1
+asset-management.access_network_ips,access_network_ips,model_network_ips,base.group_user,1,1,1,1
+

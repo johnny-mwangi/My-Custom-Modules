@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="corrective_action_view_form" model="ir.ui.view">
+        <field name="name">corrective_action_view_form</field>
+        <field name="model">corrective.action</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" string="Corrective Action Request Form">
+                <header>
+                    <field name="nc_status" widget="statusbar" statusbar_visible="R,I,P,C,T,immediate"/>
+                    <button name="update_corrective_action" type="object" class="oe_highlight" string="Issue NC" invisible="nc_status != 'D'"/>
+                    <button name="update_corrective_action" type="object" class="oe_highlight" string="Root Cause Analysis" invisible="nc_status != 'R'"/>
+                    <button name="update_corrective_action" type="object" class="oe_highlight" string="Correction" invisible="nc_status != 'immediate'"/>
+                    <button name="update_corrective_action" type="object" class="oe_highlight" string="Corrective Action" invisible="nc_status != 'I'"/>
+                    <button name="update_corrective_action" type="object" class="oe_highlight" string="Review Corrective Action" invisible="nc_status != 'P'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="ncr_no"/>
+                        </h1>
+                    </div>
+                    <group string="Non Conformity">
+                        <group>
+                            <field name="issued_by" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date_issued"/>
+                            <field name="car_attachment"/>
+                        </group>
+                        <group>
+                            <field name="issuing_to" invisible="1"/>
+                            <field invisible="issuing_to == 'multiple'" name="issued_to" options="{'no_create': True, 'no_open': True}"/>
+                            <field invisible="issuing_to == 'multiple'" name="issued_department" options="{'no_create': True, 'no_open': True}"/>
+                            <field invisible="issuing_to != 'multiple'" name="multiple_employees" options="{'no_create': True}" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="nc"/>
+                            <field name="nc_description" invisible="1"/>
+                        </group>
+                    </group>
+                    <group invisible="nc_status in ('D', 'R')">
+                        <field name="im_action_date"/>
+                        <field name="im_action"/>
+                    </group>
+                    <group invisible="nc_status in ('D', 'R')" string="Corrective Action Taken">
+                        <field name="rt_analysis"/>
+                        <field name="cr_action"/>
+                        <field name="cr_action_date"/>
+                    </group>
+                    <group invisible="nc_status in ('D', 'R', 'I', 'P')" string="MR Response">
+                        <field name="ass_mr" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="ass_mr_remarks"/>
+                        <field name="mr_app_date"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form></field>
+    </record>
+    <record id="corrective_action_view_kanban" model="ir.ui.view">
+        <field name="name">corrective.action.kanban</field>
+        <field name="model">corrective.action</field>
+        <field name="arch" type="xml">
+            <kanban create="1" default_group_by="nc_status">
+                <field name="issued_by"/>
+                <field name="issued_to"/>
+                <field name="issued_department"/>
+                <field name="date_issued"/>
+                <field name="mr_app_date"/>
+                <field name="nc"/>
+                <field name="nc_status" options='{"quick_create": false}'/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t t-if="record.nc.raw_value">
+                                        <field name="nc"/>
+                                        :
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t t-if="record.issued_department.raw_value">
+                                            <field name="issued_department"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.issued_to.raw_value">
+                                            Issued To:
+                                            <field name="issued_to"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t t-if="record.issued_by.raw_value">
+                                            Raised By:
+                                            <field name="issued_by"/>
+                                        </t>
+                                    </li>
+                                </ul>
+                                <div class="o_kanban_record_bottom" t-if="!selection_mode">
+                                    <ul>
+                                        <li>
+                                            <span t-if="record.date_issued.raw_value">
+                                                Raised:
+                                                <field name="date_issued"/>
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <span t-if="record.mr_app_date.raw_value">
+                                                Closed:
+                                                <field name="mr_app_date"/>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban></field>
+    </record>
+    <record id="corrective_action_view_access" model="ir.ui.view">
+        <field name="name">corrective.action.access</field>
+        <field name="model">user.employee.department</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user"/>
+                <field name="employee"/>
+                <field name="department"/>
+            </tree></field>
+    </record>
+</odoo>

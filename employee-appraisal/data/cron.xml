@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="0">
+        <record id="ir_cron_probation_evaluation" model="ir.cron">
+            <field name="name">Probation Evaluation Reminder</field>
+            <field name="model_id" ref="model_employee_probation"/>
+            <field name="state">code</field>
+            <field name="code">model.send_reminder_and_update()</field>
+            <field name="active" eval="True"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">2</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+        </record>
+    </data>
+</odoo>

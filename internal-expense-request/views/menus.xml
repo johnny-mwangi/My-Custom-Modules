@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <menuitem id="request_petty_cash"
+                  name="Internal Expense"
+                  action="internal-expense-request.home_action"
+                  sequence="1"/>
+        <menuitem id="hod_approval_filter"
+                  name=" Pending HOD Approval"
+                  parent="request_petty_cash"
+                  action="internal-expense-request.action_petty_cash_hod"
+                  sequence="2"/>
+        <menuitem id="hr_approval_filter"
+                  name="Pending HR Approval"
+                  parent="request_petty_cash"
+                  action="internal-expense-request.action_petty_cash_hr"
+                  sequence="3"/>
+        <menuitem id="md_approval_filter"
+                  name="Pending Finance Approval"
+                  parent="request_petty_cash"
+                  action="internal-expense-request.action_petty_cash_md"
+                  sequence="4"/>
+        <menuitem id="view_all"
+                  name="All Requests"
+                  parent="request_petty_cash"
+                  action="internal-expense-request.adjusted_action_for_view_all"
+                  sequence="5"/>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="help_desk_wizard_form" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Ticket Status">
+                <group>
+                    <field name="ticket_id" invisible="1"/>
+                    <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="pin"/>
+                    <field name="case_type"/>
+                    <field name="it_priority"/>
+
+                </group>
+                <footer>
+                    <button name="action_assign" string="Assign" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+<!--    Re assign the IT request-->
+     <record id="ask_for_a_hand" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="ticket_id" invisible="1"/>
+                    <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_ask_for_assistance" string="Confirm" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="root_cause_action_form" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Ticket Status">
+                <group>
+                    <field name="pin"/>
+                    <field name="root_cause"/>
+                    <field name="immediate_action"/>
+                    <field name="outsource" widget="boolean_toggle"/>
+                    <field name="expected_deadline" invisible="outsource != True"/>
+
+                </group>
+                <footer>
+                    <button name="action_submit_root_cause" string="Submit" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_corrective_action_form" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Ticket Status">
+                <group>
+                    <field name="pin"/>
+                    <field name="corrective_action"/>
+                </group>
+                <footer>
+                    <button name="action_corrective_action" string="Submit" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_pending_user_form" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Ticket Status">
+                <group>
+                    <field name="pin"/>
+                    <field name="pending_user"/>
+                    <field name="rating"  widget="priority"/>
+
+
+                </group>
+                <footer>
+                    <button name="action_pending_user" string="Approve" type="object" class="btn-primary"/>
+                     <button name="decline_solution" string="Reject" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="hod_verification_action_form" model="ir.ui.view">
+        <field name="name">help.desk.wizard.form</field>
+        <field name="model">help.desk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Ticket Status">
+                <group>
+                    <field name="pin"/>
+                    <field name="hod_verification"/>
+                </group>
+                <footer>
+                    <button name="action_hod_verification" string="Approve" type="object" class="btn-primary"/>
+                    <button name="action_hod_decline" string="Reject" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="it_case_sub_categories_tree" model="ir.ui.view">
+        <field name="name">Case Sub Category Tree</field>
+        <field name="model">helpdesk.subcategory</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="case_type"/>
+            </tree>
+        </field>
+    </record>
+<!--    Graph For The Finding-->
+    <record id="graph_for_helpdesk_analysis" model="ir.ui.view">
+        <field name="name">Helpdesk Analysis</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="case_category" type="row"/>
+            </graph>
+        </field>
+    </record>
+
+</odoo>

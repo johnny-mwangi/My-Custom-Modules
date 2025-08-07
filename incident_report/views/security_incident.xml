@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="security_incident_report_form" model="ir.ui.view">
+        <field name="name">Security Incident Report Form</field>
+        <field name="model">security.report</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+                <header>
+                    <button name="action_submit_report" class="oe_highlight" type="object" string="Submit" invisible="state != 'new'"/>
+                    <button name="action_verify_report" class="oe_highlight" type="object" string="Verify Report" invisible="state != 'verification'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="incident_number" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="incident_date" readonly="state != 'new'"/>
+                            <field name="reported_by" readonly="state != 'new'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="incident_description" readonly="state != 'new'"/>
+                            <field name="hr_comments" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="reporting_date"/>
+                            <field name="action_taken" readonly="state != 'new'"/>
+
+                            <field name="approval_deadline" readonly="1"/>
+                            <field name="verification_time" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="security_incident_report_tree_view" model="ir.ui.view">
+        <field name="name">Security Incident Report Tree View</field>
+        <field name="model">security.report</field>
+        <field name="arch" type="xml">
+            <tree delete="false">
+                <field name="incident_number"/>
+                <field name="incident_date"/>
+                <field name="reporting_date"/>
+                <field name="reporting_date"/>
+                <field name="incident_description"/>
+            </tree>
+        </field>
+    </record>
+    <record id="security_incident_report_verification_form" model="ir.ui.view">
+        <field name="name">Incident Verification Form</field>
+        <field name="model">incident.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_security_report" type="object" string="Verify Report" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

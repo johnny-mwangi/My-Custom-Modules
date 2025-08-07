@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_itm" model="ir.ui.view">
+        <field name="name">asset.itm.form</field>
+        <field name="model">asset.item</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <field clickable="0" name="state" statusbar_visible="p_reg,inventory,issued,repair,bad" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check" name="preventive_maintenance" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Preventive
+                                    <br/>
+                                    Maintenance
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-globe icon" name="preventive_maintenance_hist" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Preventive
+                                    <br/>
+                                    History
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-truck" invisible="state != 'inventory'" name="asset_issuance" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Issue
+                                    <br/>
+                                    Asset
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" invisible="state == 'new'" name="action_open_transfer" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Issuance
+                                    <br/>
+                                    History
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-undo" invisible="state in ['new', 'inventory', 'p_reg']" name="action_return" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Return
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-trash" invisible="state != 'inventory'" name="action_dispose" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Dispose
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="product_issued" options="{'no_create': True, 'no_open': True}" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="image" options="{'size': (200, 200)}" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="image"/>
+                        <group>
+                            <field name="asset_number" readonly="1"/>
+                            <!--                            <field name="name"-->
+                            <!--                                   attrs="{'readonly':['|','|',('state', '=', 'inventory'),('state', '=', 'issued'),('state', '=', 'repair')]}"/>-->
+                            <field name="asset_category"/>
+                            <field name="manufacturer" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="lpo" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="vendor_id" options="{'no_create': True, 'no_open': True}" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="serial_number" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="bios_serial_number" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="issued_to" options="{'no_create': True, 'no_open': True}" readonly="state != 'inventory'"/>
+                            <field name="issue_reason" readonly="state != 'inventory'"/>
+                            <field name="issue_remarks" readonly="state != 'inventory'"/>
+                            <field invisible="1" name="maintenance_status"/>
+                            <field invisible="1" name="asset_checked"/>
+                            <field invisible="1" name="Asset"/>
+                        </group>
+                        <group>
+                            <field name="warranty_status" widget="boolean_toggle"/>
+                            <field name="purchase_date" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="warranty" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="warranty_expiry" readonly="1"/>
+                            <field name="price" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="maintenance_frequency"/>
+                            <field name="maintenance_date" readonly="0"/>
+                        </group>
+                        <group string="Available Features">
+                            <group>
+                                <field name="net_card" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="bluetooth" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="fingerprint" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="headphone" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="trackpad" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="track_point" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="camera" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="speakers" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="face" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="cd" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="sc_card" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <field name="fan" readonly="state == 'inventory' or state == 'issued' or state == 'repair'" widget="boolean_toggle"/>
+                                <!--                                <field name="ethernet" widget="boolean_toggle"-->
+                                <!--                                       attrs="{'readonly':['|','|',('state', '=', 'inventory'),('state', '=', 'issued'),('state', '=', 'repair')]}"/>-->
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Processor Details">
+                                <field name="graph_manufacturer" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                                <field name="processor_det" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            </group>
+                            <group string="Graphics Details">
+                                <field name="manu_graph" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                                <field name="size_det" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            </group>
+                            <group string="RAM Slots">
+                                <field name="form_factor" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                                <field name="slot" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="usb" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="usb_c" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="ethernet_port" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="vga" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                        </group>
+                        <group>
+                            <field name="display" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="hdmi" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="dvi" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                            <field name="power" readonly="state == 'inventory' or state == 'issued' or state == 'repair'"/>
+                        </group>
+                        <group invisible="asset_checked != 'yes'" string="Condition Checks">
+                            <group>
+                                <field name="usb_a_check" readonly="1"/>
+                                <field name="usb_c_check" readonly="1"/>
+                                <field name="ethernet_port_check" readonly="1"/>
+                                <field name="vga_check" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="display_check" readonly="1"/>
+                                <field name="hdmi_check" readonly="1"/>
+                                <field name="dvi_check" readonly="1"/>
+                                <field name="power_check" readonly="1"/>
+                                <field invisible="1" name="available_update"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="">
+                                <field invisible="asset_checked != 'yes'" name="net_card_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="bluetooth_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="fingerprint_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="headphone_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="trackpad_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="track_point_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="keyboard" readonly="1" widget="boolean_toggle"/>
+                            </group>
+                            <group string="">
+                                <field invisible="asset_checked != 'yes'" name="camera_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="speakers_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="face_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="cd_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="sc_card_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="fan_check" readonly="1" widget="boolean_toggle"/>
+                                <field invisible="asset_checked != 'yes'" name="monitor" readonly="1" widget="boolean_toggle"/>
+                            </group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="software_page" string="Installed Software">
+                            <field name="software_ids"><tree create="0" editable="bottom">
+                                    <field name="software_name"/>
+                                    <field name="expiry_date"/>
+                                    <field name="software_version"/>
+                                    <field name="software_description"/>
+                                </tree></field>
+                        </page>
+                        <page name="Peripherals" string="Peripherals">
+                            <field domain="[('status', '=', 'open')]" name="peripherals_ids">
+                                <tree>
+                                    <field name="asset_name"/>
+                                    <field name="model"/>
+                                    <field name="serial_number"/>
+                                    <field invisible="1" name="issue_status"/>
+                                    <button calss="oe_highlight" invisible="issue_status != 'in_inventory'" name="issue_peripheral" string="Issue" type="object"/>
+                                    <button calss="oe_highlight" invisible="issue_status != 'issued'" name="return_peripheral" string="Return" type="object"/>
+                                </tree></field>
+                        </page>
+                        <page name="Components" string="Components">
+                            <field domain="[('status', '=', 'open')]" name="component_ids"/>
+                        </page>
+                        <page name="linked_assets" string="Linked Secondary Assets">
+                            <field domain="[('status', '=', 'open')]" name="linked_ids">
+                                <tree create="0">
+                                    <field name="asset_category"/>
+                                    <field name="name"/>
+                                    <field name="serial_no"/>
+                                    <field name="status"/>
+                                </tree></field>
+                        </page>
+                    </notebook>
+                        <button class="oe_highlight" invisible="asset_checked != 'no'" name="asset_checklist" string="Check Asset" type="object"/>
+                        <button class="oe_highlight" invisible="asset_checked != 'yes'" name="submit_registration" string="Submit Registration" style="margin-right: 10px;" type="object"/>
+                        <button class="oe_highlight" invisible="state != 'p_reg'" name="approve_registration" string="Approve Registration" style="margin-right: 10px;" type="object"/>
+                        <button class="oe_highlight" invisible="state != 'p_reg'" name="reject_registration" string="Reject Registration" type="object"/>
+                        <button class="oe_highlight" invisible="available_update != 'open'" name="do_update" string="Save Updates" type="object"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form></field>
+    </record>
+    <record id="view_asset_item_tree" model="ir.ui.view">
+        <field name="name">asset.itm.tree</field>
+        <field name="model">asset.item</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="asset_number"/>
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="asset_category"/>
+                <field name="model"/>
+                <field name="manufacturer"/>
+                <field name="serial_number"/>
+                <field name="bios_serial_number"/>
+                <field name="purchase_date" optional="show"/>
+                <field name="price" optional="show"/>
+                <field name="warranty" optional="show"/>
+                <field name="net_card" optional="show"/>
+            </tree></field>
+    </record>
+    <record id="view_asset_assets_kanban" model="ir.ui.view">
+        <field name="name">IT Assets</field>
+        <field name="model">asset.item</field>
+        <field name="arch" type="xml">
+            <kanban create="1" delete="0">
+                <field name="name"/>
+                <field name="asset_category"/>
+                <field name="model"/>
+                <field name="serial_number"/>
+                <field name="issued_to"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click o_kanban_record_has_image">
+                            <div class="oe_kanban_details">
+                                <field class="oe_kanban_left" name="image" options="{'size': (150, 150)}" widget="image"/>
+                                <div class="float-right">
+                                    <strong class="o_kanban_record_title">
+                                        <field class="float-right" name="name"/>
+                                    </strong>
+                                    <div t-if="record.asset_category.value">
+                                        <t t-esc="record.asset_category.value"/>
+                                    </div>
+                                    <div t-if="record.model.value">
+                                        <t t-esc="record.model.value"/>
+                                    </div>
+                                    <div t-if="record.serial_number.value">
+                                        <t t-esc="record.serial_number.value"/>
+                                    </div>
+                                    <div t-if="record.issued_to.value">
+                                        <t t-esc="record.issued_to.value"/>
+                                    </div>
+                                    <div t-if="record.state.value">
+                                        <span aria-label="Status" class="fa fa-circle text-success" role="img" title="Status">
+                                        </span>
+                                        <button class="btn btn-secondary">
+                                            <t t-esc="record.state.value"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban></field>
+    </record>
+</odoo>

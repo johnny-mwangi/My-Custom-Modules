@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Main Menu Item -->
+    <menuitem id="menu_employee_gate_pass_root"
+              name="Employee Gate Pass"
+              sequence="10"
+              action="action_employee_gate_pass_upgrade"/>
+
+    <!-- Sub Menu Item -->
+<!--    <menuitem id="menu_employee_gate_pass" name="Gate Passes" parent="menu_employee_gate_pass_root"  sequence="10"/>-->
+</odoo>

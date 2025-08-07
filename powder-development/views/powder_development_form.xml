@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Sample Request form-->
+    <record id="sample_development_request" model="ir.ui.view">
+        <field name="name">Powder Sample Development Requests</field>
+        <field name="model">powder.sampling</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="submit_sampling_request" type="object" string="Submit Request" class="oe_highlight"
+                            invisible="state != 'new'"/>
+                    <button name="action_start_sample_development" type="object" string="Start/Terminate"
+                            class="oe_highlight" invisible="state != 'to_start'"/>
+                    <button name="action_finish_sample" type="object" string="Mark As Done" class="oe_highlight"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_client_approval" type="object" string="Approve/Reject" class="oe_highlight"
+                            invisible="state != 'client_approval'"/>
+                    <button name="create_a_coa" class="oe_highlight" string="Create COA" type="object"
+                            invisible="state != 'create_coa'"/>
+                    <button name="approve_coa" class="oe_highlight" string="Approve COA" type="object"
+                            invisible="state != 'approve_coa'"/>
+                    <button name="create_sample_development_manufacturing_order" class="oe_highlight" string="Create MO"
+                            type="object"
+                            invisible="state != 'manufacturing'"/>
+                    <button name="action_skip_mo_creation" type="object" string="Skip" class="oe_highlight"
+                            invisible="state != 'manufacturing'" groups="powder-development.can_view_bom_group"/>
+                    <field name="can_create_coa" invisible="1"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button class="oe_stat_button" icon="fa-pencil" name="edit_product_details" type="object"
+                                invisible="state in ['new', 'to_start', 'cancel']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Edit Product Details
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="view_attempts_log" type="object"
+                                invisible="state in ['new', 'to_start', 'cancel']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Attempts Logs
+                                    <field name="counter" nolabel="1" widget="statinfo"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-flask" name="view_all_boms" type="object"
+                                groups="powder-development.can_view_bom_group">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    BOM
+                                    <field name="bom_counter" nolabel="1" widget="statinfo"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-check" name="open_certificates" type="object"
+                                invisible="state in ['new', 'to_start', 'in_progress', 'cancel']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    COA(s)
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-check" name="raise_requisition" type="object"
+                                invisible="state in ['new', 'to_start', 'create_coa', 'cancel', 'approve_coa', 'client_approval', 'done']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Raise Requisition
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-truck" name="check_requisition" type="object"
+                                invisible="state in ['new', 'to_start', 'cancel']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    View Requisition
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-wrench" name="view_sample_powder_production" type="object"
+                                invisible="state in ['new', 'to_start']">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    View MO
+                                    <field name="mo_counter" nolabel="1" widget="statinfo"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="reference"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="requestor" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'new'"/>
+                            <field name="source_reference" readonly="state != 'new'"/>
+                            <field name="client_suggestion" readonly="state != 'new'"/>
+                            <field name="powder_finish" readonly="state != 'new'"/>
+                            <field name="powder_use" readonly="state != 'new'"/>
+
+                            <label for="projected_qty" string="Projected Quantity"/>
+                            <div class="o_row g-0 d-flex">
+                                <field name="projected_qty" readonly="state != 'new'"/>
+                                <div class="o_row flex-grow-0">
+                                    /
+                                </div>
+                                <field name="unit_of_measure"/>
+                            </div>
+
+                            <field name="customer" readonly="state != 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="output" readonly="state != 'new'" required="state == 'new'"/>
+<!--                            <field name="attachment" widget="many2many_binary"/>-->
+                        </group>
+                        <group>
+                            <field name="request_date"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="total_time" readonly="1"/>
+                            <field name="product_name" readonly="1"/>
+                            <field name="product_reference" readonly="1"/>
+                            <field name="sample_attachment" readonly="1"/>
+                            <field name="client_approval_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook groups="powder-development.can_view_bom_group">
+                        <page string="Request Raw Materials">
+                            <field name="item_ids"
+                                   readonly="state in ['new', 'create_coa', 'cancel', 'approve_coa', 'client_approval', 'done']">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Sample Request Tree view-->
+    <record id="sample_dev_tree_view" model="ir.ui.view">
+        <field name="name">Powder Sample Development Requests Tree View</field>
+        <field name="model">powder.sampling</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="reference"/>
+                <field name="requestor"/>
+                <field name="client_suggestion"/>
+                <field name="source_reference"/>
+                <field name="powder_finish"/>
+                <field name="powder_use"/>
+                <field name="projected_qty"/>
+                <field name="customer"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state== 'in_progress'" decoration-info="state== 'client_approval'"
+                       decoration-muted="state== 'create_coa'" decoration-success="state=='done'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Sample Approval/Rejection log-->
+    <record id="sample_attempt_log" model="ir.ui.view">
+        <field name="name">Powder Attempts Logs</field>
+        <field name="model">sampling.attempts</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="reference"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="action_time"/>
+                <field name="state"/>
+                <field name="time_taken"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="assessment_form_log" model="ir.actions.act_window">
+        <field name="name">Assets Checklist</field>
+        <field name="res_model">assessment.questions</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="check_frequency_creation" model="ir.actions.act_window">
+        <field name="name">Maintenance Frequency</field>
+        <field name="res_model">frequency.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.ui.menu" id="assessment_form_menu">
+        <field name="name">Checklist</field>
+        <field name="sequence" eval="2"/>
+        <field name="parent_id" ref="maintenance.menu_maintenance_title"/>
+        <field name="action" ref="assessment_form_log"/>
+    </record>
+    <record model="ir.ui.menu" id="assessment_frequency_menu">
+        <field name="name">Frequency</field>
+        <field name="sequence" eval="3"/>
+        <field name="parent_id" ref="maintenance.menu_maintenance_title"/>
+        <field name="action" ref="check_frequency_creation"/>
+    </record>
+</odoo>

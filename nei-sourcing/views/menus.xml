@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="sourcing_main_menu_item"
+                  name="Sourcing"
+                  action="nei_sourcing_view"
+                  sequence="1"/>
+    </data>
+</odoo>

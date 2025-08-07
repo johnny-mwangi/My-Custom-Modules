@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sequence_for_sample_development" model="ir.sequence">
+            <field name="name">Powder Sample Development Sequence</field>
+            <field name="code">sample.development</field>
+            <field name="prefix">PSD-</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+        </record>
+
+        <record id="sequence_for_raw_materials" model="ir.sequence">
+            <field name="name">Powder Sample Development Raw Material Sequence</field>
+            <field name="code">sample.raw_materials</field>
+            <field name="prefix">PSD/RM-</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+        </record>
+
+    </data>
+</odoo>

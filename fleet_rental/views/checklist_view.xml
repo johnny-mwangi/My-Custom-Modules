@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="car_rental_contract_checklist_form_view" model="ir.ui.view">
+            <field name="name">car_rental_contract_checklist_form_view.form</field>
+            <field name="model">car.rental.contract</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form create="false" string="car_checklist2">
+                    <header>
+                        <button class="oe_highlight" invisible="state != 'checking' or check_verify == True" name="action_verify" string="Create invoice" type="object"/>
+                        <field name="state" statusbar_visible="checking" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1" string="Contract"/>
+                                <field name="customer_id" readonly="1" string="Customer"/>
+                                <field name="vehicle_id" readonly="1" string="Vehicle"/>
+                                <field invisible="1" name="check_verify"/>
+                            </group>
+                            <group>
+                                <field name="damage_cost"/>
+                                <field class="oe_inline" name="attachment_ids" readonly="1" widget="many2many_binary"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Checklist">
+                                <field name="checklist_line"><tree create="false" editable="bottom" string="Fleet Checklist Lines">
+                                        <field name="name"/>
+                                        <field name="checklist_active"/>
+                                        <field name="price"/>
+                                    </tree></field>
+                                <div>
+                                    <group class="oe_subtotal_footer oe_right">
+                                        <field name="total"/>
+                                        <field name="tools_missing_cost"/>
+                                        <field name="damage_cost_sub"/>
+                                        <field class="oe_subtotal_footer_separator" name="total_cost"/>
+                                    </group>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form></field>
+        </record>
+        <record id="car_rental_contract_checklist_tree_view" model="ir.ui.view">
+            <field name="name">car_rental_contract_checklist_tree_view.tree</field>
+            <field name="model">car.rental.contract</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree create="false" string="car_contract_result2">
+                    <field name="name" string="Contract"/>
+                    <field name="customer_id" string="Renter"/>
+                    <field name="state"/>
+                </tree></field>
+        </record>
+        <record id="action_fleet_rent_checklist" model="ir.actions.act_window">
+            <field name="name">Checklist</field>
+            <field name="res_model">car.rental.contract</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state', 'in', ('running', 'checking'))]</field>
+            <field name="view_id" ref="car_rental_contract_checklist_form_view"/>
+        </record>
+        <record id="action_fleet_rent_checklist_form" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="car_rental_contract_checklist_form_view"/>
+            <field name="act_window_id" ref="action_fleet_rent_checklist"/>
+        </record>
+        <record id="action_fleet_rent_checklist_tree" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="car_rental_contract_checklist_tree_view"/>
+            <field name="act_window_id" ref="action_fleet_rent_checklist"/>
+        </record>
+        <menuitem action="action_fleet_rent_checklist" id="menu_car_checklist" name="Checklist" parent="menu_car_parent" sequence="2"/>
+    </data>
+</odoo>

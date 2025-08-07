@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_vendor_complaint" model="mail.template">
+            <field name="name">Vendor Complaint Email Template</field>
+            <field name="model_id" ref="Vendor_complaint.model_vendor_complaint"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

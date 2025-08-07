@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    <menuitem id="corrective_action_raise_nc_menu"-->
+<!--              name="Raise Non-Conformity"-->
+<!--              sequence="2"-->
+<!--              parent="corrective_action_menu"-->
+<!--              action="action_raise_nc_action_wizard"-->
+<!--    />-->
+<!--    <menuitem id="corrective_actionnc_menu"-->
+<!--              name="NC Logs"-->
+<!--              sequence="3"-->
+<!--              action="action_non_conformity_log"-->
+<!--              parent="corrective_action_menu"-->
+<!--    />-->
+</odoo>

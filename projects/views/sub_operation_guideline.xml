@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="getting_some_guide" model="ir.ui.view">
+        <field name="name">Project Board Sub Timing</field>
+        <field name="model">guidelines</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="parent_board" invisible="1"/>
+                        <field name="production_ids">
+                            <tree editable="button">
+                                <field name="operation"/>
+                                <field name="stage_time"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

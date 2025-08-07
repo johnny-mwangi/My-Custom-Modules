@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="asset_port_check" model="ir.ui.view">
+        <field name="name">Check Ports</field>
+        <field name="model">port.check</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="1">
+                <sheet>
+                    <group string="Check If Is In Good Condition">
+                        <group string="USB_A">
+                            <field name="usb" readonly="1"/>
+                            <field invisible="usb &lt; 1" name="usb1" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 2" name="usb2" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 3" name="usb3" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 4" name="usb4" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 5" name="usb5" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 6" name="usb6" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 7" name="usb7" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 8" name="usb8" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 9" name="usb9" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 10" name="usb10" widget="boolean_toggle"/>
+                        </group>
+                        <group string="USB-C">
+                            <field name="usb_c" readonly="1"/>
+                            <field invisible="usb_c &lt; 1" name="usb_c1" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 2" name="usb_c2" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 3" name="usb_c3" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 4" name="usb_c4" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 5" name="usb_c5" widget="boolean_toggle"/>
+                        </group>
+                        <group readonly="1" string="Ethernet">
+                            <field name="ethernet_port" readonly="1"/>
+                            <field invisible="ethernet_port &lt; 1" name="ethernet_1" widget="boolean_toggle"/>
+                            <field invisible="ethernet_port &lt; 2" name="ethernet_2" widget="boolean_toggle"/>
+                            <field invisible="ethernet_port &lt; 3" name="ethernet_3" widget="boolean_toggle"/>
+                            <field invisible="ethernet_port &lt; 4" name="ethernet_4" widget="boolean_toggle"/>
+                            <field invisible="ethernet_port &lt; 5" name="ethernet_5" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Power &amp; Display">
+                            <field name="power" readonly="1"/>
+                            <field invisible="power &lt; 1" name="Power1" widget="boolean_toggle"/>
+                            <field invisible="power &lt; 2" name="Power2" widget="boolean_toggle"/>
+                            <field name="display" readonly="1"/>
+                            <field invisible="display &lt; 1" name="display1" widget="boolean_toggle"/>
+                            <field invisible="display &lt; 2" name="display2" widget="boolean_toggle"/>
+                        </group>
+                        <group string="VGA &amp; DVI">
+                            <field name="vga" readonly="1"/>
+                            <field invisible="vga &lt; 1" name="vga1" widget="boolean_toggle"/>
+                            <field invisible="vga &lt; 2" name="vga2" widget="boolean_toggle"/>
+                            <field name="dvi" readonly="1"/>
+                            <field invisible="dvi &lt; 1" name="dvi1" widget="boolean_toggle"/>
+                            <field invisible="dvi &lt; 2" name="dvi2" widget="boolean_toggle"/>
+                        </group>
+                        <group string="HDMI">
+                            <field name="hdmi" readonly="1"/>
+                            <field invisible="hdmi &lt; 1" name="hdmi1" widget="boolean_toggle"/>
+                            <field invisible="hdmi &lt; 2" name="hdmi2" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Features Check">
+                            <field invisible="net_available != 'yes'" name="net_card" widget="boolean_toggle"/>
+                            <field invisible="bluetooth_available != 'yes'" name="bluetooth" widget="boolean_toggle"/>
+                            <field invisible="fingerprint_available != 'yes'" name="fingerprint" widget="boolean_toggle"/>
+                            <field invisible="headphone_available != 'yes'" name="headphone" widget="boolean_toggle"/>
+                            <field invisible="trackpad_available != 'yes'" name="trackpad" widget="boolean_toggle"/>
+                            <field invisible="track_point_available != 'yes'" name="track_point" widget="boolean_toggle"/>
+                        </group>
+                        <group string="">
+                            <field invisible="camera_available != 'yes'" name="camera" widget="boolean_toggle"/>
+                            <field invisible="speakers_available != 'yes'" name="speakers" widget="boolean_toggle"/>
+                            <field invisible="face_available != 'yes'" name="face" widget="boolean_toggle"/>
+                            <field invisible="cd_available != 'yes'" name="cd" widget="boolean_toggle"/>
+                            <field invisible="sc_card_available != 'yes'" name="sc_card" widget="boolean_toggle"/>
+                            <field invisible="fan_available != 'yes'" name="fan" widget="boolean_toggle"/>
+                            <field name="monitor" widget="boolean_toggle"/>
+                            <field name="keyboard" widget="boolean_toggle"/>
+                        </group>
+                        <group invisible="1">
+                            <field name="net_available"/>
+                            <field name="bluetooth_available"/>
+                            <field name="fingerprint_available"/>
+                            <field name="headphone_available"/>
+                            <field name="trackpad_available"/>
+                            <field name="track_point_available"/>
+                            <field name="camera_available"/>
+                            <field name="speakers_available"/>
+                            <field name="face_available"/>
+                            <field name="cd_available"/>
+                            <field name="sc_card_available"/>
+                            <field name="fan_available"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="save_check" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+</odoo>

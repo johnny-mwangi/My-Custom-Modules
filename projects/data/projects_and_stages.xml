@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="solar_projects_id" model="project.project">
+            <field name="name">Solar Projects</field>
+        </record>
+        <record id="npsl_projects_ids" model="project.project">
+            <field name="name">NPSL Projects</field>
+        </record>
+
+        <record id="inquiry_stage" model="project.task.type">
+            <field name="name">Inquiry</field>
+            <field name="fold">0</field>
+            <field name="sequence">1</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="survey_stage" model="project.task.type">
+            <field name="name">Survey</field>
+            <field name="fold">0</field>
+            <field name="sequence">2</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="quotation_stage" model="project.task.type">
+            <field name="name">Quotation</field>
+            <field name="fold">0</field>
+            <field name="sequence">3</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id'), ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="proposition_stage" model="project.task.type">
+            <field name="name">Proposition</field>
+            <field name="fold">0</field>
+            <field name="sequence">4</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="start_project_stage" model="project.task.type">
+            <field name="name">Project Start</field>
+            <field name="fold">0</field>
+            <field name="sequence">5</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="in_progress_stage" model="project.task.type">
+            <field name="name">In Progress</field>
+            <field name="fold">0</field>
+            <field name="sequence">6</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="pending_verification_stage" model="project.task.type">
+            <field name="name">Pending Verification</field>
+            <field name="fold">0</field>
+            <field name="sequence">7</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+
+        </record>
+        <record id="complete_stage" model="project.task.type">
+            <field name="name">Completed</field>
+            <field name="fold">0</field>
+            <field name="sequence">8</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+        <record id="lost_stage" model="project.task.type">
+            <field name="name">Lost</field>
+            <field name="fold">1</field>
+            <field name="sequence">9</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('solar_projects_id')])]"/>
+        </record>
+
+<!--        NPSL Project Stages-->
+        <record id="quotation_approval" model="project.task.type">
+            <field name="name">Quotation Approval</field>
+            <field name="fold">0</field>
+            <field name="sequence">4</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="client_quotation_approval" model="project.task.type">
+            <field name="name">Client Quotation Approval</field>
+            <field name="fold">0</field>
+            <field name="sequence">5</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="drawing" model="project.task.type">
+            <field name="name">Pending Drawing</field>
+            <field name="fold">0</field>
+            <field name="sequence">6</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="drawing_approval" model="project.task.type">
+            <field name="name">Drawing Approval</field>
+            <field name="fold">0</field>
+            <field name="sequence">7</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="client_drawing_approval" model="project.task.type">
+            <field name="name">Client Drawing Approval</field>
+            <field name="fold">0</field>
+            <field name="sequence">8</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="pending_production" model="project.task.type">
+            <field name="name">Pending Production</field>
+            <field name="fold">0</field>
+            <field name="sequence">9</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="in_production" model="project.task.type">
+            <field name="name">In Production</field>
+            <field name="fold">0</field>
+            <field name="sequence">10</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="client_testing" model="project.task.type">
+            <field name="name">Client Testing</field>
+            <field name="fold">0</field>
+            <field name="sequence">11</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="as_built_drawing" model="project.task.type">
+            <field name="name">As Built Drawing</field>
+            <field name="fold">0</field>
+            <field name="sequence">12</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="as_built_drawing_approval" model="project.task.type">
+            <field name="name">As Built Drawing Approval</field>
+            <field name="fold">0</field>
+            <field name="sequence">13</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="complete_project" model="project.task.type">
+            <field name="name">Complete</field>
+            <field name="fold">0</field>
+            <field name="sequence">14</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+        <record id="project_terminated" model="project.task.type">
+            <field name="name">Terminated</field>
+            <field name="fold">1</field>
+            <field name="sequence">15</field>
+            <field name="project_ids"
+                   eval="[(6, 0, [ref('npsl_projects_ids')])]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+Customer_Order_api.access_company_x_order,access_company_x_order,Customer_Order_api.model_company_x_order,base.group_user,1,1,1,1
+Customer_Order_api.access_company_x_order_line,access_company_x_order_line,Customer_Order_api.model_company_x_order_line,base.group_user,1,1,1,1

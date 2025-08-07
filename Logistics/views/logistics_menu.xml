@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu item for Hospital Visits -->
+    <menuitem id="menu_logistics"
+              name="Logistics"
+              sequence="10"/>
+    <menuitem id="menu_logistics_request"
+              name="Logistics Request"
+              action="action_logistics_request"
+              parent="menu_logistics"
+              sequence="10"/>
+    <menuitem id="menu_logistics_scheduling"
+              name="Logistics Scheduling"
+              parent="menu_logistics"
+              action="action_logistics_scheduling"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+skills_matrix.access_skills_matrix,access_skills_matrix,model_skills_matrix,base.group_user,1,1,1,1
+skills_matrix.access_employee_skills_matrix,access_employee_skills_matrix,model_employee_skills_matrix,base.group_user,1,1,1,1
+skills_matrix.access_skills_training,access_skills_training,model_skills_training,base.group_user,1,1,1,1

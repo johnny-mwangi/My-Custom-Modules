@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="wizad_approval_view" model="ir.ui.view">
+        <field name="name">Wizard Form</field>
+        <field name="model">gate_pass.approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="id_name"  placeholder="ID Number"/>
+                        <field name="id_number_test" invisible="1"/>
+                        <field name="comment"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Confirm" type="object" name="action_confirm" class="btn-primary"/>
+                    <button string="Reject" class="btn-danger" name="action_reject" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_approval_wizard" model="ir.ui.view">
+        <field name="name">Wizard Form</field>
+        <field name="model">gate_pass.approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comment"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Approve" type="object" name="hr_approval" class="btn-primary"/>
+                    <button string="Reject" class="btn-danger" name="action_reject" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+     <record id="wizard_security_confirmation" model="ir.ui.view">
+        <field name="name">Wizard Form</field>
+        <field name="model">gate_pass.approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="token"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_return" string="Confirm" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+     </record>
+</odoo>

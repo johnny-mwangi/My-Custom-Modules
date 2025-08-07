@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="request_date_adjustment_form" model="ir.ui.view">
+        <field name="name">Adjust Date</field>
+        <field name="model">date.adjust</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="new_commitment_date"/>
+                        <field name="adjustment_reason"/>
+                    </group>
+                    <footer>
+                        <button name="send_adjust_request" type="object" string="Submit Request"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="request_date_adjustment_approval_form" model="ir.ui.view">
+        <field name="name">Adjust Date</field>
+        <field name="model">date.adjust</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_adjustment_date" type="object" string="Approve Request"
+                                class="oe_highlight"/>
+                        <button name="rejected_adjustment_date" type="object" string="Reject Request"
+                                class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="request_mo_approval_form" model="ir.ui.view">
+        <field name="name">MO Approval</field>
+        <field name="model">date.adjust</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="item_approval"/>
+                    </group>
+                    <footer>
+                        <button name="approve_mo" type="object" string="Approve Request" class="oe_highlight"/>
+                        <button name="rejected_mo" type="object" string="Reject Request" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="mo_approval" model="ir.ui.view">
+        <field name="name">MO Approval</field>
+        <field name="model">date.adjust</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve" type="object" string="Approve Request" class="oe_highlight"/>
+                        <button name="rejected_mo" type="object" string="Reject Request" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

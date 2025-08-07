@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ppe_issuance_form" model="ir.ui.view">
+        <field name="name">Issuance Form</field>
+        <field name="model">ppe.management</field>
+        <field name="arch" type="xml">
+            <form delete="false">
+                <header>
+                    <button invisible="status != 'new'" name="request_ppe" string="Submit Request" type="object"/>
+                    <button invisible="status != 'hr'" name="hr_approval" string="Approve" type="object"/>
+                    <button invisible="status != 'hr'" name="reject" string="Reject" type="object"/>
+                    <button invisible="status != 'p_issuance'" name="transfer" string="Confirm Issuance" type="object"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-truck" invisible="status != 'issued'" name="action_open_transfer" type="object">
+                            <field name="counter" widget="statinfo"/>
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Validate
+                                    <br/>
+                                    Issuance
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="employee" options="{'no_create': True}" readonly="status != 'new'" widget="many2one_avatar_employee"/>
+                        <field name="department"/>
+                        <field name="designation"/>
+                        <field name="issued_by" readonly="status != 'p_issuance'" widget="many2one_avatar_employee"/>
+                        <field name="emp_no" readonly="status != 'new'"/>
+                        <field name="hr_comments" readonly="status != 'hr'"/>
+                        <field invisible="1" name="counter" type="integer"/>
+                    </group>
+                    <field name="ppe_items" readonly="status != 'new'" widget="One2many_list">
+                        <tree editable="bottom">
+                            <field name="ppe_name"/>
+                            <field name="quantity"/>
+                            <field name="issued_to" options="{'no_create': True}" widget="many2one_avatar_employee"/>
+                            <field name="uom_id" optional="show"/>
+                            <field name="available" optional="show"/>
+                            <field name="date_issued" optional="show"/>
+                        </tree></field>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="ppe_issuance_tree" model="ir.ui.view">
+        <field name="name">Issuance Form</field>
+        <field name="model">ppe.management</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" delete="false">
+                <field name="employee"/>
+                <field name="department"/>
+                <field name="emp_no"/>
+                <field name="designation"/>
+                <field name="issued_by"/>
+                <field decoration-danger="status== 'returned'" decoration-info="status== 'new'" decoration-success="status=='issued'" name="status" widget="badge"/>
+            </tree></field>
+    </record>
+</odoo>

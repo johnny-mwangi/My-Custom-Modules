@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mail_template_incident_report" model="mail.template">
+            <field name="name">Incident Report Mail Template</field>
+            <field name="model_id" ref="incident_report.model_incident_report"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_security_incident_report" model="mail.template">
+            <field name="name">Incident Report Mail Template</field>
+            <field name="model_id" ref="incident_report.model_security_report"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

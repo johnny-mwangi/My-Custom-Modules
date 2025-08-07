@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="search_filters" model="ir.ui.view">
+        <field name="name">Internal Expense</field>
+        <field name="model">petty.cash</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="My Requests" name="created_by_me" domain="[('create_uid', '=', uid)]"/>
+                <filter string="Approved Requests" name="approved" domain="[('state', '=', 'finance')]"/>
+                <filter string="Pending HOD Approval" name="hod_approval" domain="[('state', '=', 'hod')]"/>
+                <filter string="Pending HR Approval" name="hr_approval" domain="[('state', '=', 'hr')]"/>
+                <filter string="Pending MD Approval" name="md_approval" domain="[('state', '=', 'top')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

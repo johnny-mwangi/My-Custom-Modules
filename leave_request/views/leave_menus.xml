@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_leave_main"
+              name="Leave Request"
+              action="action_leave_request"
+              sequence="1"/>
+<!--    <menuitem id="my_approval_main_menu_item"-->
+<!--              name="My Approval"-->
+<!--              action="my_approval_re_test"-->
+<!--              parent="menu_leave_main"-->
+<!--              sequence="2"/>-->
+
+</odoo>

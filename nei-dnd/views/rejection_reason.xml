@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Prototype Rejection-->
+    <record id="prototype_reject_reason" model="ir.ui.view">
+        <field name="name">Reject Reason</field>
+        <field name="model">rejection.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="reject_reason"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="confirm_reject_prototype" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Reject image-->
+    <record id="image_reject_reason" model="ir.ui.view">
+        <field name="name">Reject Reason</field>
+        <field name="model">rejection.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                        <field name="reject_reason"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="action_reject_image" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Reject client Costing -->
+    <!--    Prototype Rejection-->
+    <record id="client_rejection_reason" model="ir.ui.view">
+        <field name="name">Reject Reason</field>
+        <field name="model">rejection.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                        <field name="reason"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="confirm_rejection" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="budgetary_rejection_reason" model="ir.ui.view">
+        <field name="name">Reject Reason</field>
+        <field name="model">rejection.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="remarks"/>
+                        <field name="budget_attachment"/>
+                        <field name="state"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="action_reject_budgetary_costing" string="Confirm Rejection" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    COSTING FORM-->
+    <record id="costing_form" model="ir.ui.view">
+        <field name="name">Costing Form</field>
+        <field name="model">costing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_name"/>
+                        <field name="cost" readonly="state != 'new'"/>
+                        <field name="costing_comments" readonly="state != 'new'"/>
+                        <field invisible="state == 'client'" name="costing_attachment"/>
+                        <field invisible="state != 'client'" name="proof"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+
+                    <button class="oe_highlight" invisible="state != 'submit'" name="approve_costing_md"
+                            string="Approve/Reject Costing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'client'" name="approve_costing_client"
+                            string="Client Approve/Reject Costing" type="object"/>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_costing"
+                                string="Submit Costing" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="costing_tree" model="ir.ui.view">
+        <field name="name">Costing Tree</field>
+        <field name="model">costing</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="product_name"/>
+                <field name="cost"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

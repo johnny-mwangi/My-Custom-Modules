@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sample_request_action_id" model="ir.actions.act_window">
+        <field name="name">Powder Sample Development</field>
+        <field name="res_model">powder.sampling</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('create_uid', '=', uid)]</field>
+    </record>
+
+    <record id="sample_request_action_admins" model="ir.actions.act_window">
+        <field name="name">All Powder Sample Development</field>
+        <field name="res_model">powder.sampling</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_all_active_requests":1}</field>
+    </record>
+     <record id="filter_for_not_closed" model="ir.ui.view">
+        <field name="name">Active Requests</field>
+        <field name="model">powder.sampling</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Active Request" name="all_active_requests"
+                        domain="[('state', 'in', ['to_start','in_progress', 'create_coa', 'approve_coa','client_approval'])]"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+    <record id="powder_sample_raw_material_requisition" model="ir.actions.act_window">
+        <field name="name">Powder Sample Raw Material Requisition</field>
+        <field name="res_model">material.requisition</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

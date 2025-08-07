@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="exit_interview_survey" model="survey.survey">
+            <field name="title">Exit Interview Form</field>
+            <field name="survey_type">survey</field>
+            <field name="questions_layout">one_page</field>
+        </record>
+
+        <!-- Survey Page Definition (necessary to hold questions) -->
+        <record id="exit_interview_survey" model="survey.survey">
+            <field name="title">Exit Interview Form</field>
+            <field name="description">
+                As an organisation, we are constantly trying to learn and become better with how we lead and work with
+                people. Having worked with us, we consider your feedback as key in shaping how we handle people moving
+                forward. For us it is learning about ourselves from your perspective. Your honesty and candour make us
+                better at learning how to make our work environment meaningful, challenging and fulfilling.
+                We would appreciate you taking about 8-10 minutes to answer the following
+                questions
+                as honestly as possible. Your individual responses are treated as confidential
+            </field>
+        </record>
+
+
+        <!-- Survey Question Definition -->
+        <record id="exit_interview_question_1" model="survey.question">
+            <field name="title">Name</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">char_box</field>
+            <field name="save_as_nickname">true</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="exit_interview_question_2" model="survey.question">
+            <field name="title">ID.NO</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="exit_interview_question_3" model="survey.question">
+            <field name="title">Last Working Day</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">date</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="exit_interview_question_6" model="survey.question">
+            <field name="title">What was your main reason for leaving our company? Please tick the box with appropriate
+                answer. (Multiple answers allowed)
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">multiple_choice</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="exit_interview_question_6_option_1" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Better salary in new company</field>
+        </record>
+        <record id="exit_interview_question_6_option_2" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Career Change</field>
+        </record>
+        <record id="exit_interview_question_6_option_3" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Better benefits package</field>
+        </record>
+        <record id="exit_interview_question_6_option_4" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Conflict with manager</field>
+        </record>
+        <record id="exit_interview_question_6_option_5" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Promotion in a new role</field>
+        </record>
+        <record id="exit_interview_question_6_option_6" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Other conflict in company</field>
+        </record>
+        <record id="exit_interview_question_6_option_7" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Unique Opportunity at new company</field>
+        </record>
+        <record id="exit_interview_question_6_option_8" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Relocation/move/family circumstances</field>
+        </record>
+        <record id="exit_interview_question_6_option_9" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_6"/>
+            <field name="value">Others</field>
+        </record>
+        <!--        Question Five-->
+        <record id="exit_interview_question_5" model="survey.question">
+            <field name="title">How would you rate your supervisor in regard to the following?
+                Please tick appropriate rating.
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">matrix</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="exit_interview_answer_column_1" model="survey.question.answer">
+            <field name="value">Almost always</field>
+            <field name="question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_answer_column_2" model="survey.question.answer">
+            <field name="value">Sometimes</field>
+            <field name="question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_answer_column_3" model="survey.question.answer">
+            <field name="value">Never</field>
+            <field name="question_id" ref="exit_interview_question_5"/>
+        </record>
+<!--        Question Row-->
+        <record id="exit_interview_row_1" model="survey.question.answer">
+            <field name="value">Demonstrated fair and equal treatment</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_2" model="survey.question.answer">
+            <field name="value">Provided recognition on the job</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_3" model="survey.question.answer">
+            <field name="value">Developed cooperation and teamwork</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_4" model="survey.question.answer">
+            <field name="value">Encouraged/listened to suggestions</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_5" model="survey.question.answer">
+            <field name="value">Resolve complaints and problems</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_6" model="survey.question.answer">
+            <field name="value">Followed policies and practices</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+        <record id="exit_interview_row_7" model="survey.question.answer">
+            <field name="value">Additional comments</field>
+            <field name="matrix_question_id" ref="exit_interview_question_5"/>
+        </record>
+
+
+        <!--        Question Six-->
+        <record id="exit_interview_question_7" model="survey.question">
+            <field name="title">How would you rate the following in relation to your job?
+                Kindly tick the appropriate answer
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">matrix</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="job_rate_1" model="survey.question.answer">
+            <field name="value">Good</field>
+            <field name="question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_2" model="survey.question.answer">
+            <field name="value">Fair</field>
+            <field name="question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_3" model="survey.question.answer">
+            <field name="value">Poor</field>
+            <field name="question_id" ref="exit_interview_question_7"/>
+        </record>
+<!--        Question Row-->
+        <record id="job_rate_row_1" model="survey.question.answer">
+            <field name="value">Cooperation within your department</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_2" model="survey.question.answer">
+            <field name="value">Cooperation with other departments</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_3" model="survey.question.answer">
+            <field name="value">Communication in your department</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_pro" model="survey.question.answer">
+            <field name="value">Communication within the company as a whole</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_4" model="survey.question.answer">
+            <field name="value">Communication between you and your manager</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_5" model="survey.question.answer">
+            <field name="value">Motivation level in your department</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_6" model="survey.question.answer">
+            <field name="value">Job satisfaction</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_7" model="survey.question.answer">
+            <field name="value">Training you received</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_8" model="survey.question.answer">
+            <field name="value">Growth potential</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+        <record id="job_rate_row_1" model="survey.question.answer">
+            <field name="value">Cooperation within your department</field>
+            <field name="matrix_question_id" ref="exit_interview_question_7"/>
+        </record>
+
+<!--        Question Seven-->
+        <record id="exit_interview_question_pro" model="survey.question">
+            <field name="title">How would you rate your work load during your
+                period of work? Kindly tick appropriate answer.</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+        <record id="job_rating_option_1" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_pro"/>
+            <field name="value">Too great</field>
+        </record>
+        <record id="job_rating_option_2" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_pro"/>
+            <field name="value"> Varied, but all right</field>
+        </record>
+        <record id="job_rating_option_3" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_pro"/>
+            <field name="value">About right</field>
+        </record>
+        <record id="job_rating_option_4" model="survey.question.answer">
+            <field name="question_id" ref="exit_interview_question_pro"/>
+            <field name="value">Too light</field>
+        </record>
+
+<!--        Salary Question-->
+        <record id="salary_question_rating" model="survey.question">
+            <field name="title">How would you rate the salary and benefits? Kindly tick the appropriate answer
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">matrix</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+<!--        ratings-->
+        <record id="salary_rate_1" model="survey.question.answer">
+            <field name="value">Good</field>
+            <field name="question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_2" model="survey.question.answer">
+            <field name="value">Fair</field>
+            <field name="question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_3" model="survey.question.answer">
+            <field name="value">Poor</field>
+            <field name="question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_4" model="survey.question.answer">
+            <field name="value">Not applicable/comments</field>
+            <field name="question_id" ref="salary_question_rating"/>
+        </record>
+<!--        salary Row-->
+        <record id="salary_rate_row_1" model="survey.question.answer">
+            <field name="value">Basic salary</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_row_2" model="survey.question.answer">
+            <field name="value">House allowance</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_row_3" model="survey.question.answer">
+            <field name="value">Computer allowance</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_row_4" model="survey.question.answer">
+            <field name="value">Car benefits</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_row_5" model="survey.question.answer">
+            <field name="value">Paid time off</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+        <record id="salary_rate_row_6" model="survey.question.answer">
+            <field name="value">Other</field>
+            <field name="matrix_question_id" ref="salary_question_rating"/>
+        </record>
+
+<!--        Question Nine-->
+        <record id="what_dislike_question" model="survey.question">
+            <field name="title">What did you like least about your job and/or this company? Kindly state/list</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+
+<!--        Recommendation Question-->
+        <record id="recommendation_question" model="survey.question">
+            <field name="title">On a scale of 1-10, With 1 being least likely and 10 being most likely,
+                how likely are you to recommend this company to a friend/colleague?
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">matrix</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+<!--        Ratings-->
+        <record id="recommendation_rating_0" model="survey.question.answer">
+            <field name="value">0</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_1" model="survey.question.answer">
+            <field name="value">1</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_2" model="survey.question.answer">
+            <field name="value">2</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_3" model="survey.question.answer">
+            <field name="value">3</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_4" model="survey.question.answer">
+            <field name="value">4</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_5" model="survey.question.answer">
+            <field name="value">5</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_6" model="survey.question.answer">
+            <field name="value">6</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_7" model="survey.question.answer">
+            <field name="value">7</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_8" model="survey.question.answer">
+            <field name="value">8</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_9" model="survey.question.answer">
+            <field name="value">9</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+        <record id="recommendation_rating_10" model="survey.question.answer">
+            <field name="value">10</field>
+            <field name="question_id" ref="recommendation_question"/>
+        </record>
+<!--        Rating value-->
+        <record id="recommendation_rate_row_1" model="survey.question.answer">
+            <field name="value">.</field>
+            <field name="matrix_question_id" ref="recommendation_question"/>
+        </record>
+
+
+<!--        Will you Work With Us-->
+        <record id="will_you_work_with_us" model="survey.question">
+            <field name="title">On a scale of 1-10, With 1 being least likely and 10 being most
+                likely how likely are you to work for this company again given a chance?
+            </field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">matrix</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+<!--        Ratings-->
+        <record id="work_with_us_rating_0" model="survey.question.answer">
+            <field name="value">0</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_1" model="survey.question.answer">
+            <field name="value">1</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_2" model="survey.question.answer">
+            <field name="value">2</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_3" model="survey.question.answer">
+            <field name="value">3</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_4" model="survey.question.answer">
+            <field name="value">4</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_5" model="survey.question.answer">
+            <field name="value">5</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_6" model="survey.question.answer">
+            <field name="value">6</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_7" model="survey.question.answer">
+            <field name="value">7</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_8" model="survey.question.answer">
+            <field name="value">8</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_9" model="survey.question.answer">
+            <field name="value">9</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+        <record id="work_with_us_rating_10" model="survey.question.answer">
+            <field name="value">10</field>
+            <field name="question_id" ref="will_you_work_with_us"/>
+        </record>
+<!--        Rating value-->
+        <record id="work_with_us_rate_row_1" model="survey.question.answer">
+            <field name="value">.</field>
+            <field name="matrix_question_id" ref="will_you_work_with_us"/>
+        </record>
+
+
+<!--        Time To Suggest-->
+        <record id="suggestion_box_question" model="survey.question">
+            <field name="title">Do you have any suggestions/comments on how and
+                where we can improve on as a company?</field>
+            <field name="survey_id" ref="exit_interview_survey"/>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory">true</field>
+        </record>
+    </data>
+</odoo>

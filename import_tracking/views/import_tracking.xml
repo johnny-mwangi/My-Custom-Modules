@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="import_tracking_form_view" model="ir.ui.view">
+        <field name="name">Import Tracking Form View</field>
+        <field name="model">import.tracking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" class="oe_highlight" string="Confirm" invisible="stage_name == 'Sourcing Approval' or stage_name == 'Cost Approval' or stage_name == 'Closed'"/>
+                    <button name="action_confirm" type="object" class="oe_highlight" string="Approve/Reject" invisible="stage_name != 'Sourcing Approval'"/>
+                    <button name="action_confirm" type="object" class="oe_highlight" string="Approve/Reject" invisible="stage_name != 'Cost Approval'"/>
+
+                    <field name="stage_id" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div>
+                            <p style="font-style: italic; text-align:center; text-decoration: underline">
+                                <div invisible="stage_name != 'Sourcing'">
+                                    <strong>Required:</strong> Import Declaration Form
+                                </div>
+                                <div invisible="stage_name != 'Advance Payment'">
+                                    <strong>Required:</strong> IDF Form Draft, Swift copy, Bank instruction
+                                </div>
+                                 <div invisible="stage_name != 'Production'">
+                                    <strong>Required:</strong> Swift Copy
+                                </div>
+                                <div invisible="stage_name != 'Inspection &amp; Packaging'">
+                                    <strong>Required:</strong> Marine Cover,SGS Invoice,Swift Copy (Balance Payment), Inspection Certificate, Final IDF Form
+                                </div>
+                                <div invisible="stage_name != 'High Seas'">
+                                    <strong>Required:</strong> Packing List, COMESA certificate &amp; Bill Of Lading, Flight invoice
+                                </div>
+                                <div invisible="stage_name != 'Clearance'">
+                                    <strong>Required:</strong> Clearing agent invoice, Shipping line charges, Confirmed entry register
+                                </div>
+                                <div invisible="stage_name != 'In Transit To Premises'">
+                                    <strong>Required:</strong> Duty Payment, Clearing Agent Invoice
+                                </div>
+                                <div invisible="stage_name != 'Landed Cost'">
+                                    <strong>Required:</strong>  Final Costing
+                                </div>
+                            </p>
+                        </div>
+                    <div class="oe_title oe_left">
+                        <h3>
+                            <field name="name" readonly="1"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <field name="stage_name" invisible="1"/>
+                        <group string="Sourcing">
+                            <field name="title" readonly="stage_name != 'Sourcing'" required="stage_name == 'Sourcing'"/>
+                            <field name="vendor" options="{'no_create': True}" readonly="stage_name != 'Sourcing'" required="stage_name == 'Sourcing'"/>
+                            <field name="sourcing_attachment" widget="many2many_binary" readonly="stage_name != 'Sourcing'"/>
+                            <field name="sourcing_remarks"/>
+                        </group>
+                        <group string="OPO" invisible="stage_name in ['Sourcing', 'Sourcing Approval']">
+                           <field name="purchase_id" options="{'no_create': True}" readonly="stage_name != 'OPO'" required="stage_name == 'OPO'"/>
+                            <field name="platform_id" readonly="stage_name != 'OPO'" required="stage_name == 'OPO'"/>
+                            <field name="billing_ids" readonly="1">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="invoice_origin"/>
+                                    <field name="invoice_partner_display_name"/>
+                                    <field name="amount_total_in_currency_signed"  sum="Total amount" widget="monetary" />
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="payment_state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Import Declaration" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO']">
+                            <field name="import_declaration_attachment" widget="many2many_binary" readonly="stage_name != 'Import Declaration'"/>
+                        </group>
+                        <group string="Advance Payment" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration']">
+                            <field name="advance_payment_attachment" widget="many2many_binary" readonly="stage_name != 'Advance Payment'"/>
+
+                        </group>
+                        <group string="Production" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment']">
+                            <field name="production_attachment" widget="many2many_binary" readonly="stage_name != 'Production'"/>
+                            <field name="production_target_date" readonly="stage_name != 'Production'" required="stage_name == 'Production'"/>
+                            <field name="production_actual_date" readonly="stage_name != 'Production'" required="stage_name == 'Production'"/>
+                            <field name="production_delay"/>
+                        </group>
+                        <group string="Inspection" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment', 'Production']">
+                            <field name="inspection_attachment" widget="many2many_binary" readonly="stage_name != 'Inspection &amp; Packaging'"/>
+                            <field name="inspection_target_date" readonly="stage_name != 'Inspection &amp; Packaging'" required="stage_name == 'Inspection &amp; Packaging'"/>
+                            <field name="inspection_actual_date" readonly="stage_name != 'Inspection &amp; Packaging'" required="stage_name == 'Inspection &amp; Packaging'"/>
+                             <field name="inspection_delay"/>
+
+                        </group>
+                        <group string="High Seas" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment', 'Production', 'Inspection &amp; Packaging']">
+                            <field name="seas_attachment" widget="many2many_binary" readonly="stage_name != 'High Seas'"/>
+                            <field name="seas_target_date" readonly="stage_name != 'High Seas'" required="stage_name == 'High Seas'"/>
+                            <field name="seas_actual_date" readonly="stage_name != 'High Seas'" required="stage_name == 'High Seas'"/>
+                             <field name="seas_delay"/>
+                        </group>
+                        <group string="Clearance" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment', 'Production', 'Inspection &amp; Packaging', 'High Seas']">
+                            <field name="clearance_attachment" widget="many2many_binary" readonly="stage_name != 'Clearance'"/>
+                            <field name="clearance_target_date" readonly="stage_name != 'Clearance'" required="stage_name == 'Clearance'"/>
+                            <field name="clearance_actual_date" readonly="stage_name != 'Clearance'" required="stage_name == 'Clearance'"/>
+                            <field name="clearance_delay"/>
+                        </group>
+                        <group string="In Transit" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment', 'Production', 'Inspection &amp; Packaging', 'High Seas', 'Clearance']">
+                            <field name="in_transit_attachment" widget="many2many_binary" readonly="stage_name != 'In Transit To Premises'"/>
+                            <field name="in_transit_target_date" readonly="stage_name != 'In Transit To Premises'" required="stage_name == 'In Transit To Premises'"/>
+                            <field name="in_transit_actual_date" readonly="stage_name != 'In Transit To Premises'" required="stage_name == 'In Transit To Premises'"/>
+                            <field name="transit_delay"/>
+                        </group>
+                        <group string="Landed Costing" invisible="stage_name in ['Sourcing','Sourcing Approval', 'OPO', 'Import Declaration', 'Advance Payment', 'Production', 'Inspection &amp; Packaging', 'High Seas', 'Clearance', 'In Transit To Premises']">
+                            <field name="landed_cost_attachment" widget="many2many_binary" readonly="stage_name != 'Landed Cost'"/>
+                            <field name="landed_cost_target_date" readonly="stage_name != 'Landed Cost'" required="stage_name == 'Landed Cost'"/>
+                            <field name="landed_cost_actual_date" readonly="stage_name != 'Landed Cost'" required="stage_name == 'Landed Cost'"/>
+                            <field name="landed_delay"/>
+                            <field name="costing_remarks"/>
+                        </group>
+                    </group>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="import_tracking_tree_view" model="ir.ui.view">
+        <field name="name">Import Tracking Tree View</field>
+        <field name="model">import.tracking</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="platform_id"/>
+                <field name="vendor"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

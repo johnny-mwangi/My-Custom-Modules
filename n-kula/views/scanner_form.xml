@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="scan_the_barcode" model="ir.ui.view">
+            <field name="name">Employee Scanner</field>
+            <field name="model">employee.scanner</field>
+            <field name="arch" type="xml">
+                <form>
+                    <div class="oe_button_box" name="button_box_pro">
+                        <button class="oe_stat_button" icon="fa-check" name="compare_barcode" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Today's List
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="open_full_list" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Full List
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group name="scanner">
+                        <html>
+                            <form action="/product/search" enctype="multipart/form-data" id="qr-code-form"
+                                  method="post">
+                                <input id="barcode_value" name="qr_code_image" type="hidden"/>
+
+                                <div class="action_btn" style="display: flex;">
+                                    <span style="margin-left: 20px;">
+                                        <img alt="Tap to scan" onclick="startScanner()"
+                                             src="/barcodes/static/img/barcode.png" style="height: 50px; width: 80px;"/>
+                                        <h6>Tap To Scan</h6>
+                                    </span>
+                                    <span style="margin-left: 80px;">
+                                        <img alt="Tap to scan" src="/n-kula/static/img/cancel.jpg"
+                                             onclick="stopScanner()"
+                                             style="height: 50px; width: 90px; overflow: hidden;"/>
+                                        <h6>Quit scanner</h6>
+                                    </span>
+                                </div>
+                                <br/>
+                                <div id="camera-container" style="height: 150px; width: 160px;">
+                                    <script src="https://cdn.jsdelivr.net/npm/quagga/dist/quagga.min.js"/>
+                                    <script>
+                                        var videoStream;
+                                        var isProcessingBarcode = false;
+
+                                        function startScanner() {
+                                        stopScanner();
+                                        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }
+                                        })
+                                        .then(function(stream) {
+                                        var video = document.createElement('video');
+                                        video.setAttribute('autoplay', true);
+                                        video.setAttribute('id', 'camera-feed');
+                                        video.setAttribute('style', 'width: 350px; height: 350px;');
+                                        document.getElementById('camera-container').appendChild(video);
+                                        video.srcObject = stream;
+                                        videoStream = stream;
+
+                                        Quagga.init({
+                                        inputStream: {
+                                        name: "Live",
+                                        type: "LiveStream",
+                                        target: document.querySelector('#camera-feed'),
+                                        frequency: 10
+                                        },
+                                        decoder: {
+                                        readers: ["ean_reader", "upc_reader"]
+                                        },
+                                        locator: {
+                                        patchSize: "large",
+                                        halfSample: true,
+                                        area: {
+                                        top: "80%",
+                                        right: "80%",
+                                        left: "80%",
+                                        bottom: "80%"
+                                        }
+                                        },
+                                        worker: true
+                                        }, function(err) {
+                                        if (err) {
+                                        console.error('Error initializing Quagga:', err);
+                                        return;
+                                        }
+                                        Quagga.start();
+                                        console.log('Starting Quagga');
+                                        Quagga.onDetected(function(result) {
+                                        if (!isProcessingBarcode) {
+                                        isProcessingBarcode = true;
+                                        var barcode = result.codeResult.code;
+                                        console.log(barcode);
+                                        submitBarcode(barcode);
+                                        Quagga.stop();
+                                        video.pause();
+                                        videoStream.getTracks().forEach(track => track.stop());
+                                        video.style.display = 'none';
+                                        }
+                                        });
+                                        });
+                                        })
+                                        .catch(function(error) {
+                                        console.error('Error accessing camera:', error);
+                                        });
+                                        }
+                                        function stopScanner() {
+                                        if (videoStream) {
+                                        Quagga.stop();
+                                        videoStream.getTracks().forEach(track => track.stop());
+                                        var video = document.getElementById('camera-feed');
+                                        if (video) {
+                                        video.pause();
+                                        video.remove();
+                                        }
+                                        }
+                                        }
+                                        function submitBarcode(barcode) {
+                                        stopScanner();
+                                        var formData = new FormData();
+                                        formData.append('barcode', barcode);
+
+                                        formData.append('csrf_token', odoo.csrf_token);
+
+                                        fetch('/barcode_scan', {
+                                        method: 'POST',
+                                        body: formData
+                                        })
+                                        .then(response => response.json())
+                                        .then(data => {
+                                        if (data.warning) {
+                                        alert(data.warning);
+                                        } else if (data.success) {
+                                        alert(data.success);
+                                        }
+                                        isProcessingBarcode = false;
+                                        })
+                                        .catch(error => {
+                                        console.error('Error submitting barcode:', error);
+                                        isProcessingBarcode = false;
+                                        });
+                                        }
+                                    </script>
+                                </div>
+                            </form>
+                        </html>
+                    </group>
+                </form>
+            </field>
+        </record>
+        <record id="n_kula_updates" model="ir.ui.view">
+            <field name="name">N-Kula Adjustments</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <header>
+                    <button class="oe_highlight" invisible="barcode_sate == 'Created'" name="generate_barcode"
+                            string="Bar Code" type="object"/>
+                    <field invisible="1" name="barcode_sate"/>
+                </header>
+                <xpath expr="//field[@name='coach_id']" position="after">
+                    <field name="lunch_balance"/>
+                </xpath>
+                <xpath expr="//field[@name='lunch_balance']" position="after">
+                    <field name="allow_scan" widget="boolean_toggle"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

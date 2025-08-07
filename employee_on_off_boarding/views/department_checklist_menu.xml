@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_open_department_clearance_details" model="ir.actions.act_window">
+        <field name="name">Clearance Details</field>
+        <field name="res_model">department.clearance</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record model="ir.ui.menu" id="departmental_clearance_menu">
+        <field name="name">Department Clearance</field>
+        <field name="sequence" eval="2"/>
+        <field name="parent_id" ref="hr.menu_human_resources_configuration"/>
+        <field name="action" ref="action_open_department_clearance_details"/>
+    </record>
+    <record id="department_clearance_tree" model="ir.ui.view">
+        <field name="name">Department Clearance Tree</field>
+        <field name="model">department.clearance</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="department" options="{'no_create': True, 'no_open': True}"/>
+                <field name="details"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

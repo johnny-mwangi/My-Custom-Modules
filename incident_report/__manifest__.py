@@ -1,0 +1,25 @@
+{
+    "name": "Incident Report",
+    "version": "17.0.1.0.1",
+    "license": "LGPL-3",
+    "summary": "Incident report form",
+    "author": "John Mwangi",
+    "website": "https://odoo.neiltd.com",
+    "depends": [
+        'hr',
+        'mail',
+        'hr_recruitment',
+        'maintenance',
+    ],
+    "data": [
+        'security/ir.model.access.csv',
+        'views/actions.xml',
+        'views/menus.xml',
+        'views/incident_report_form.xml',
+        'views/security_incident.xml',
+        'data/sequence.xml',
+        'data/mail_template.xml',
+    ],
+    "installable": True,
+    "application": True,
+}

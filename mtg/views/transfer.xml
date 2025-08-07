@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_material_gate_pass_form" model="ir.ui.view">
+        <field name="name">MaterialGatePass</field>
+        <field name="model">gate.pass.loc</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="Requester"/>
+                        <field name="AuthorizedBy"/>
+                        <field name="CheckedBy"/>
+                        <field name="Name"/>
+                        <field name="Company"/>
+                        <field name="VehicleNumber"/>
+                        <field name="GatePassDate"/>
+                        <field name="Reason"/>
+                        <field name="status"/>
+                        <field name="repeating_item_ids" widget="One2many_list">
+                            <tree>
+                                <field name="material"/>
+                                <field name="quantity"/>
+                                <field name="Returnable"/>
+                            </tree>
+
+                        </field>
+                    </group>
+                </sheet>
+
+            </form>
+
+        </field>
+
+    </record>
+    <record id="action_material_gate_pass" model="ir.actions.act_window">
+        <field name="name">MaterialGatePass</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">gate.pass</field>
+        <field name="view_mode">tree,form</field>
+        <!--        <field name="view_id" ref="view_material_gatepass"/>-->
+    </record>
+        <!--        <field name="target">current</field>-->
+    <menuitem id="menu_gate_pass_check"
+              name="CheckGatePass"
+              parent="menu_gate_pass_root"
+              action="action_material_gate_pass"
+              sequence="15"/>
+</odoo>

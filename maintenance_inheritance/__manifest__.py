@@ -1,0 +1,28 @@
+{
+    'name': 'Maintenance Application',
+    'author': 'Nationwide IT',
+    'summary': 'Machine Preventive Maintenance Schedule & Procedure',
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'multicompany': False,
+    'data': [
+        'security/ir.model.access.csv',
+        'views/add_menu.xml',
+        'views/assessment_questions.xml',
+        'views/kanban_edit.xml',
+        'views/maintenance_stages.xml',
+        'views/maintenance_main.xml',
+        'views/wizard_maintenance.xml',
+        'views/maintenance_equipment.xml',
+        'views/mail_template.xml',
+        'views/material_movement.xml',
+        'data/sequence.xml',
+    ],
+    'depends': [
+        'mail',
+        'maintenance',
+        'stock',
+    ],
+}

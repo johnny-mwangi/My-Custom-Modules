@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Main Menu Item -->
+    <menuitem id="it_helpdesk_main_menu"
+              name="IT Helpdesk"
+              sequence="7"
+              action="action_help_desk_tickets"/>
+    <menuitem id="ticket_subcategories"
+              name="Case Subcategories"
+              sequence="2"
+              parent="it_helpdesk_main_menu"
+              action="case_sub_category"/>
+<!--    <menuitem id="ticket_subcategories"-->
+<!--              name="Case Subcategories"-->
+<!--              sequence="2"-->
+<!--              parent="it_helpdesk_main_menu"-->
+<!--              action="case_sub_category"/>-->
+    <menuitem id="helpdesk_report_analysis"
+              name="Helpdesk Analysis"
+              sequence="3"
+              parent="it_helpdesk_main_menu"
+              action="action_helpdesk_report"
+    />
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Signature print in sale report -->
+        <template id="sale_qweb_report" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//div[hasclass('clearfix')]" position="after">
+                <t t-if="doc.digital_sign_sale_order_compute">
+                    <t t-if="doc.digital_signature">
+                        <div class="offset-8">
+                            <table class="table table-sm;page-break-inside: avoid;">
+                                <tr>
+                                    <td>
+                                        <strong>Signature</strong>
+                                    </td>
+                                    <t t-if="doc.digital_signature">
+                                    <span>
+                                        <img t-att-src="image_data_uri(doc.digital_signature)" style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                    </span>
+                                    </t>
+                                    <t t-if="doc.second_sign">
+                                    <span>
+                                        <img t-att-src="image_data_uri(doc.second_sign)" style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                    </span>
+                                    </t>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

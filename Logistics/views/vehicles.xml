@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="logistics_vehicles_view_tree" model="ir.ui.view">
+        <field name="name">logistics.vehicles.tree</field>
+        <field name="model">logistics.vehicles</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="vehicle"/>
+                <field name="plate_number"/>
+
+            </tree>
+        </field>
+    </record>
+
+</odoo>

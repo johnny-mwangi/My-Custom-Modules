@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="ppe_issuance_pdf_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h3>Details</h3>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Recipient Name</th>
+                                    <th style="border: 1px solid #000;">Date</th>
+                                    <th style="border: 1px solid #000;">Phone Number</th>
+                                    <th style="border: 1px solid #000;">Comments</th>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.Name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.GatePassDate"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.phone_no"/>
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="doc.Reason"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <h4>Materials:</h4>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <tr>
+                                    <th style="border: 1px solid #000;">Material</th>
+                                    <th style="border: 1px solid #000;">Quantity</th>
+                                    <th style="border: 1px solid #000;">Unit Of Measure</th>
+                                </tr>
+                                <t t-foreach="doc.repeating_item_ids" t-as="ppe_item">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.material"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.quantity"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="ppe_item.UnitOfMeasure.name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="ppe_issuance_report_action" model="ir.actions.report">
+            <field name="name">PDF Gate Pass</field>
+            <field name="model">gate.pass</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mtg.ppe_issuance_pdf_report</field>
+            <field name="report_file">mtg.ppe_issuance_pdf_report</field>
+            <field name="print_report_name">'PPE REPORT'</field>
+            <field name="binding_model_id" ref="mtg.model_gate_pass"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

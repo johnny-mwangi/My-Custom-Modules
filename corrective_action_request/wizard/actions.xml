@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    <record id="action_raise_nc_action_wizard" model="ir.actions.act_window">-->
+<!--        <field name="name">Raise Non-Conformity</field>-->
+<!--        <field name="res_model">add.corrective.action.wizard</field>-->
+<!--        <field name="view_mode">form</field>-->
+<!--        <field name="target">new</field>-->
+<!--        <field name="view_id" ref="raise_nc_wizard_form"/>-->
+<!--    </record>-->
+
+    <record id="add_immediate_action_wizard" model="ir.actions.act_window">
+        <field name="name">Submit Immediate Action Taken For Non-Conformity</field>
+        <field name="res_model">immediate.corrective.action.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="add_immediate_action_wizard_form"/>
+    </record>
+
+    <record id="action_submit_corrective_action_wizard" model="ir.actions.act_window">
+        <field name="name">Submit Corrective Action Taken For Non-Conformity</field>
+        <field name="res_model">fill.corrective.action.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="fill_corrective_action_wizard_form"/>
+    </record>
+
+    <record id="mr_review_corrective_action_wizard" model="ir.actions.act_window">
+        <field name="name">Review Corrective Action</field>
+        <field name="res_model">mr.corrective.action.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="app_nc_action_wizard_form"/>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+internal-expense.access_petty_cash,access_petty_cash,model_petty_cash,base.group_user,1,1,1,1
+internal-expense.access_approval_comment,access_approval_comment,model_approval_comment,base.group_user,1,1,1,1

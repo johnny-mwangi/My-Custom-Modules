@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="customer_requests" model="ir.actions.act_window">
+            <field name="name">Customer Requests</field>
+            <field name="res_model">queue.manager</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record id="create_attendant" model="ir.actions.act_window">
+            <field name="name">Register Attendants</field>
+            <field name="res_model">attendants</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Action to open the Employee Gate Pass list view -->
+    <record id="action_employee_gate_pass_upgrade" model="ir.actions.act_window">
+        <field name="name">Employee Gate Passes</field>
+        <field name="res_model">employee.gate_pass</field>
+        <field name="view_mode">kanban,form,tree</field>
+        <field name="help" type="html">
+            <p class="oe_view_no content_create">
+                Click to create a new employee gate pass.
+            </p>
+        </field>
+        <field name="context">
+            {
+            'search_default_my_pending_returns': 1 if uid == 30 else 0,
+            }
+        </field>
+    </record>
+    <record id="view_employee_gate_pass_search" model="ir.ui.view">
+        <field name="name">employee.gate.pass.search</field>
+        <field name="model">employee.gate_pass</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="My Pending Returns" name="my_pending_returns"
+                        domain="[('status', '=', 'pending_return'), ('employee_user_id', '=', uid)]"/>
+
+                <filter string="Pending HOD Approval" name="pending_hod_approval"
+                        domain="[('status', '=', 'pending_hod_approval')]"/>
+                <filter string="My Pending HR Approvals" name="my_pending_hr_approvals"
+                        domain="[('status', '=', 'pending_hr_approval'), ('employee_user_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+
+</odoo>

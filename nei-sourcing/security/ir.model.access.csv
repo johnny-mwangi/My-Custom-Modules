@@ -1,0 +1,7 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+nei-sourcing.access_sourcing_nei,access_sourcing_nei,model_sourcing_nei,base.group_user,1,1,1,1
+nei-sourcing.access_parameters,access_parameters,model_parameters,base.group_user,1,1,1,1
+nei-sourcing.access_qualify_vendor,access_qualify_vendor,model_qualify_vendor,base.group_user,1,1,1,1
+nei-sourcing.access_vendor_parameter,access_vendor_parameter,model_vendor_parameter,base.group_user,1,1,1,1
+nei-sourcing.access_reject_remarks,access_reject_remarks,model_reject_remarks,base.group_user,1,1,1,1
+nei-sourcing.access_cancel_sourcing,access_cancel_sourcing,model_cancel_sourcing,base.group_user,1,1,1,1

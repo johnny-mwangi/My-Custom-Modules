@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="corrective_maintenance_assign_form" model="ir.ui.view">
+        <field name="name">Corrective Maintenance Assign</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field name="assigned_to" widget="many2many_tags"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="deadline"/>
+                    </group>
+                    <footer>
+                        <button name="action_assign" type="object" string="Assign" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="corrective_maintenance_action_form" model="ir.ui.view">
+        <field name="name">Corrective Maintenance Complete</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field name="action_taken"/>
+                        <field name="corrective_action"/>
+                        <field name="work_log"/>
+                        <field name="technician_rem"/>
+                    </group>
+                    <footer>
+                        <button name="mark_as_done" type="object" string="Close Request" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="corrective_maintenance_user_approval_form" model="ir.ui.view">
+        <field name="name">Corrective Maintenance Assign</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field name="user_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve" type="object" string="Approve" class="oe_highlight"/>
+                        <button name="action_decline" type="object" string="Decline" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--Preventive maintenance Codes-->
+    <record id="maintenance_delay" model="ir.ui.view">
+        <field name="name">Maintenance Delay Reason</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field name="delay_reason"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_reason" type="object" string="Submit" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="preventive_maintenance_done_form" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                    </group>
+                    <footer>
+                        <button name="action_am_done" type="object" string="Submit" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hod_approval_form" model="ir.ui.view">
+        <field name="name">Preventive Maintenance Approval</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_by" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+                        <field name="security_pin"/>
+                        <field name="user_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_hod_approve" type="object" string="Approve" class="oe_highlight"/>
+                        <button name="action_decline_maintenance" type="object" string="Reject" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Requesting consumables or skiping-->
+    <record id="requesting_consumables_verification" model="ir.ui.view">
+        <field name="name">Consumables</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="team" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                    </group>
+                    <footer>
+                        <button name="action_request_consumables" type="object" string="Submit Request"
+                                class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skip_consumable_request" model="ir.ui.view">
+        <field name="name">Continue Without Consumables</field>
+        <field name="model">maintenance.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="team" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                    </group>
+                    <footer>
+                        <button name="action_skip_requisition" type="object" string="Continue" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

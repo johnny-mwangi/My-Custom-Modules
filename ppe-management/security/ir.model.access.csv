@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+ppe-management.access_ppe_issued,access_ppe_issued,model_ppe_issued,base.group_user,1,1,1,1
+ppe-management.access_ppe_management,access_ppe_management,model_ppe_management,base.group_user,1,1,1,1
+ppe-management.access_ppe_admins,access_ppe_admins,model_ppe_admins,base.group_user,1,1,1,1
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="batch_powder_raw_material"
+                  name="Batch Raw Materials"
+                  action="batch_raw_material_check_list"
+                  sequence="1"/>
+        <menuitem id="batch_powder_raw_material_sub_menu"
+                  name="Batch Raw Materials"
+                  action="batch_raw_material_check_list"
+                  parent="batch_powder_raw_material"
+                  sequence="2"/>
+    </data>
+</odoo>

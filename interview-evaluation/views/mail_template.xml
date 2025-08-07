@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="interview_evaluation_mail_template" model="mail.template">
+            <field name="name">Interview Evaluation Email Template</field>
+            <field name="model_id" ref="interview-evaluation.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

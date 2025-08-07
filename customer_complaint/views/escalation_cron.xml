@@ -1,0 +1,27 @@
+<odoo>
+    <data noupdate="0">
+        <!-- Cron job for escalating overdue customer complaint assignments -->
+        <record id="ir_cron_escalation_overdue_assignments" model="ir.cron">
+            <field name="name">Escalate Overdue Customer Complaint Assignments</field>
+            <field name="model_id" ref="customer_complaint.model_customer_complaint"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_overdue_assignments()</field>
+            <field name="active" eval="True"/>
+            <field name="interval_number">2</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall" eval="-1"/>
+        </record>
+
+        <!-- Cron job for escalating overdue customer complaints -->
+        <record id="ir_cron_escalation_overdue_complaints" model="ir.cron">
+            <field name="name">Escalate Overdue Customer Complaints</field>
+            <field name="model_id" ref="customer_complaint.model_customer_complaint"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_overdue_complaints()</field>
+            <field name="active" eval="True"/>
+            <field name="interval_number">2</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall" eval="-1"/>
+        </record>
+    </data>
+</odoo>

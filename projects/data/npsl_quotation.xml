@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="nationwide_power_system_quotation">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="width: 90%; margin: 50px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="vertical-align: top; width: 50%;">
+                                        <div style="text-align: left;">
+                                            <div t-if="doc.npsl_logo" t-field="doc.npsl_logo"
+                                                 t-options="{'widget': 'image', 'width': 200, 'height': 200, 'img_style': 'max-height:30pt;max-width:100%;', 'img_align': 'left'}"/>
+                                        </div>
+                                    </td>
+                                    <td style="vertical-align: top; width: 50%;">
+                                        <div style="padding: 15px 0 0 0;">
+                                            <p>
+                                                NATIONWIDE POWER SYSTEM LTD
+                                                <br/>
+                                                P.O BOX 18525-00500 NAIROBI, KENYA
+                                                <br/>
+                                                TEL: +254733636118 / +254101486684
+                                                <br/>
+                                                EMAIL: info@neiltd.com
+                                                <br/>
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div>
+                                <p>
+                                    Reference No.:- ________________________
+                                    <br/>
+                                    To :
+                                    <t t-esc="doc.partner_id.name"/>
+                                    <br/>
+                                    <br/>
+                                    Dear Sir/Madam,
+                                </p>
+                            </div>
+                            <h3 style="text-decoration: underline">
+                                REF:- SUPPLY OF (PRODUCT DESCRIPTION)
+                            </h3>
+                            <div>
+                                Further to your above-mentioned enquiry, we are pleased to submit our quotation for
+                                supply of the (product in question)
+                                <br/>
+                                <br/>
+                                <b>BASIS OF QUOTATION:-</b>
+                                We have based our quotation on the <b>Schematics</b> received from you.
+                                A breakdown of our quotation is given in the attached Annexures.
+                                <br/>
+                                <br/>
+                                <b>VALIDITY: Strictly</b>
+                                7 DAYS from date hereof.
+                                <br/>
+                                <br/>
+                                <b>NOTES: -</b>
+                                <br/>
+                                <div>
+                                    c) We have offered SIEMENS ELECTRIC- (Siemens/C&amp;S) Switchgear.
+                                    d) Our offer is for supply only (Ex-Works Nairobi) and does not include site
+                                    delivery, assembly, testing and commissioning.
+
+                                </div>
+                                <b>TERMS OF PAYMENT: -</b>
+                                <br/>
+                                • 50% advance with order.
+                                <br/>
+                                • 50% before collection or within 30 days of notification that goods are ready for
+                                collection.
+                                <br/>
+                                <br/>
+
+                                <b>DELIVERY: -</b>
+                                To be confirmed after receipt of order, advance payment and approval of drawings without
+                                reservations.
+                                <br/>
+                                <br/>
+                                <b>TERMS OF DELIVERY:</b>- EX – WORKS NAIROBI.
+                                <br/>
+                                <br/>
+                                We trust this meets with your requirements.
+                                <br/>
+                                Yours Faithfully
+                                <br/>
+                                Tetphine Amolo
+                                <br/>
+                                Nationwide Power Systems Ltd.
+                            </div>
+                            <br/>
+                            <table style="width: 70%">
+                                <tr>
+                                    <th style="border: 1px solid #000;">ITEM NO</th>
+                                    <th style="border: 1px solid #000;">DESCRIPTION</th>
+                                    <th style="border: 1px solid #000;">UOM</th>
+                                    <th style="border: 1px solid #000;">QTY</th>
+                                    <th style="border: 1px solid #000;">UNIT PRICE (IN KSH.)</th>
+                                    <th style="border: 1px solid #000;">TOTAL(IN KSH.)</th>
+                                </tr>
+                                <t t-set="serial_number" t-value="1"/>
+                                <t t-set="total_amount" t-value="0"/>
+                                <t t-set="vat_amount" t-value="0"/>
+                                <t t-set="total_amount_with_vat" t-value="0"/>
+                                <t t-foreach="doc.project_number.bom_product_ids" t-as="item">
+                                    <tr>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="serial_number"/>
+                                            <t t-set="serial_number" t-value="serial_number + 1"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product.uom_id.name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.quantity"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product.list_price"/>
+                                        </td>
+                                        <td style="border: 1px solid #000;">
+                                            <t t-esc="item.product.list_price"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="total_amount" t-value="total_amount + item.product.list_price"/>
+                                    <t t-set="vat_amount" t-value="0.16 * total_amount"/>
+                                    <t t-set="total_amount_with_vat" t-value="total_amount + vat_amount"/>
+                                </t>
+                                <tr>
+                                    <td colspan="5" style="text-align: right; border: 1px solid #000;">Sub total Amount
+                                        in KSH, Ex-works, Nairobi (subject to VAT)
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="total_amount"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="text-align: right; border: 1px solid #000;">16% VAT-IN KSH.
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="vat_amount"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="text-align: right; border: 1px solid #000;">Total Amount in
+                                        KSH, Ex-works, Nairobi(Inclusive of VAT)
+                                    </td>
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="total_amount_with_vat"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="nationwide_power_parent_quotation" model="ir.actions.report">
+            <field name="name">NPSL Quotation</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">projects.nationwide_power_system_quotation</field>
+            <field name="report_file">projects.nationwide_power_system_quotation</field>
+            <field name="print_report_name">'Board Quotation'</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

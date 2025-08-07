@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="interview_main_menu_item"
+              name="Interview Evaluation"
+              action="action_interview_questions_model"
+              sequence="1"/>
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="agenda_deliberation_form" model="ir.ui.view">
+        <field name="name">Add Deliberations</field>
+        <field name="model">meeting.agenda</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <group>
+                    <field name="agenda" readonly="1"/>
+                    <field name="parent_status" invisible="1"/>
+                <field name="deliberation_ids">
+                    <tree editable="bottom" delete="0">
+                        <field name="deliberation" readonly="deliberation_state != 'new'"/>
+                        <field name="action"/>
+                        <field name="responsible" options="{'no_create': True, 'no_open': True}"
+                                           widget="many2many_tags" readonly="deliberation_state != 'new'"/>
+                        <field name="deadline" readonly="deliberation_state != 'new'"/>
+                        <field name="state"/>
+                        <field name="approval_remarks" readonly="deliberation_state == 'new'"/>
+                        <field name="deliberation_state" optional="hide" readonly="1"/>
+                        <button name="delete_the_record" type="object" icon="fa-trash"/>
+                    </tree>
+                </field>
+                </group>
+                <footer>
+                   <button name="action_confirm_deliberation" string="Confirm Deliberation" type="object" class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

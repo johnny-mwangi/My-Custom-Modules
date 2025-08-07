@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="assign_project_wizard" model="ir.ui.view">
+        <field name="name">Assign Project</field>
+        <field name="model">assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="start_date"/>
+                        <field name="deadline"/>
+                        <field name="priority"/>
+                    </group>
+                    <footer>
+                        <button name="assign" class="oe_highlight" type="object" string="Assign"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="approve_rate_project" model="ir.ui.view">
+        <field name="name">Rate Project</field>
+        <field name="model">approve.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="project_rating" widget="priority"/>
+                        <field name="client_comment"/>
+                        <field name="client_pin"/>
+                    </group>
+                    <footer>
+                        <button name="approve_project" class="oe_highlight" type="object" string="Confirm"/>
+                        <button name="not_satisfied" class="btn-danger" type="object" string="Not Satisfied"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="approve_alpha_stage" model="ir.ui.view">
+        <field name="name">Approve Alpha</field>
+        <field name="model">approve.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="hod_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_hod" class="oe_highlight" type="object" string="Approve"/>
+                        <button name="reject_hod" class="btn-danger" type="object" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="approve_beta_stage" model="ir.ui.view">
+        <field name="name">Approve Beta</field>
+        <field name="model">approve.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="hod_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_hod" class="oe_highlight" type="object" string="Approve"/>
+                        <button name="reject_hod" class="btn-danger" type="object" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

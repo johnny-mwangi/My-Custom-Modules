@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_employee_gate_pass_form" model="ir.ui.view">
+        <field name="name">employee.gate.pass.form</field>
+        <field name="model">employee.gate_pass</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <field name="status" widget="statusbar"/>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight"
+                            invisible="status != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve/Reject" class="oe_highlight"
+                            invisible="status != 'pending_hod_approval'"/>
+                    <button name="action_hr_approval" type="object" string="Approve/Reject" class="oe_highlight"
+                            invisible="status != 'pending_hr_approval'"/>
+
+                    <button name="action_confirm_return" type="object" string="Confirm Return" class="oe_highlight"
+                            invisible="status != 'pending_return'"/>
+
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="gate_pass_number"/>
+                            <field name="employee_name" readonly="status != 'draft'" options="{'no_create': True}"/>
+                            <field name="department"/>
+                            <field name="hod"/>
+                            <field name="time_leave" readonly="status != 'draft'"/>
+                            <field name="is_hod_in" readonly="status != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="coming_back" readonly="status != 'draft'"/>
+                            <field name="reason_type" readonly="status != 'draft'"/>
+                            <field name="purpose" readonly="status != 'draft'"/>
+                            <field name="time_returned" readonly="1" invisible="coming_back != 'yes'"/>
+                            <field name="hod_comments"/>
+                            <field name="hr_comments"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_employee_gate_pass_tree" model="ir.ui.view">
+        <field name="name">employee.gate.pass.tree</field>
+        <field name="model">employee.gate_pass</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="gate_pass_number"/>
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="hod"/>
+                <field name="time_leave"/>
+                <field name="is_hod_in"/>
+                <field name="coming_back"/>
+                <field name="reason_type"/>
+                <field name="purpose"/>
+                <field name="status" widget="badge" decoration-info="status == 'draft'"
+                       decoration-success="status == 'pending_hod_approval'"
+                       decoration-danger="status == 'pending_return'"
+                       decoration-warning="status == 'pending_hr_approval'"/>
+                <field name="time_returned"/>
+                <field name="employee_user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_gate_pass_search" model="ir.ui.view">
+        <field name="name">employee.gate.pass.search</field>
+        <field name="model">employee.gate_pass</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_user_id" invisible="1"/>
+                <filter string="Pending Return" name="my_pending_returns"
+                        domain="[('status', '=', 'pending_return'), ('employee_user_id', '=', uid )]"/>
+                <filter string="Pending HOD Approval" name="pending_hod_approval"
+                        domain="[('status', '=', 'pending_hod_approval'), ('employee_user_id', '=', uid )]"/>
+                <filter string="Pending HR Approval" name="pending_hr_approval"
+                        domain="[('status', '=', 'pending_hr_approval'), ('employee_user_id', '=', uid )]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View for Employee Gate Pass -->
+    <record id="view_employee_gate_pass_kanban" model="ir.ui.view">
+        <field name="name">employee.gate.pass.kanban</field>
+        <field name="model">employee.gate_pass</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" delete="0" records_draggable="0" sample="1">
+                <field name="gate_pass_number"/>
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="reason_type"/>
+                <field name="coming_back"/>
+                <field name="time_leave"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <t>
+                                        <field name="gate_pass_number"/>
+                                    </t>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        <t>
+                                            Requestor:
+                                            <field name="employee_name"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t>
+                                            Department:
+                                            <field name="department"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t>
+                                            H.O.D:
+                                            <field name="hod"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t>
+                                            Reason:
+                                            <field name="reason_type"/>
+                                        </t>
+                                    </li>
+                                    <li>
+                                        <t>
+                                            Coming Back:
+                                            <field name="coming_back"/>
+                                        </t>
+                                    </li>
+                                    <button type="object" name="action_confirm_return" string="Confirm Return"
+                                        class="oe_highlight"
+                                        invisible="status != 'pending_return'"/>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+            </field>
+    </record>
+</odoo>
+
+

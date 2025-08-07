@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="ppe_issuance_form_action" model="ir.actions.act_window">
+        <field name="name">PPE Issuance Form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ppe.management</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="ppe_transfer_action" model="ir.actions.act_window">
+        <field name="name">PPE Transfer</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('employee_name', '!=', "")]</field>
+    </record>
+    <record id="ppe_admin_action" model="ir.actions.act_window">
+        <field name="name">Admins</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ppe.admins</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="change_request_menu"
+                  name="Change Request"
+                  action="change-request.creating_document_action"
+                  sequence="1"/>
+        <menuitem id="my_request"
+                  name="View Requests"
+                  parent="change_request_menu"
+                  action="change-request.all_requests"
+                  sequence="3"/>
+        <menuitem id="approvals"
+                  name="Approvals"
+                  parent="change_request_menu"
+                  sequence="2"/>
+
+        <menuitem id="create_doc_menu"
+                  name="Pending HOD Approval"
+                  parent="approvals"
+                  action="change-request.change_request_action"
+                  sequence="1"/>
+        <menuitem id="it_approval"
+                  name="Pending IT Approval"
+                  parent="approvals"
+                  action="change-request.it_process"
+                  sequence="2"/>
+
+        <menuitem id="qc_approval"
+                  name="Pending QHSE Approval"
+                  parent="approvals"
+                  action="change-request.change_qms"
+                  sequence="3"/>
+        <menuitem id="qms_administrator"
+                  name="QHSE Admin"
+                  parent="change_request_menu"
+                  action="change-request.add_qms_admin"
+                  sequence="3"/>
+
+    </data>
+</odoo>

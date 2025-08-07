@@ -1,0 +1,8 @@
+<record id="server_action_send_email_on_in" model="ir.actions.server">
+    <field name="name">Send Email on In</field>
+    <field name="model_id" ref="model_visitor_gatepass"/>
+    <field name="state">code</field>
+    <field name="code">
+        action = record.action_set_in()
+    </field>
+</record>

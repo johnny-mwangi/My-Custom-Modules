@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="return_tool_to_project" model="stock.picking.type">
+            <field name="name">Return Tools From Project</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">PTOTOP</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="tools_to_project" model="stock.picking.type">
+            <field name="name">Tools To Project</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">TOTOP</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="return_tool_to_project"/>
+        </record>
+        <record id="location_for_project_tools" model="stock.location">
+            <field name="name">Projects</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+
+<!--        Material Transfer-->
+        <record id="undo_solar_project_delivery" model="stock.picking.type">
+            <field name="name">Return Solar Project Delivery</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">RSOLDEL</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="solar_project_delivery" model="stock.picking.type">
+            <field name="name">Solar Project Delivery</field>
+            <field name="code">outgoing</field>
+            <field name="sequence_code">SOLDEL</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="undo_solar_project_delivery"/>
+        </record>
+
+<!--        NPSL ToolsTransfer-->
+        <record id="return_tool_from_npsl_project" model="stock.picking.type">
+            <field name="name">Return Tools From NPSL Project Pro</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">PTOTONP</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+<!--            <field name="company_id">2</field>-->
+        </record>
+        <record id="tools_to_npsl_project" model="stock.picking.type">
+            <field name="name">Tools To NPSL Project Pro</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">TOTONP</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="return_tool_from_npsl_project"/>
+<!--            <field name="company_id">2</field>-->
+        </record>
+        <record id="location_for_npsl_project_tools" model="stock.location">
+            <field name="name">NPSL Projects</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+<!--            <field name="company_id">2</field>-->
+        </record>
+
+        <!--        NPSL ToolsTransfer-->
+        <record id="location_for_npsl_project_tools_main" model="stock.location">
+            <field name="name">NPSL Project</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+             <field name="company_id">2</field>
+        </record>
+
+        <record id="return_tool_from_npsl_project_main" model="stock.picking.type">
+            <field name="name">Return Tools From NPSL Project</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">PTOTONP</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">2</field>
+            <field name="company_id">2</field>
+            <field name="default_location_src_id" ref="location_for_npsl_project_tools_main"/>
+            <field name="default_location_dest_id">24</field>
+        </record>
+        <record id="tools_to_npsl_project_main" model="stock.picking.type">
+            <field name="name">Tools To NPSL Project</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">TOTONP</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">2</field>
+            <field name="return_picking_type_id" ref="return_tool_from_npsl_project_main"/>
+            <field name="company_id">2</field>
+            <field name="default_location_src_id">24</field>
+            <field name="default_location_dest_id" ref="location_for_npsl_project_tools_main"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="design_development_form" model="ir.ui.view">
+        <field name="name">DND Main Form</field>
+        <field name="model">dnd.main</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <!--                <field name="state" widget="statusbar"/>-->
+                <header>
+                    <button name="revert_to_inputs" calsee="oe_highlight" type="object" string="Revert To Inputs"
+                            groups="nei-dnd.dnd_admin_group"/>
+                    <button name="raise_escalation_request" calsee="oe_highlight" type="object" string="Raise Escalation Request"
+                    invisible="state in ['new', 'inputs', 'estimated_costing', 'client_bdgt_approval', 'assign_task', 'three_d_checklist', '3d_approval', '3d_image1', '3d_image', 'cad_approval', 'p_creation',
+                    'p_inspection', 'verification', 'approve_verification', 'p_client_approval', 'cad_m_approval', 'cad_mass', 'cad_mass_start', 'cad_mass_in', 'submitted', 'costing_approval', 'costing_approval2',
+                    'closed', 'rejected'] or escalation_state == 'pending_approval'"/>
+                    <button class="oe_highlight" invisible="state != 'new'" name="submit_request"
+                            string="Submit Request" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'submitted'" name="upload_costing"
+                            string="Submit Costing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'costing_approval'" name="approve_costing"
+                            string="Approve/Reject Costing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'costing_approval2'" name="approve_costing_client"
+                            string="Approve/Reject Costing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'inputs'" name="view_parameters"
+                            string="D&amp;D Inputs" type="object"/>
+                    <button invisible="escalation_state != 'pending_approval'" name="action_approve_escalation_request"
+                            class="oe_highlight" string="Approve Escalation Request" type="object"/>
+
+                    <button class="oe_highlight" invisible="state != 'estimated_costing'" name="approve_budget_costing"
+                            string="Approve Budgetary Costing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'client_bdgt_approval'"
+                            name="budgetary_costing_client_approval" string="Client Approve Budgetary Costing"
+                            type="object"/>
+                    <button class="oe_highlight" invisible="state != 'assign_task'" name="assign_dnd"
+                            string="Grab 3D Project" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'p_start'" name="action_start_project"
+                            string="Start D&amp;D Project" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'assign'" name="three_d" string="Upload 3D Model"
+                            type="object"/>
+                    <button class="oe_highlight" invisible="state != 'three_d_checklist'" name="three_d_model_verification" string="3D Model Verification"
+                            type="object"/>
+                    <button class="oe_highlight" invisible="state != '3d_approval'" name="three_d_approval_function"
+                            string="Approve/Reject 3D Model" type="object"/>
+                    <button class="oe_highlight" invisible="state != '3d_image1'" name="upload_image"
+                            string="Upload 3D Image" type="object"/>
+                    <button class="oe_highlight" invisible="state != '3d_image'" name="three_image"
+                            string="Approve 3D Image" type="object"/>
+                    <button class="oe_highlight" invisible="drawing_state != 'pending_assign'" name="grab_drawing"
+                            string="Grab Drawing" type="object"/>
+                    <button class="oe_highlight" invisible="drawing_state != 'upload'" name="upload_drawing"
+                            string="Upload Drawing" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_p_assign'" name="assign_cad_dnd"
+                            string="Grab CAM Project" type="object"/>
+                    <button name="cam_check_list" invisible="state != 'p_checklist' or cam_done == True"
+                            string="Program Checklist" class="oe_highlight" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_assigned'" name="start_prototype_cad"
+                            string="Start CAM Project" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_in' or cam_done == True" name="cad_cam"
+                            string="Submit CAM"
+                            type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_approval'" name="approve_cad_cam"
+                            string="Approve CAM &amp; Drawing" type="object"/>
+                    <button class="oe_highlight" invisible="product != 'p_creation'" name="product_created"
+                            string="Product Created" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'p_creation'" name="prototype_btn"
+                            string="Create Prototype Inspection Form" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'p_inspection'" name="prototype_inspection"
+                            string="Inspect Prototype" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'verification'"
+                            name="action_create_verification_form" string="DND Verification" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'approve_verification'"
+                            name="action_approve_verification" string="Approve Verification" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'p_client_approval'" name="client_inspection"
+                            string="Client Validation" type="object"/>
+                    <button class="oe_highlight" invisible="bom != 'p_creation'" name="bom_created_function"
+                            string="BOM Created" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_mass'" name="start_cad_mass"
+                            string="Grab CAM Mass Production" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_mass_start'" name="start_task"
+                            string="Start CAM Mass Production" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_mass_in'" name="submit_cad_mass"
+                            string="Submit CAM Mass Production" type="object"/>
+                    <button class="oe_highlight" invisible="state != 'cad_m_approval'" name="approve_cad_mass"
+                            string="Approve CAM Mass Production" type="object"/>
+                    <field name="cam_done" invisible="1"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-eye" name="view_parameters" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    DND Inputs
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="view_activity_logs" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Activity Logs
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-pencil" name="cam_check_list" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Program Checklist
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" invisible="state != 'p_inspection'"
+                                name="view_prototype" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Prototype Inspection List
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="view_inspection_form" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Inspection Form
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="view_verification_form" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Verification Form
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget bg_color="bg-success" invisible="state != 'closed'" name="web_ribbon"
+                            title="Mass Production"/>
+                    <div class="oe_title oe_left">
+                        <h1>
+                            <field name="dnd_no"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Request Details">
+                            <field name="product_name" readonly="state != 'new'"/>
+                            <field name="qty" readonly="state != 'new'"/>
+                            <field name="title" readonly="state != 'new'"/>
+                            <field name="employee_requesting" readonly="state != 'new'" required="state == 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="raised_by" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+                            <field name="require_comp_budget" readonly="state != 'new'"/>
+                            <field name="salesperson_priority" readonly="state != 'new'"/>
+                            <field name="dnd_priority"/>
+                            <field name="sales_attachment" readonly="state != 'new'"/>
+                            <field name="attachment_comments" readonly="state != 'new'"/>
+                            <field name="length" readonly="state != 'new'"/>
+                            <field name="width" readonly="state != 'new'"/>
+                            <field name="height" readonly="state != 'new'"/>
+                            <field name="ral_number" readonly="state != 'new'"/>
+                            <field name="product_purpose" readonly="state != 'new'"/>
+                            <field name="material_specification" readonly="state != 'new'"/>
+                            <field name="dd_client" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'new'"/>
+                            <field name="cost"/>
+                            <field name="market_value"/>
+                             <field name="request_time"/>
+                            <field invisible="1" name="state"/>
+                            <field invisible="1" name="product"/>
+                            <field invisible="1" name="bom"/>
+                            <field invisible="1" name="start_project"/>
+                            <field invisible="1" name="assign_cad"/>
+                            <field invisible="1" name="assign_cad_mass"/>
+                            <field invisible="1" name="drawing_state"/>
+                        </group>
+                        <group>
+                            <group invisible="state == 'new'" string="3D Details">
+                                <field name="assigned_to"/>
+                                <field name="three_d_start"/>
+                                <field name="three_d_end"/>
+                                <field name="three_d_deadline"/>
+                                <field name="tree_d_delay"/>
+                                <field name="tree_d_approval_deadline"/>
+                                <field name="three_d_approval_delay"/>
+                                <field name="threed_attachment"/>
+                                <field name="approval_date_d"/>
+                                <field name="three"/>
+                                <field name="image_approval"/>
+                                <field name="client_img_approval"/>
+                                <field name="image" options="{'size': (200, 200)}" widget="image"/>
+                            </group>
+                        </group>
+                        <group invisible="state == 'new'" string="CAM Prototype &amp; Drawing Details">
+                            <field name="cad_assigned_to"/>
+                            <field name="cam_done" invisible="1"/>
+                            <field name="cad_start"/>
+                            <field name="cad_finish"/>
+                            <field name="cad_approval"/>
+                            <field name="program_checklist_deadline" />
+                            <field name="checklist_delay" readonly="1"/>
+                            <field name="cam_deadline"/>
+                            <field name="cam_delay"/>
+                            <field name="prototype_cam"/>
+                            <field name="cam_drawing_approval" readonly="1"/>
+                            <field name="drawing_attachment"/>
+                            <field name="cam_approval_delay"/>
+                            <field name="cad_mass_to"/>
+                            <field name="cad_mass_start"/>
+                            <field name="cad_mass_finish"/>
+                            <field name="cad_mass_approval"/>
+                            <field name="prototype_cam_mass"/>
+
+                        </group>
+                        <group invisible="state == 'new'" string="Prototype Details">
+                            <field name="prototype_start"/>
+                            <field name="prototype_end"/>
+                            <field name="bom_created"/>
+                            <field name="client_attachment"/>
+                            <field name="client_attachment"/>
+                            <field name="product_creation"/>
+                            <field name="prototype_deadline"/>
+                            <field name="prototype_delay"/>
+                            <field invisible="state != 'rejected'" name="reject_reason"/>
+                            <field invisible="state != 'rejected'" name="reason"/>
+                            <field name="qc_comments"/>
+                            <field name="prototype_approve"/>
+                            <field name="cad_prod"/>
+                            <field name="cad_qc"/>
+                            <field name="failure_reason" readonly="1"/>
+                            <field name="point_failed" readonly="1"/>
+                        </group>
+                        <group invisible="state == 'new'" string="Input, Budget &amp; Costing">
+                            <field name="md_comments"/>
+                            <field name="client_comments"/>
+                            <field name="escalation_comments"/>
+                            <field name="budget_approval_comments"/>
+                            <field name="client_budgetary_comments"/>
+                            <field name="proof"/>
+                            <field name="escalation_state" invisible="1"/>
+                            <field name="approval_attachment"/>
+                            <field name="budgetary_costing"/>
+                            <field name="costing_attachment"/>
+                            <field name="input_time"/>
+                            <field name="input_deadline"/>
+                            <field name="input_delay"/>
+                            <field name="budgetary_approval_time"/>
+                            <field name="budgetary_approval_deadline"/>
+                            <field name="budget_approval_time"/>
+                            <field name="budgetary_delay"/>
+                        </group>
+                        <group invisible="state == 'new'" string="More Details">
+                            <field name="set_deadline"/>
+                            <field name="projected_deadline"/>
+                            <field name="time_spent"/>
+                            <field name="three_d_time_spent"/>
+                            <field name="cad_time"/>
+                            <field name="cad_mass_time"/>
+                            <field name="deadline_proposed"/>
+                            <field name="escalation_time_request"/>
+
+                            <field name="deadline" readonly="1"/>
+                            <field name="client_contact"/>
+                            <field name="client_email"/>
+
+                        </group>
+
+                    </group>
+                    <button name="deadline_adjustment" type="object" icon="fa-undo"/>
+                    <field invisible="1" name="state" widget="statusbar"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="design_development_tree" model="ir.ui.view">
+        <field name="name">DND Main Tree</field>
+        <field name="model">dnd.main</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="dnd_no"/>
+                <field name="product_name"/>
+                <field name="raised_by"/>
+                <field name="dd_client"/>
+                <field name="client_contact"/>
+                <field name="qty"/>
+                <field name="market_value"/>
+                <field name="request_date"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

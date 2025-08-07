@@ -1,0 +1,50 @@
+<odoo>
+    <data>
+
+        <!-- Action to open the customer complaint view -->
+        <record id="action_customer_complaint" model="ir.actions.act_window">
+            <field name="name">Customer Complaint</field>
+            <field name="res_model">customer.complaint</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record id="action_assign_complaint_wizard" model="ir.actions.act_window">
+            <field name="name">Assign Complaint</field>
+            <field name="res_model">assign.complaint.wizard</field>
+            <field name="res_model">assign.complaint.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        <record id="action_root_cause_complaint_wizard" model="ir.actions.act_window">
+            <field name="name">Root Cause</field>
+            <field name="res_model">root.cause.complaint.wizard</field>
+            <field name="res_model">root.cause.complaint.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        <record id="action_correction_complaint_wizard" model="ir.actions.act_window">
+            <field name="name">Correction</field>
+            <field name="res_model">correction.complaint.wizard</field>
+            <field name="res_model">correction.complaint.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+         <record id="action_corrective_action_complaint_wizard" model="ir.actions.act_window">
+            <field name="name">Corrective Action</field>
+            <field name="res_model">corrective.action.complaint.wizard</field>
+            <field name="res_model">corrective.action.complaint.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+         <record id="action_verification_complaint_wizard" model="ir.actions.act_window">
+            <field name="name">Verification</field>
+            <field name="res_model">verification.complaint.wizard</field>
+            <field name="res_model">verification.complaint.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+
+    </data>
+</odoo>

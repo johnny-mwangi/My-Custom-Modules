@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="employee_to_train" model="ir.actions.act_window">
+        <field name="name">Skills Matrix</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.skills.matrix</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="hr_employee_view_form_addons" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.resume</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+<!--            <header>-->
+<!--                <button name="employee_to_train" type="object" string="Test"/>-->
+<!--            </header>-->
+            <field name="employee_skill_ids" position="replace">
+                <field name="display_skills">
+                    <tree>
+                        <field name="skill_type_department"/>
+                        <field name="employee_score" widget="priority"/>
+                    </tree>
+                </field>
+            </field>
+        </field>
+    </record>
+
+<!--    <record id="hr_department_addons" model="ir.ui.view">-->
+<!--        <field name="name">Department Skills</field>-->
+<!--        <field name="model">hr.department</field>-->
+<!--        <field name="inherit_id" ref="hr.view_department_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <data>-->
+<!--                <xpath expr="//group" position="after">-->
+<!--                    <notebook>-->
+<!--                        <page string="Skills">-->
+<!--                            <field name="department_skills">-->
+
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="name"/>-->
+<!--                                </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+<!--                </xpath>-->
+<!--            </data>-->
+<!--        </field>-->
+<!--    </record>-->
+    <record id="hr_job_position_skills" model="ir.ui.view">
+        <field name="name">Position Skills</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//notebook" position="inside">
+                        <page string="Skills">
+                            <field name="position_skills">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="add_a_skill" model="ir.ui.view">
+        <field name="name">Add A Skill</field>
+        <field name="model">employee.skills.matrix</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="skills_employee"/>
+                        <field name="skill_type_department" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="employee_score" widget="priority"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+     <record id="skill_training_full_list" model="ir.ui.view">
+        <field name="name">Skills Matrix</field>
+        <field name="model">employee.skills.matrix</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="skills_employee"/>
+                <field name="skill_type_department"/>
+                <field name="employee_score"/>
+            </tree>
+        </field>
+    </record>
+
+<!--    <record id="skill_training" model="ir.ui.view">-->
+<!--        <field name="name">Skills Training</field>-->
+<!--        <field name="model">skills.training</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree>-->
+<!--                <field name="employee_name"/>-->
+<!--                <field name="department"/>-->
+<!--                <field name="skill_name"/>-->
+<!--                <field name="skill_score"/>-->
+<!--                <field name="state" widget="badge" decoration-success="state=='done'"-->
+<!--                       decoration-info="state== 'pending'"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

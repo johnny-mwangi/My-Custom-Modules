@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="dnd_verification_form" model="ir.ui.view">
+        <field name="name">Verification Form</field>
+        <field name="model">verification.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_name"/>
+                            <field name="parent_dnd"/>
+                        </group>
+                        <group>
+                            <field name="verification_date"/>
+                            <field name="revision_number"/>
+                        </group>
+                    </group>
+                    <field name="verification_id">
+                        <tree editable="bottom">
+                            <field name="requirement"/>
+                            <field name="complies"/>
+                            <field name="comments"/>
+                        </tree>
+                    </field>
+                    <table>
+                        <tr>
+                            <td><button name="action_validate" type="object" string="Submit" class="oe_highlight" invisible="status != 'verification'"/></td>
+                            <td><button name="action_approved" type="object" string="Approve" class="oe_highlight" invisible="status != 'approval'"/></td>
+                            <td><button name="action_decline" type="object" string="Decline" class="btn-danger"/></td>
+                        </tr>
+                    </table>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="pont_of_failure_form" model="ir.ui.view">
+        <field name="name">Point Of Failure</field>
+        <field name="model">validation.point</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                        <field name="state"/>
+                    </group>
+                    <footer>
+                        <button name="confirm_point" type="object" string="Decline" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="validation_form" model="ir.ui.view">
+        <field name="name">Client Validation Form</field>
+        <field name="model">validation.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_name"/>
+                            <field name="parent_dnd"/>
+                            <field name="attachment"/>
+                        </group>
+                        <group>
+                            <field name="submission_date"/>
+                            <field name="revision_number"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <table>
+                        <tr>
+                            <td><button name="action_validate" type="object" string="Approve" class="oe_highlight"/></td>
+                            <td><button name="action_decline" type="object" string="Client Decline" class="btn-danger"/></td>
+                        </tr>
+                    </table>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

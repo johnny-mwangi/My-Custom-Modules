@@ -1,0 +1,23 @@
+{
+    'name': 'IT Helpdesk',
+    'version': '17.0',
+    'summary': 'Help Desk Ticket Management',
+    'author': 'Nationwide IT',
+    'license': 'LGPL-3',
+    'website': 'https://Nationwide.com',
+    'category': 'Helpdesk',
+    'depends': ['base', 'mail', 'hr'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/help_desk.xml',
+        'views/actions.xml',
+        'views/wizard.xml',
+        'views/menuitems.xml',
+        'views/kanban_view.xml',
+        'views/mail_template.xml',
+        'data/helpdesk_number.xml',
+        'data/project_stages.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Existing template for overdue assignments -->
+        <record id="mail_template_escalation_complaint" model="mail.template">
+            <field name="name">Customer Complaint Escalation Email</field>
+            <field name="model_id" ref="customer_complaint.model_customer_complaint"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="subject">Escalation: Complaint Not Assigned</field>
+            <field name="body_html" type="html">
+                <p>Dear HR,</p>
+                <p>The following customer complaint has not been assigned and is past the assignment deadline:</p>
+                <ul>
+                    <li>
+                        <strong>Complaint ID:</strong>
+                        ${object.id}
+                    </li>
+                    <li>
+                        <strong>Client Name:</strong>
+                        ${object.client_name}
+                    </li>
+                    <li>
+                        <strong>Details:</strong>
+                        ${object.details}
+                    </li>
+                    <li>
+                        <strong>Assigned By:</strong>
+                        ${object.assigned_by.name or 'N/A'}
+                    </li>
+                    <li>
+                        <strong>Deadline for Assignment:</strong>
+                        ${object.deadline_assign}
+                    </li>
+                </ul>
+                <p>Please take the necessary action.</p>
+                <p>Best regards,</p>
+                <p>Complaint Management System</p>
+            </field>
+        </record>
+
+        <!-- New template for overdue complaints that are not closed -->
+        <record id="mail_template_escalation_overdue_complaint" model="mail.template">
+            <field name="name">Overdue Complaint Not Closed Email</field>
+            <field name="model_id" ref="customer_complaint.model_customer_complaint"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="subject">Escalation: Complaint Not Closed</field>
+            <field name="body_html" type="html">
+                <p>Dear HR,</p>
+                <p>The following customer complaint has not been closed and is past the complaint deadline:</p>
+                <ul>
+                    <li>
+                        <strong>Complaint ID:</strong>
+                        ${object.id}
+                    </li>
+                    <li>
+                        <strong>Client Name:</strong>
+                        ${object.client_name}
+                    </li>
+                    <li>
+                        <strong>Details:</strong>
+                        ${object.details}
+                    </li>
+                    <li>
+                        <strong>Assigned By:</strong>
+                        ${object.assigned_by.name or 'N/A'}
+                    </li>
+                    <li>
+                        <strong>Deadline for Closure:</strong>
+                        ${object.deadline_complaint}
+                    </li>
+                </ul>
+                <p>Please take the necessary action.</p>
+                <p>Best regards,</p>
+                <p>Complaint Management System</p>
+            </field>
+        </record>
+    </data>
+</odoo>

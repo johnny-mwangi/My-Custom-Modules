@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Edit Form View-->
+    <record id="project_task_adjustments" model="ir.ui.view">
+        <field name="name">Project Tasks Adjustments</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <header>
+                <!--                Solar Project Buttons-->
+                <button name="grab_the_task" type="object" class="oe_highlight" string="Grab Task"
+                        invisible="button_visibility != 'Inquiry' or project_name != 'Solar Projects'"/>
+                <button name="action_do_survey" type="object" class="oe_highlight" string="Start Survey"
+                        invisible="survey_state != 'open'"/>
+                <button name="action_do_survey" type="object" class="oe_highlight" string="Complete Survey"
+                        invisible="survey_state != 'done'"/>
+                <button name="action_submit_quotation" type="object" class="oe_highlight" string="Submit Quotation"
+                        invisible="button_visibility != 'Quotation' or project_name != 'Solar Projects'"/>
+                <button name="actin_finance_approval" type="object" class="oe_highlight" string="Finance Approval"
+                        invisible="button_visibility != 'Project Start'"/>
+                <button name="action_start_project" type="object" class="oe_highlight" string="Start Project"
+                        invisible="button_visibility != 'Project Start'"/>
+                <button name="action_mark_as_done" type="object" class="oe_highlight" string="Mark As Done"
+                        invisible="button_visibility != 'In Progress'"/>
+
+                <button name="action_verify_or_reject" type="object" class="oe_highlight" string="Verify Project"
+                        invisible="button_visibility != 'Pending Verification'"/>
+                <!--                NPSL Automation Buttons-->
+
+                <button name="action_set_complexity" type="object" class="oe_highlight"
+                        string="Set Complexity"
+                        invisible="complexity_set == True"/>
+                <button name="view_npsl_sales_order" type="object" class="oe_highlight"
+                        string="New Sales Order"
+                        invisible="sale_order_counter != 0 or complexity_set != True"/>
+                <button name="more_information_provided" type="object" class="oe_highlight"
+                        string="More Information Provided"
+                        invisible="more_information == False"/>
+                <button name="action_request_for_more_information" type="object" class="oe_highlight"
+                        string="Request More Information"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Quotation' or complexity_set != True or more_information == True"/>
+                <button name="action_create_quotation" type="object" class="oe_highlight" string="Upload Quotation"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Quotation' or complexity_set != True"/>
+                <button name="action_create_quotation" type="object" class="oe_highlight"
+                        string="Approve/Reject Quotation"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Quotation Approval'"/>
+                <button name="action_upload_drawing" type="object" class="oe_highlight" string="Upload Drawing"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Pending Drawing'"/>
+                <button name="action_confirm_down_payment" type="object" class="oe_highlight"
+                        string="Down Payment Confirmation"
+                        invisible="project_name != 'NPSL Projects' or down_payment == True"/>
+                <button name="action_upload_drawing" type="object" class="oe_highlight" string="Approve/Reject Drawing"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Drawing Approval'"/>
+                <button name="action_upload_drawing" type="object" class="oe_highlight" string="Approve/Reject Drawing"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Client Drawing Approval'"/>
+                <button name="action_start_production" type="object" class="oe_highlight" string="Start Production"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Pending Production'"/>
+                <button name="action_invite_client_for_testing" type="object" class="oe_highlight"
+                        string="Invite Client for Testing"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'In Production'"/>
+                <button name="action_approve_or_reject_testing" type="object" class="oe_highlight"
+                        string="Approve/Reject Testing"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'Client Testing'"/>
+                <button name="action_upload_as_built" type="object" class="oe_highlight" string="Upload As Built"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'As Built Drawing'"/>
+                <button name="action_approve_as_built_drawing" type="object" class="oe_highlight"
+                        string="Approve/Reject As Built"
+                        invisible="project_name != 'NPSL Projects' or button_visibility != 'As Built Drawing Approval'"/>
+                <button name="action_raise_escalation_request" type="object" class="oe_highlight"
+                        string="Escalation Request"
+                        invisible="escalation_requested == True or button_visibility != 'Pending Drawing'"/>
+                <button name="action_raise_escalation_request" type="object" class="oe_highlight"
+                        string="Escalation Request"
+                        invisible="escalation_requested == True or button_visibility != 'Pending Production'"/>
+                <button name="action_raise_escalation_request" type="object" class="oe_highlight"
+                        string="Escalation Request"
+                        invisible="escalation_requested == True or button_visibility != 'In Production'"/>
+                <button name="action_raise_escalation_request" type="object" class="oe_highlight"
+                        string="Escalation Request"
+                        invisible="escalation_requested == True or button_visibility != 'As Built Drawing'"/>
+                <button name="action_approve_escalation_request" type="object" class="oe_highlight"
+                        string="Approve/Reject Escalation"
+                        invisible="escalation_requested != True"/>
+                <button name="action_client_improvement_request" string="Quotation Revision" class="oe_highlight" type="object"
+                invisible="project_name != 'NPSL Projects' or button_visibility != 'Client Quotation Approval'"/>
+
+
+            </header>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!--                invisible="transfer_created != 'yes'"-->
+                <button class="oe_stat_button" icon="fa-truck" name="view_material_transfer" type="object"
+                        invisible="project_name != 'Solar Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Material<br/>Delivery
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-wrench" name="tools_transfer" type="object"
+                        invisible="project_name != 'Solar Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Tools<br/>Requested
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-eye" name="action_raise_sales_order" type="object"
+                        invisible="project_name != 'Solar Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Quotations
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-eye" name="view_npsl_sales_order" type="object"
+                        invisible="project_name != 'NPSL Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            View Sales Order
+                            <field name="sale_order_counter" widget="statinfo" nolabel="1"/>
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-star" name="view_project_logs" type="object"
+                        invisible="project_name != 'NPSL Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            <field name="counter" widget="statinfo" nolabel="1"/>
+                            Logs
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-wrench" name="view_mo_related_to_project" type="object"
+                        invisible="project_name != 'NPSL Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            View MO
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-truck" name="npsl_tool_transfer" type="object"
+                        invisible="project_name != 'NPSL Projects'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Tools Transfer
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//header/field[@name='stage_id']" position="replace">
+                <field name="stage_id" widget="statusbar_duration" invisible="0"/>
+            </xpath>
+            <widget name="web_ribbon" position="replace">
+                <widget bg_color="bg-success"
+                        invisible="button_visibility != 'Complete'"
+                        name="web_ribbon" title="Completed"/>
+            </widget>
+            <xpath expr="//field[@name='tag_ids']" position="replace">
+                <field name="project_number" invisible="project_name != 'NPSL Projects'"/>
+                <field name="client_name" options="{'no_create': True, 'no_open': True}"
+                       invisible="project_name != 'NPSL Projects'"/>
+                <field name="complexity_integer" widget="progressbar" invisible="project_name != 'NPSL Projects'"/>
+                <field name="npsl_drawing_attachment" readonly="button_visibility != 'Quotation'"
+                       invisible="project_name != 'NPSL Projects'"/>
+                <field name="boq" readonly="button_visibility != 'Quotation'"
+                       invisible="project_name != 'NPSL Projects'"/>
+                <field name="load_schedule" readonly="button_visibility != 'Quotation'"
+                       invisible="project_name != 'NPSL Projects'"/>
+                <field name="other_attachment" widget="many2many_binary" readonly="button_visibility != 'Quotation'"
+                       invisible="project_name != 'NPSL Projects'"/>
+                <field name="down_payment" readonly="1" invisible="1"/>
+
+                <field name="total_costing" invisible="project_name != 'NPSL Projects'"/>
+                <field name="total_material_costing" invisible="project_name != 'NPSL Projects'"/>
+                <field name="total_labour_cost" invisible="project_name != 'NPSL Projects'"/>
+                <field name="alternate_labour_cost" invisible="project_name != 'NPSL Projects'"/>
+                <field name="sales_quotation_amount" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                <field name="sales_person" readonly="1" invisible="project_name != 'NPSL Projects'"
+                       options="{'no_create': True, 'no_open': True}"/>
+
+                <field name="quotation_win_time" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                <field name="production_deadline" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                <field name="complete_time" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                <field name="production_ids" readonly="1" invisible="project_name != 'NPSL Projects'">
+                    <tree editable="button">
+                        <field name="operation"/>
+                        <field name="ratio"/>
+                        <field name="stage_time"/>
+                    </tree>
+                </field>
+            </xpath>
+            <field name="date_deadline" position="after">
+                <label for="projected_deadline">Projected Deadline</label>
+                <field name="projected_deadline" invisible="project_name != 'NPSL Projects'"/>
+            </field>
+            <div id="date_deadline_and_recurring_task" position="after">
+                <group invisible="project_name != 'NPSL Projects'" string="Quotations Details">
+                    <field name="crm_ids" readonly="1" options="{'no_create': True}"/>
+                    <field name="npsl_quotation" readonly="1"/>
+                    <field name="quotation_file_name" invisible="1"/>
+                    <field name="request_time" readonly="1"/>
+                    <field name="quotation_upload_time" readonly="1"/>
+                    <field name="Quotation_time" readonly="1"/>
+                    <field name="testing_approval_attachment" readonly="1"/>
+
+                </group>
+                <group invisible="project_name != 'NPSL Projects'" string="Drawing Details">
+                    <field name="asbuilt_file_name" readonly="1"/>
+                    <field name="design_concept" readonly="1"/>
+                    <field name="attached_drawing" readonly="1" filename="drawing_file_name"/>
+                    <field name="drawing_actual_name" invisible="1"/>
+                    <field name="more_information" invisible="1"/>
+                    <field name="complexity_set" invisible="1"/>
+                    <field name="drawing_approval_attachment" readonly="1"/>
+                    <field name="drawing_deadline" readonly="1"/>
+                    <field name="drawing_submit_time" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                    <field name="drawing_approval_deadline" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                    <field name="drawing_approval_time" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                </group>
+                <group invisible="project_name != 'NPSL Projects'" string="As Built Drawing Details">
+                    <field name="as_built" readonly="1" invisible="project_name != 'NPSL Projects'"/>
+                    <field name="total_for_boards_used" invisible="0"/>
+                    <field name="as_built_deadline" readonly="1"/>
+                    <field name="as_built_submit_time" readonly="1"/>
+                    <field name="as_built_approval_deadline" readonly="1"/>
+                    <field name="as_built_approval_time" readonly="1"/>
+                </group>
+            </div>
+            <field name='user_ids' position="attributes">
+                <attribute name="readonly">project_name == 'Solar Projects' or project_name == 'NPSL Projects'
+                </attribute>
+            </field>
+            <field name="user_ids" position="attributes">
+                <attribute name="invisible">project_name == 'NPSL Projects'</attribute>
+            </field>
+            <field name="milestone_id" position="attributes">
+                <attribute name="invisible">project_name == 'NPSL Projects'</attribute>
+            </field>
+            <xpath expr="//notebook/page[@name='sub_tasks_page']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_deadline']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+<!--            Restrict delete and duplicate-->
+            <form position="attributes">
+                <attribute name="delete">0</attribute>
+                <attribute name="duplicate">0</attribute>
+            </form>
+            <xpath expr="//field[@name='task_properties']" position="before">
+                <button name="compute_price_for_all" type="object" icon="fa-undo" string="Update Cost"/>
+                <group invisible="project_name != 'NPSL Projects' or complexity_set != True" nolabel="1">
+                    <field name="bom_product_ids" readonly="button_visibility != 'Quotation'">
+                        <tree editable="button">
+                            <field name="product" options="{'no_create': True, 'no_open': False}"/>
+                            <field name="product_code"/>
+                            <field name="description"/>
+                            <field name="quantity"/>
+                            <field name="product_cost"/>
+                            <field name="total_material_costing"/>
+                            <field name="complexity"/>
+                            <button name="action_ensure_total_complexity" type="object" string="Production Guide" icon="fa-eye" class="oe_highlight"/>
+                            <button name="action_create_bom" type="object" string="Create BOM" class="oe_highlight"/>
+                            <button name="action_open_bom" type="object" string="Open BOM" class="oe_highlight"/>
+                        </tree>
+                    </field>
+                </group>
+                <group invisible="project_name != 'Solar Projects'">
+                    <group string="Project Details">
+                        <field name="transfer_created" invisible="1"/>
+                        <field name="solar_status" invisible="1"/>
+                        <field name="survey_state" invisible="1"/>
+                        <field name="project_name" invisible="1"/>
+                        <field name="button_visibility" invisible="1"/>
+                        <field name="escalation_requested" invisible="1"/>
+                        <field name="location"/>
+                        <field name="mounting_type"/>
+                        <field name="solar_system"/>
+                    </group>
+                    <group string=".">
+                        <field name="system_phase"/>
+                        <field name="quotation_deadline"/>
+                        <field name="electricity_bill"/>
+                        <field name="sales_person" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group string="Project Attachments">
+                        <field name="quotation_attachment"/>
+                        <field name="analyzer_report"/>
+                        <field name="load_list"/>
+                        <field name="approval_comments"/>
+                        <field name="finance_comment"/>
+                        <field name="drawing_attachment"/>
+                    </group>
+                    <group string="Time Tracking">
+                        <field name="grab_time"/>
+                        <field name="start_survey"/>
+                        <field name="end_survey"/>
+                        <field name="survey_time"/>
+                        <field name="finance_approval_time"/>
+                        <field name="project_start_time"/>
+                        <field name="project_end_time"/>
+                        <field name="project_time"/>
+                    </group>
+                </group>
+            </xpath>
+            <notebook position="inside">
+                <page name="subtasks" string="Sub-Tasks">
+                    <field name="subtasks_ids">
+                        <tree editable="bottom" delete="0">
+                            <field name="title" readonly="state != 'new'"/>
+                            <field name="assigned_to" widget="many2many_tags" readonly="state != 'new'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="deadline" readonly="state != 'new'"/>
+                            <field name="start_time" readonly="1"/>
+                            <field name="time_met" readonly="1"/>
+                            <field name="state" readonly="1" widget="badge"
+                                   decoration-info="state== 'open'" decoration-muted="state== 'new'"
+                                   decoration-success="state=='closed'"/>
+                            <button name="action_action_start_subtask" string="Start" type="object" class="oe_highlight"
+                                    invisible="state != 'new'"/>
+                            <button name="action_mark_as_done" string="Mark As Done" type="object" class="oe_highlight"
+                                    invisible="state != 'open'"/>
+                        </tree>
+                    </field>
+
+                </page>
+                <page string="Project BOM Components" name="project_boms" invisible="project_name != 'Solar Projects'">
+                    <field name="bom_ids" readonly="button_visibility != 'In Progress'">
+                        <tree editable="bottom">
+                            <field name="product_name" options="{'no_create': True, 'no_open': True}"
+                                   readonly="validated == 'yes'"/>
+                            <field name="description"/>
+                            <field name="qty" readonly="validated == 'yes'"/>
+                            <field name="unit_of_measure"/>
+                            <field name="available_qty"/>
+                            <field name="cost"/>
+                            <field name="validated" optional="hide"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Project Tools" name="tools_tracking"
+                      invisible="project_name != 'Solar Projects'">
+                    <field name="tools_tracking"
+                           readonly="button_visibility in ['Inquiry', 'Quotation', 'Proposition', 'Project Start', 'Pending Verification', 'Completed', 'Lost']">
+                        <tree editable="bottom">
+                            <field name="product_name" options="{'no_create': True, 'no_open': True}"
+                                   readonly="validated == 'yes'"/>
+                            <field name="description"/>
+                            <field name="qty" readonly="validated == 'yes'"/>
+                            <field name="unit_of_measure"/>
+                            <field name="available_qty"/>
+                            <field name="validated" optional="hide"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="NPSL Project Tools" name="tools_tracking"
+                      invisible="project_name != 'NPSL Projects'">
+                    <field name="tools_tracking">
+                        <tree editable="bottom">
+                            <field name="product_name" options="{'no_create': True, 'no_open': True}"
+                                   readonly="validated == 'yes'"/>
+                            <field name="description"/>
+                            <field name="qty" readonly="validated == 'yes'"/>
+                            <field name="unit_of_measure"/>
+                            <field name="available_qty"/>
+                            <field name="validated" optional="hide"/>
+                        </tree>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <!--    Edit kanban to no drag-->
+    <record id="project_task_adjustments_kanban_no_dragging" model="ir.ui.view">
+        <field name="name">No Drag Kanban Item</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='o_kanban_record_body']" position="inside">
+                <div t-if="record.projected_deadline.value">
+                    <label for="projected_deadline">Projected Deadline:</label>
+                    <field name="projected_deadline" readonly="1"/>
+                </div>
+                <div t-if="record.date_deadline.value">
+                    <label for="date_deadline">Actual Deadline:</label>
+                    <field name="date_deadline"/>
+                </div>
+
+            </xpath>
+            <kanban position="attributes">
+                <attribute name="records_draggable">0</attribute>
+            </kanban>
+        </field>
+    </record>
+
+    <!--    Project No Creation-->
+    <record id="lock_project_creation" model="ir.ui.view">
+        <field name="name">No Project Creation</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+            <kanban position="attributes">
+                <attribute name="create">0</attribute>
+            </kanban>
+        </field>
+    </record>
+
+
+</odoo>

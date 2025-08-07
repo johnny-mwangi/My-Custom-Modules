@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wo_confirmation_form_view" model="ir.ui.view">
+        <field name="name">wo.confirmation.form.view</field>
+        <field name="model">wo.confirmation</field>
+        <field name="arch" type="xml">
+            <form>
+                <h4 class="text-center">
+                    <field name="message" readonly="1"/>
+                </h4>
+                <footer>
+                    <button string="Ok" name="action_apply" type="object" class="btn-primary"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="wo_confirmation_wiz_action" model="ir.actions.act_window">
+        <field name="name">Confirmation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wo.confirmation</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="wo_confirmation_form_view"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

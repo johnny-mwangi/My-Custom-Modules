@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="return_powder_sampling_id" model="stock.picking.type">
+            <field name="name">Return Powder Sampling Requisition</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">RPS/AREQ</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="issuance_of_powder_sampling_material_request" model="stock.picking.type">
+            <field name="name">Powder Sampling Requisition</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">PS/AREQ</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="return_powder_sampling_id"/>
+        </record>
+        <record id="raw_material_requisition_location" model="stock.location">
+            <field name="name">Sample Powder Raw Material Stock</field>
+            <field name="usage">internal</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+    </data>
+</odoo>

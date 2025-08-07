@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+manpower_requisition.access_manpower_requisition,access_manpower_requisition,manpower_requisition.model_manpower_requisition,base.group_user,1,1,1,1
+manpower_requisition.access_manpower_requisition_wizards,access_manpower_requisition_wizards,manpower_requisition.model_manpower_requisition_wizards,base.group_user,1,1,1,1
+manpower_requisition.access_login_manpower,access_login_manpower,manpower_requisition.model_login_manpower,base.group_user,1,1,1,1

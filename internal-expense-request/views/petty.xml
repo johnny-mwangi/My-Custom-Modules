@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="petty_cash_inheritance" model="ir.ui.view">
+        <field name="name">Petty_Cash</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <field name="sheet_id" position="before">
+                <field invisible="1" name="submit_id"/></field></field>
+    </record>
+    <record id="petty_cash_request" model="ir.ui.view">
+        <field name="name">Petty cash1</field>
+        <field name="model">petty.cash</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button invisible="state != 'new'" name="submit" string="Submit" type="object"/>
+                    <button invisible="1" name="create_hr_expense" string="Test" type="object"/>
+                    <button invisible="state != 'hod'" name="hod_approval" string="Approve/Reject" type="object"/>
+                    <button invisible="state != 'hr'" name="hr_approval" string="Approve/Reject" type="object"/>
+                    <button invisible="state != 'top'" name="top_approval" string="Approve/Reject" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Request Details">
+                            <field invisible="1" name="def_quantity"/>
+                            <field name="product_id" options="{'no_create': True}" readonly="state != 'new'"/>
+                            <field name="name" readonly="state != 'new'"/>
+                            <field name="employee_id" options="{'no_create': True}" readonly="state != 'new'"/>
+                            <field name="head_dep" options="{'no_create': True}" readonly="state != 'new'"/>
+                            <field invisible="pname == 'Travel'" name="unit_amount" readonly="state != 'new'"/>
+                            <field invisible="pname == 'Travel'" name="quantity" readonly="state != 'new'"/>
+                            <field name="req_date" readonly="1"/>
+                        </group>
+                        <!--                        Travel request-->
+                        <group invisible="pname != 'Travel'" string="Travel Request Details">
+                            <field invisible="1" name="pname"/>
+                            <field invisible="pname != 'Travel'" name="destination" readonly="state in ['hod', 'top', 'finance', 'refused']"/>
+                            <field invisible="pname != 'Travel'" name="accompanied" options="{'no_create': True}" widget="many2many_tags" readonly="state in ['hod', 'top', 'finance', 'refused']"/>
+                            <field invisible="pname != 'Travel'" name="departure_date" readonly="state in ['hod', 'top', 'finance', 'refused']"/>
+                            <field invisible="pname != 'Travel'" name="return_date" readonly="state in ['hod', 'top', 'finance', 'refused']"/>
+                            <field invisible="pname != 'Travel'" name="purpose" readonly="state in ['hod', 'top', 'finance', 'refused']"/>
+                            <field invisible="pname != 'Travel'" name="urgency"/>
+                            <field invisible="pname != 'Travel'" name="luggage"/>
+                            <field invisible="pname != 'Travel'" name="tool_value"/>
+                        </group>
+                        <group invisible="pname != 'Travel'" string="Breakdown of travel Budget">
+                            <field name="transport"/>
+                            <field name="transport_cost"/>
+                            <field name="pay_transport"/>
+                            <field name="meals"/>
+                            <field name="pay_meals"/>
+                            <field name="accommodation"/>
+                            <field name="pay_accommodation"/>
+                            <field name="any_other" readonly="1"/>
+                            <field name="others"/>
+                            <field name="total"/>
+                        </group>
+                        <!--                        Approvals date and comments-->
+                        <!--                        <h6><u><i>HOD approval Comment &amp; date</i></u></h6>-->
+                        <group string="Approval Details">
+                            <field name="hod_comment" readonly="1"/>
+                            <field name="hod_date" readonly="1"/>
+                            <!--<h6><u><i>HR approval Comment &amp; date</i></u></h6>-->
+
+                            <field name="hr_comment" readonly="1"/>
+                            <field name="hr_date" readonly="1"/>
+                            <!--                        <h6><u><i>MD approval Comment &amp; date</i></u></h6>-->
+
+                            <field name="md_comment" readonly="1"/>
+                            <field name="md_date" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form></field>
+    </record>
+    <record id="view_petty_cash_tree" model="ir.ui.view">
+        <field name="name">Petty cash2</field>
+        <field name="model">petty.cash</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" delete="false">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="unit_amount"/>
+                <field name="quantity"/>
+                <field name="head_dep"/>
+                <field name="hod_comment" optional="show"/>
+                <field name="hr_comment" optional="show"/>
+                <field name="md_comment" optional="show"/>
+                <field name="destination" optional="show"/>
+                <field name="departure_date" optional="show"/>
+                <field name="return_date" optional="show"/>
+                <field name="purpose" optional="show"/>
+                <field decoration-danger="state== 'hod'" decoration-info="state== 'hr'" decoration-muted="state== 'new'" decoration-success="state=='finance'" name="state" widget="badge"/>
+            </tree></field>
+    </record>
+    <!--  HOD  Approval Comments widget -->
+    <!--    HOD-->
+    <record id="hod_approval_comments" model="ir.ui.view">
+        <field name="name">Approval/Rejection Comments</field>
+        <field name="model">approval.comment</field>
+        <field name="arch" type="xml">
+            <form save="0">
+                <group>
+                    <field name="pay_transport"/>
+                    <field name="pay_meals"/>
+                    <field name="pay_accommodation"/>
+                    <field name="urgency" required="1"/>
+                    <field name="luggage" required="1"/>
+                    <field invisible="luggage == 'none'" name="tool_value" required="luggage != 'none'"/>
+                    <field name="hod_comments"/>
+                </group>
+                <footer>
+                    <button class="oe_highlight" name="hod_approve" string="Approve" type="object"/>
+                    <button class="oe_highlight" name="reject" string="Reject" type="object"/>
+                </footer>
+            </form></field>
+    </record>
+    <!--    client costing-->
+    <record id="hod_prtty_cash" model="ir.ui.view">
+        <field name="name">Approval/Rejection Comments</field>
+        <field name="model">approval.comment</field>
+        <field name="arch" type="xml">
+            <form save="0">
+                <sheet>
+                    <field name="hod_comments"/>
+                    <footer>
+                        <button class="oe_highlight" name="hod_approve" string="Approve" type="object"/>
+                        <button class="oe_highlight" name="reject" string="Reject" type="object"/>
+                    </footer>
+                </sheet>
+            </form></field>
+    </record>
+    <!--    HR Approval-->
+    <record id="hr_approval_comments" model="ir.ui.view">
+        <field name="name">Approval/Rejection Comments</field>
+        <field name="model">approval.comment</field>
+        <field name="arch" type="xml">
+            <form save="0">
+                <sheet>
+                    <group>
+                        <field invisible="1" name="ptname"/>
+                        <field invisible="ptname != 'Travel'" name="transport_means"/>
+                        <field invisible="ptname != 'Travel'" name="trans_cost"/>
+                        <field name="pay_tran_pro"/>
+                        <field invisible="ptname != 'Travel'" name="meals_cost"/>
+                        <field name="pay_meal_pro"/>
+                        <field invisible="ptname != 'Travel'" name="accommodation_cost"/>
+                        <field name="pay_acc_pro"/>
+                        <field invisible="ptname != 'Travel'" name="any_other" placeholder="Description"/>
+                        <field invisible="ptname != 'Travel'" name="others_cost"/>
+                        <field invisible="ptname != 'Travel'" name="total_cost"/>
+                        <field name="hr_comments"/>
+                        <footer>
+                            <button class="oe_highlight" name="hr_approve" string="Approve" type="object"/>
+                            <button class="oe_highlight" name="reject" string="Reject" type="object"/>
+                        </footer>
+                    </group>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="md_approval_comments" model="ir.ui.view">
+        <field name="name">Approval/Rejection Comments</field>
+        <field name="model">approval.comment</field>
+        <field name="arch" type="xml">
+            <form save="0">
+                <field name="md_comments"/>
+                <footer>
+                    <button class="oe_highlight" name="md_approve" string="Approve" type="object"/>
+                    <button class="oe_highlight" name="reject" string="Reject" type="object"/>
+                </footer>
+            </form></field>
+    </record>
+</odoo>

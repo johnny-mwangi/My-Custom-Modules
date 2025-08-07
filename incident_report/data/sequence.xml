@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="incidence_report_sequence" model="ir.sequence">
+            <field name="name">Incident Report Sequence</field>
+            <field name="code">incident.sequence</field>
+            <field name="prefix">IR-</field>
+            <field name="padding">3</field>
+        </record>
+        <record id="security_incidence_report_sequence" model="ir.sequence">
+            <field name="name">Security Incident Report Sequence</field>
+            <field name="code">security_incident.sequence</field>
+            <field name="prefix">SIR-</field>
+            <field name="padding">3</field>
+        </record>
+    </data>
+</odoo>

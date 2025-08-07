@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="employee_on_boarding_form" model="ir.ui.view">
+        <field name="name">Employee Induction Form</field>
+        <field name="model">employee.on_boarding</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="complete_on_boarding" string="Complete Onboarding" type="object" class="oe_highlight"
+                            invisible="state != 'new'"/>
+                </header>
+                <group style="width: 90%; margin: 80px;">
+                    <group>
+                        <field name="employee_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="department" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="join_date" readonly="state != 'new'"/>
+                        <field name="state" invisible="1"/>
+                        <field name="job_title" invisible="1"/>
+                        <field name="department_name" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="on_boarding_date" readonly="1"/>
+                        <field name="id_number" readonly="1"/>
+                        <field name="designation" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <center>
+                    <table style="width: 90%%">
+                        <tr>
+                            <th style="width: 15%; border: 1px solid #000;">TOPIC</th>
+                            <th style="width: 43%; border: 1px solid #000;">DESCRIPTION</th>
+                            <th style="width: 43%; border: 1px solid #000;">REMARKS</th>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">ATTENDANCE</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        <b>Working hours</b>
+                                        -Forty five/week
+                                        <br/>
+                                        Entry &amp; Exit time-Normal shift 0800-1645hrs
+                                        Other Shifts- 0600-1330hrs, 1330hrs-2130hrs, 2130hrs-0600hrs Attendance
+                                        Records- Biometric records, Manual register at Main gate
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="attendance" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">HEALTH &amp; SAFETY</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        <b>PPES-</b>
+                                        Mandatory PPEs before commencing work,Safety shoes,helmet,earplugs,face mask,
+                                        Overall/Dust mask  <b>NEIL Health and safety policy-</b> Summary of the policy.
+                                        Responsibility of employer and empoyee in ensuring a safe working environment.
+                                        Basic safety Precautions at work place- Signages, Safety Mirrors,Emergency area-
+                                        Basic safety
+                                        Precautions at work place- Signages, Safety Mirrors,Emergency area-
+                                        Fire Safety- Incase of fire, break the nearest glass fire alarm, shout fire!
+                                        fire!
+                                        as you
+                                        head out. Only attempt to extinguish a fire that doesent endage your life. Use
+                                        the
+                                        correct
+                                        fire extinguisher for the collect fire. Chemical Safety- Handle Chemicals in a
+                                        safe matter, understand PPEs required, MSDS,first aid procedures in case of
+                                        ingeston, skin
+                                        ontact or eye contact. First Aid at work place Be aware of the location of First
+                                        aid
+                                        Boxes
+                                        and the first aid responsible.
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="health_safety" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">MOBILE PHONE USE POLICY</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        Using Mobile phone during working hours; This is prohibited, especially in
+                                        instances
+                                        where it poses a safety risk (e.g, driving operting machine) or when it affects
+                                        employees performance/Output
+                                        Taking Pictures and recording Videos- This is Prohibited.
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="phone_use" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">LEAVE POLICY</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        Leave Entitlements; Type of Leaves, Annual leave, Sick leave, Paternity leave,
+                                        Maternity Leave,
+                                        compasionate, Unpaid Leave, Adoptive leave. Procedure of leave application:
+                                        Leave
+                                        wil be
+                                        granted by the Head of department. Employee to request for a leave form from HR
+                                        offie and take it to HOD for approval.
+                                        Leave handover/Notice: Leave should be applied at least three days before and
+                                        handover done.
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="leave_policy" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">ENVIRONMENT</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        Environment management policy; What it entails a companys objectives &amp;
+                                        commitment in
+                                        improving the environment Responsibility for a clean environment: No pollution,
+                                        Proper
+                                        disposal of diferent waste, e.g, plastic, hazadous, paper, wood, Metal/steel.
+                                        N/B:
+                                        All waste disposal MUST
+                                        follow the right procedure of packing, weighing, and filling in the Waste
+                                        disposal/
+                                        Scrap metal disposal form and gettng it approved.
+                                        Compliance: Every one has a a part to play incomplying with the environmental
+                                        laws
+                                        Leave should be applied at least three days before and handover done.
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="environment" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">RULES AND REGULATION/CODE OF CONDUCT</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        Rules: Following the rules and regulations set by the ompany from time to time
+                                        is
+                                        non negitiable
+                                        and will apply to all.
+                                        Harrasment: We have a harrassment free environment and any harrassment whether
+                                        sexual,
+                                        bullying must be reported to HR office.
+                                        Discrimination: NEIL is an environment free from discrimination for any reason
+                                        such
+                                        as Colour,
+                                        Religion, creed etc
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="rules" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">CONTRACT AGREEMENT</td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <P>
+                                        Contract: Everyone working at the premises must have an agreement with the
+                                        company
+                                        and
+                                        documented accordingly.
+                                    </P>
+                                </div>
+                            </td>
+                            <td style="width: 43%; border: 1px solid #000;">
+                                <field name="agreement" placeholder="Type here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                    </table>
+                </center>
+
+                <br/>
+                <center>
+                    <h3 invisible="job_title == 'INTERN' or department_name == 'CONTRACTORS'">DEPARTMENT WALK THROUGH</h3>
+                </center>
+                <center>
+                    <table style="width: 90%; text-align: center" invisible="job_title == 'INTERN' or department_name == 'CONTRACTORS'">
+                        <tr>
+                            <th>Department</th>
+                            <th>Head of Department</th>
+                            <th>Activity</th>
+                            <th>Signature</th>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; height: 1cm; border: 1px solid #000;">
+                                Human Resource &amp; Admin Department
+                            </td>
+                            <td style="width: 25%; height: 1cm; border: 1px solid #000;">
+                                <field name="hr" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; height: 1cm; border: 1px solid #000;">
+                                <field name="hr_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; height: 1cm; border: 1px solid #000;">
+                                <field name="hr_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Sales
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="sales" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="sales_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="sales_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Accounts
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="accounts" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="accounts_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="accounts_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Procurement
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="procurement" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="procurement_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="procurement_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Design &amp; Development
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="dnd" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="dnd_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="dnd_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                QA &amp; QC
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="qc" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="qc_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="qc_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Marketing
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="marketing" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="marketing_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="marketing_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                NPSL
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="nps" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="npsl_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="npsl_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Warehousing &amp; Logistics
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="warehouse" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="warehouse_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="warehouse_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                NPSL Production
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="npsl_prod" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="npsl_prod_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="npsl_prod_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Solar
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="solar" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="solar_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="solar_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Mechanical Production
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="production" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="production_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="production_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Powder Production
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_production" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_production_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_production_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Powder Coating
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_coating" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_coating_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="powder_coating_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                Maintenance
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="maintenance" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="maintenance_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="maintenance_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                IT
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="it" options="{'no_create': True, 'no_open': True}" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="it_activity" readonly="state != 'new'"/>
+                            </td>
+                            <td style="width: 25%; border: 1px solid #000;">
+                                <field name="it_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </center>
+
+                <center>
+                    <h3>EVALUATION</h3>
+                </center>
+                <center>
+                    <table style="width: 90%;">
+                        <tr>
+                            <td>
+                                <div>
+                                    <P>
+                                        We hope your experience at NationWide Electrical Industries Ltd/Nationwide Power
+                                        Systems ltd has
+                                        been
+                                        positive. Please fill out this short survey that will help us evaluate our
+                                        orientation. This is
+                                        confidential.
+                                    </P>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div>
+                                    <P>
+                                        The following questions are on a scale of 1 to 5 (1=poor/never,
+                                        5=excellent/always).
+                                    </P>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </center>
+                <center>
+                    <table style="width: 90%;">
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        How would you rate the orientation overall?
+                                    </p>
+                                </div>
+                                <field name="overall" widget="priority" readonly="state != 'new'"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        Did you feel the orientation was organized?
+                                    </p>
+                                </div>
+                                <field name="organized" widget="priority" readonly="state != 'new'"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        Did you feel the topic covered helped you better understand your program?
+                                    </p>
+                                </div>
+                                <field name="of_help" widget="priority" readonly="state != 'new'"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        Did you feel the orientation was informative?
+                                    </p>
+                                </div>
+                                <field name="informative" widget="priority" readonly="state != 'new'"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 45%;">
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        What was the best part of the orientation?
+                                    </p>
+                                </div>
+                            </td>
+
+                            <td style="width: 45%;">
+                                <field name="what_best_part" placeholder="Type in your answer here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 45%;">
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        Was there anything additional that you hoped to learn from the orientation?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 45%;">
+                                <field name="add" placeholder="Type in your answer here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 45%;">
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        Are there any topics you feel should be covered in future orientations?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 45%;">
+                                <field name="add_topic" placeholder="Type in your answer here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 45%;">
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        How did you find about the company?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 45%;">
+                                <field name="get_to" placeholder="Type in your answer here" readonly="state != 'new'"/>
+                            </td>
+                        </tr>
+
+                    </table>
+                </center>
+                <center>
+                    <h3>Declaration</h3>
+                </center>
+                <p style="width: 90%; margin: 80px;">
+                    I
+                    <b><u>
+                        <field name="employee_id" readonly="1"  options="{'no_create': True, 'no_open': True}"/>
+                    </u>
+                    </b>
+                    hereby confirm that I have understood the rules, regulations and policies
+                    stated there in and the conduct and behavior expected of me as an employee of Nationwide Electrical
+                    Industries Ltd.
+                    <!--                        <span>Employee Sign</span><span><field name="employee_signature"  style="max-height: 5cm; width: 10cm;" widget="signature"/></span>-->
+                    <!--                        <span>Date:</span><span><field name="declaration_date"/> </span>-->
+                </p>
+                    <table style="width: 90%; table-layout: fixed; margin: 80px;">
+                        <tr>
+                            <td>Employee Sign:</td>
+                            <td>
+                                <field name="employee_signature"
+                                       widget="signature" readonly="state != 'new'"/>
+                            </td>
+                            <td>
+                                <span>Date  :   </span><span><field name="declaration_date" placeholder="eg... 11/05/1997" readonly="state != 'new'"/></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Head Of Department Sign:</td>
+                            <td>
+                                <field name="hod_signature" widget="signature" readonly="state != 'new'"/>
+                            </td>
+                            <td>
+                                <span>Date  :</span> <span><field name="hod_date" placeholder="eg... 11/05/1997" readonly="state != 'new'"/></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>HR Sign:</td>
+                            <td>
+                                <field name="hr_decree_signature" readonly="state != 'new'"
+                                       widget="signature"/>
+                            </td>
+                            <td>
+                                <span>Date:  </span><span><field name="hr_date" placeholder="eg... 11/05/1997" readonly="state != 'new'"/></span>
+                            </td>
+                        </tr>
+                    </table>
+            </form>
+        </field>
+    </record>
+</odoo>

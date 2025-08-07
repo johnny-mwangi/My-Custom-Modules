@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_contact_type" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.contact.type</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_type']" position="replace">
+                <field name="company_types" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="company_type"/>
+                <field name="group_name" invisible="company_types != 'group'"/>
+                <field name="group_purpose" invisible="company_types != 'group'"/>
+                <field name="group_leader" invisible="company_types != 'group'"/>
+                <field name="association_name" invisible="company_types != 'association'"/>
+                <field name="association_chair" invisible="company_types != 'association'"/>
+                <field name="association_treasurer" invisible="company_types != 'association'"/>
+                <field name="enterprise_owner" invisible="company_types != 'enterprise'"/>
+                <field name="enterprise_name" invisible="company_types != 'enterprise'"/>
+                <field name="enterprise_contact" invisible="company_types != 'enterprise'"/>
+                <field name="physical_location"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_inherit_contact_type" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.contact.type</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='city']" position="after">
+                <field name="company_types"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

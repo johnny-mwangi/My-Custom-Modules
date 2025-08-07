@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.model" id="model_corrective_action">
+            <field name="name">Legal Certificate</field>
+            <field name="model">corrective_action_request.corrective.action</field>
+            <!-- Other necessary fields for the model definition -->
+        </record>
+    </data>
+</odoo>

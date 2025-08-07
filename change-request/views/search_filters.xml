@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="search_filters" model="ir.ui.view">
+        <field name="name">Approved Requests</field>
+        <field name="model">change.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="My Requests" name="created_by_me" domain="[('create_uid', '=', uid)]"/>
+                <filter string="Approved Requests" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Pending HOD Approval" name="hod_approval" domain="[('state', '=', 'hod')]"/>
+                <filter string="Pending QHSE Approval" name="qhse_approval" domain="[('state', '=', 'qc')]"/>
+                <filter string="Pending IT Approval" name="IT_approval" domain="[('state', '=', 'IT')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

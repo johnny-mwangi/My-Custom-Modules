@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="canteen_token_security_form" model="ir.ui.view">
+        <field name="name">Canteen Token</field>
+        <field name="model">admin.code</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Enter Token Number">
+                        <field name="log_code"/>
+                    </group>
+                    <center>
+                        <button name="open_n_kula_app" type="object" string="Proceed" class="oe_highlight"/>
+                    </center>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

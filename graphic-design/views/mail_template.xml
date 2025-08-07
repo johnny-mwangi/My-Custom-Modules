@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="graphic_design_email_template" model="mail.template">
+            <field name="name">Graphic Design Email Template</field>
+            <field name="model_id" ref="graphic-design.model_graphic_design"/>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

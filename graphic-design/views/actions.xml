@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_graphic_design" model="ir.actions.act_window">
+            <field name="name">Graphics Design</field>
+            <field name="res_model">graphic.design</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+    </data>
+</odoo>

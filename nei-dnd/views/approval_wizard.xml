@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="approve_3d_model" model="ir.ui.view">
+        <field name="name">3D Model Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="three"/>
+                    </group>
+                    <footer>
+                        <button name="approve_3d_model_btn" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_3d_model_btn" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Approval 3D Image-->
+    <record id="approve_image_point" model="ir.ui.view">
+        <field name="name">3D Image Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="image_approval"/>
+                    </group>
+                    <footer>
+                        <button name="approve_3d_image_btn" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_image_model_btn" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--      Verify CAD & CAM-->
+    <record id="verify_cad_cam" model="ir.ui.view">
+        <field name="name">CAD CAM Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="cam_approval"/>
+                    </group>
+                    <footer>
+                        <button name="verify_cam_dad" type="object" class="oe_highlight" string="Approve Drawing &amp; CAM"/>
+                        <button name="reject_cam_cad" type="object" class="oe_highlight" string="Reject CAM"/>
+                        <button name="reject_drawing" type="object" class="oe_highlight" string="Reject Drawing"/>
+                        <button name="reject_both_drawing_and_cam" type="object" class="oe_highlight" string="Reject Both"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    QC Failure Prototype Form-->
+    <record id="failure_reason_wizard" model="ir.ui.view">
+        <field name="name">Failure Reason</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="prototype_approve"/>
+                        <field name="point_failed"/>
+                    </group>
+                    <footer>
+                        <button name="confirm_the_redo" type="object" class="oe_highlight" string="Confirm"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    QC Failure approval comments-->
+    <record id="qc_parameter_remarks" model="ir.ui.view">
+        <field name="name">QC Approval Comments</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="prototype_approve"/>
+                    </group>
+                    <footer>
+                        <button name="submit_comments" type="object" class="oe_highlight" string="Confirm"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Client prototype Approval-->
+    <record id="prototype_approval_wizard" model="ir.ui.view">
+        <field name="name">Client Prototype Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="prototype_approve"/>
+                    </group>
+                    <footer>
+                        <button name="approve_prototype" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_prototype" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="verify_cad_cam_mass" model="ir.ui.view">
+        <field name="name">CAD CAM Mass Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_cad_mass" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_cad_mass" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Approval Costing-->
+    <record id="md_approval_costing" model="ir.ui.view">
+        <field name="name">Costing Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_costing" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_costing" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="client_approval_costing" model="ir.ui.view">
+        <field name="name">Costing Approval</field>
+        <field name="model">approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_costing_client" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="reject_costing_client" type="object" class="oe_highlight" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="transport_management_stock_picking_form" model="ir.ui.view">
+            <field name="name">stock.picking.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='location_dest_id']" position="after">
+                    <field domain="[('supplier_rank','>=', True)]" name="transporter_id" readonly="state in ['done']"/>
+                    <field domain="[('transporter_id','=', transporter_id)]" name="vehicle_id" readonly="state in ['done']"/>
+                    <field name="vehicle_driver" readonly="state in ['done']"/>
+                    <field name="no_of_parcel" readonly="state in ['done']"/>
+                    <field name="lr_number" readonly="state in ['done']"/>
+                    <label for="transporter_route_id" readonly="state in ['done']"/>
+                    <div>
+                        <field domain="[('transporter_id','=',transporter_id)]" name="transporter_route_id" readonly="state in ['done']"/>
+                        <button class="oe_stat_button" icon="fa-tasks" invisible="state in ['done']" name="compute_transporter_route" string="Compute" type="object"/>
+                    </div>
+                </xpath>
+                <xpath expr="//page[3]" position="after">
+                    <page string="Transport Routes">
+                        <field name="picking_route_ids" nolabel="1" readonly="state in ['done']">
+                            <tree editable="True">
+                                <field name="source_location"/>
+                                <field name="destination_location"/>
+                                <field name="distance"/>
+                                <field name="hour" widget="float_time"/>
+                                <field name="start_time"/>
+                                <field name="end_time"/>
+                                <field name="status"/>
+                                <field name="note"/>
+                                <field name="gps_tracking"/>
+                            </tree></field>
+                    </page>
+                </xpath>
+                <xpath expr="//page[4]" position="after">
+                    <page string="Transport Entry Details">
+                        <field name="picking_transport_ids" nolabel="1" readonly="state in ['done']">
+                            <tree editable="True">
+                                <field name="saleorder_id"/>
+                                <field name="transporter_id"/>
+                                <field name="delivery_id"/>
+                                <field name="vehicle_id"/>
+                                <field name="no_of_parcel"/>
+                            </tree></field>
+                    </page>
+                </xpath>
+                <xpath expr="//div[@name = 'button_box']" position="inside">
+                    <button class="oe_stat_button" icon="fa-tasks" name="show_picking_transport" type="object">
+                        <field name="picking_transport_count" widget="statinfo"/>
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='owner_id']" position="after">
+                    <field name="transport_date" readonly="state in ['done']"/>
+                </xpath>
+                <xpath expr="//field[@name='shipping_weight']" position="after">
+                    <field name="number_of_packages" readonly="state == 'done'"/>
+                </xpath></field>
+        </record>
+        <record id="transport_management_stock_picking_search_form" model="ir.ui.view">
+            <field name="name">stock.picking.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field domain="[('supplier_rank','>=', True)]" name="transporter_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="lr_number"/>
+                    <filter context="{'group_by':'transporter_id'}" name="transporter_id" string="Transporter"/>
+                    <filter context="{'group_by':'vehicle_id'}" name="vehicle_id" string="Vehicle"/>
+                    <filter context="{'group_by':'lr_number'}" name="lr_number" string="LR Number"/>
+                </xpath></field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="customer_service_new"
+                  name="Bank Customer Care"
+                  action="customer_requests"
+                  sequence="1"/>
+        <menuitem id="create_attendant_menu"
+                  name="Register Attendant"
+                  action="create_attendant"
+                  parent="customer_service_new"
+                  sequence="2"/>
+    </data>
+</odoo>

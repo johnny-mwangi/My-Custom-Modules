@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+interview-evaluation.access_interview_questions,access_interview_questions,model_interview_questions,base.group_user,1,1,1,1
+interview-evaluation.access_interview_skills,access_interview_skills,model_interview_skills,base.group_user,1,1,1,1
+interview-evaluation.access_interview_login,access_interview_login,model_interview_login,base.group_user,1,1,1,1
+interview-evaluation.access_approval_candidate,access_approval_candidate,model_approval_candidate,base.group_user,1,1,1,1

@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <record id="help_desk" model="mail.template">
+            <field name="name">Employee Gate Pass</field>
+            <field name="model_id" ref="help-desk.model_helpdesk_ticket"/>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

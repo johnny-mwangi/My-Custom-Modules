@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="customer_complaint_view_tree" model="ir.ui.view">
+        <field name="name">customer.complaint.tree</field>
+        <field name="model">customer.complaint</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0">
+                <field name="complaint_number"/>
+                <field name="client_name"/>
+                <field name="complaint_category"/>
+                <field name="details" optional="hide"/>
+                <field name="date_raised"/>
+                <field name="assigned_by"/>
+                <field name="deadline_assign"/>
+                <field name="assigned_to" optional="hide"/>
+                <field name="deadline_complaint"/>
+                <field name="date_completed"/>
+                <field name="root_cause" optional="hide"/>
+                <field name="product"/>
+                <field name="product_category" optional="hide"/>
+                <field name="correction" optional="hide"/>
+                <field name="corrective_action" optional="hide"/>
+                <field name="verification_deadline" optional="hide"/>
+                <field name="verified_by" optional="hide"/>
+                <field name="verified_on" optional="hide"/>
+                <field decoration-danger="status == 'assignment_pending'"
+                       decoration-info="status == 'assigned'"
+                       decoration-muted="status == 'verification'"
+                       decoration-success="status == 'closed'"
+                       name="status" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="customer_complaint_view_form" model="ir.ui.view">
+        <field name="name">customer.complaint.form</field>
+        <field name="model">customer.complaint</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                    <header>
+                        <div style="font-size: 24px; font-weight: bold;">
+
+                            <field name="complaint_number"/>
+
+                        </div>
+                        <field name="status" nolabel="1" readonly="1" widget="statusbar"/>
+                        <!-- Button to open the assign wizard -->
+                        <button name="action_open_assign_wizard" type="object" string="Assign"
+                                class="btn-primary"
+                                invisible="status != 'assignment_pending'"/>
+                        <button name="action_open_root_cause_wizard" type="object" string="Root Cause"
+                                class="btn-primary"
+                                invisible="status != 'assigned'"/>
+                        <button name="action_open_correction_wizard" type="object" string="Correction"
+                                class="btn-primary"
+                                invisible="status != 'correction'"/>
+                        <button name="action_open_corrective_action_wizard" type="object" string="Corrective Action"
+                                class="btn-primary"
+                                invisible="status != 'corrective_action'"/>
+                        <button name="action_open_verification_wizard" type="object" string="Verification"
+                                class="btn-primary"
+                                invisible="status != 'pending_verification'"/>
+
+
+                    </header>
+                <group>
+                    <group string="Complaint Details">
+
+                        <field name="client_name" readonly="1"/>
+                        <field name="client_email" readonly="1"/>
+                        <field name="client_address" readonly="1"/>
+                        <field name="contact_person" readonly="1"/>
+                        <field name="phone_contact" readonly="1"/>
+                        <field name="complaint_category" readonly="1"/>
+                        <field name="details" readonly="1"/>
+                        <field name="invoice_no" readonly="1"/>
+                        <field name="sales_person" readonly="1"/>
+                        <field name="date_raised" readonly="1"/>
+                    </group>
+                    <group string="Supervisor Assign">
+                        <field name="deadline_assign" readonly="1"/>
+                        <field name="assigned_by" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="assign_remarks" readonly="1"/>
+                        <field name="assigned_to" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="assigned_on" readonly="1"/>
+                    </group>
+                    <group string="HOD">
+                        <field name="deadline_complaint" readonly="1"/>
+                        <field name="root_cause" readonly="1"/>
+                        <field name="product" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="product_category" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="correction" readonly="1"/>
+                        <field name="corrective_action" readonly="1"/>
+                        <field name="date_completed" readonly="1"/>
+                    </group>
+                    <group string="Verification">
+                        <field name="verified_by" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="verification_deadline" readonly="1"/>
+                        <field name="verification_remarks" readonly="1"/>
+                        <field name="verified_on" readonly="1"/>
+                        <field name="status"/>
+
+                    </group>
+                </group>
+                <div class="oe_chatter">
+                    <field name="message_ids" widget='mail_thread'/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_assign_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">assign.complaint.wizard.form</field>
+        <field name="model">assign.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="assign_remarks"/>
+
+                </group>
+                <footer>
+                    <button name="action_assign_complaint" string="Assign" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_root_cause_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">root.cause.complaint.wizard.form</field>
+        <field name="model">root.cause.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="root_cause"/>
+                    <field name="product" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="pin"/>
+
+
+                </group>
+                <footer>
+                    <button name="action_root_cause_complaint" string="Submit Root Cause" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_correction_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">correction.complaint.wizard.form</field>
+        <field name="model">correction.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="correction"/>
+                    <field name="pin"/>
+
+                </group>
+                <footer>
+                    <button name="action_correction_complaint" string="Submit Correction" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_corrective_action_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">corrective.action.complaint.wizard.form</field>
+        <field name="model">corrective.action.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="corrective_action"/>
+                    <field name="pin"/>
+
+                </group>
+                <footer>
+                    <button name="action_corrective_action_complaint" string="Submit Corrective Action" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_verification_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">verification.complaint.wizard.form</field>
+        <field name="model">verification.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="verification_remarks"/>
+                    <field name="verified_by" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="pin"/>
+
+                </group>
+                <footer>
+                    <button name="action_verification_complaint" string="Approve" type="object"
+                            class="btn-primary"/>
+                    <button name="action_verification_complaint_reject" string="Reject" type="object"
+                            class="btn-danger"/>
+                    <button name="action_terminate_complaint" string="Terminate" type="object"
+                            class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

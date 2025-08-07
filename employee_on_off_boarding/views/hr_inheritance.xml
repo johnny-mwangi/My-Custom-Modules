@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="onboarding_offboarding_view" model="ir.ui.view">
+        <field name="name">Employee Onboarding</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="action_open_onboarding" type="object" class="oe_highlight" string="Onboard"
+                invisible="onboarding != 'new'"/>
+                <button name="action_start_off_boarding" type="object" class="oe_highlight" string="Offboard"
+                invisible="onboarding != 'onboaded'"/>
+                <button name="complete_off_boarding" class="oe_highlight" string="Complete Offboarding" type="object"
+                invisible="onboarding != 'offboarding'"/>
+                <field name="onboarding" invisible="1"/>
+            </header>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" icon="fa-eye" name="action_open_onboarding" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Onboarding
+                        </span>
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" icon="fa-check" name="onboarding_checklist" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Onboarding <br/> Checklist
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-pencil" name="action_start_off_boarding" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Offboarding
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-pencil" name="offboarding_checklist" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Offboarding <br/> Checklist
+                        </span>
+                    </div>
+                </button>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

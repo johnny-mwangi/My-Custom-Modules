@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="leave_request_inherit" model="ir.ui.view">
+        <field name="name">leave.request.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <header>
+                <field name="request_unit_hours" invisible="1"/>
+                <field name="date_to" invisible="1"/>
+            </header>
+
+            <!--            Change the position of the holiday type-->
+            <div name="title" position="replace">
+                <div class="oe_title oe_left">
+                    <field name="serial_number" readonly="1"/>
+                    <h1>
+                        <field name="holiday_status_id" force_save="1"
+                               domain="[
+                                    '|',
+                                        ('requires_allocation', '=', 'no'),
+                                        '&amp;',
+                                            ('has_valid_allocation', '=', True),
+                                            '&amp;',
+                                                ('max_leaves', '>', '0'),
+                                                '|',
+                                                    ('allows_negative', '=', True),
+                                                    '&amp;',
+                                                        ('virtual_remaining_leaves', '&gt;', 0),
+                                                        ('allows_negative', '=', False),
+                                ]"
+                               context="{'employee_id': employee_id, 'default_date_from': date_from, 'default_date_to': date_to}"
+                               options="{'no_create': True, 'no_open': True, 'request_type': 'leave'}"
+                        readonly="state not in ('draft', 'confirm', 'validate1')"/>
+                    </h1>
+                </div>
+            </div>
+            <sheet position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button type="object" name="check_leave_balance" class="oe_stat_button" icon="fa-tachometer">
+                        <div class="o_stat_info">
+                            <field name="leave_balance_value" nolabel="1" readonly="1"/>
+                            <span class="o_stat_text">
+                                Leave Balance
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </sheet>
+
+
+            <!--            <field name="employee_id" position="replace">-->
+            <!--                <field name="holiday_status_id" nolabel="1" options="{'no_create': True, 'no_open': True}"-->
+            <!--                       readonly="state not in ('draft', 'confirm', 'validate1')"/>-->
+            <!--&lt;!&ndash;            </field>&ndash;&gt;-->
+            <!--            <field name="request_date_to" position="before">-->
+            <!--                <field name="holiday_type"/>-->
+            <!--            </field>-->
+            <!--            <field name="request_date_from" position="replace">-->
+            <!--                <field class="oe_inline" name="request_date_from" nolabel="1"-->
+            <!--                       readonly="state not in ('draft', 'confirm', 'validate1')" required="1"/>-->
+            <!--            </field>-->
+            <!--            <field name="request_date_to" position="replace">-->
+            <!--                <field class="oe_inline" name="request_date_to" nolabel="1"-->
+            <!--                       readonly="state not in ('draft', 'confirm', 'validate1')" required="1"/>-->
+            <!--            </field>-->
+            <div class="oe_title oe_left" position="after">
+                <field invisible="holiday_type != 'employee'" name="employee_id"
+                       options="{'no_create': True, 'no_open': True}" readonly="0" placeholder="Employee Name"/>
+            </div>
+            <!--            <field name="department_id" position="replace">-->
+            <!--                <field invisible="holiday_type not in ('employee', 'department')" name="department_id"-->
+            <!--                       options="{'no_create': True, 'no_open': True}" readonly="1"-->
+            <!--                       required="holiday_type == 'department'"/>-->
+            <!--            </field>-->
+            <button name="action_refuse" position="replace">
+                <button class="btn-danger" invisible="1" name="action_refuse" string="Decline" type="object"/>
+            </button>
+            <button name="action_validate" position="replace">
+                <button class="oe_highlight"
+                        invisible="state != 'validate1'"
+                        name="action_validate_pro" string="Validate/Decline" type="object" groups="leave_request.hr_approval_group"/>
+            </button>
+            <button name="action_approve" position="replace">
+                <button class="oe_highlight" invisible="state != 'confirm'" name="action_approve"
+                        string="Approve/Decline" type="object"/>
+            </button>
+            <button name="action_draft" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <xpath expr="//field[@name='employee_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <!--                 <attribute name="options">{'no_create': True, 'no_open': True}</attribute>-->
+            </xpath>
+            <xpath expr="//group[@name='col_left']/field[@name='holiday_status_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <field name="name" position="after">
+                <field name="employee_taking_over" options="{'no_create': True, 'no_open': True}"
+                       readonly="state != 'draft'"/>
+            </field>
+            <field name="employee_taking_over" position="after">
+                <field name="hod"/>
+            </field>
+            <field name="hod" position="after">
+                <field name="hod_comments"/>
+            </field>
+            <field name="hod_comments" position="after">
+                <field name="hr_comments"/>
+            </field>
+            <field name="employee_taking_over" position="after">
+                <field invisible="1" name="leave_balance_value"/>
+            </field>
+            <field name="leave_balance_value" position="after">
+                <field name="leave_attachment" readonly="state not in ('draft', 'confirm', 'validate1')"/>
+            </field>
+        </field>
+    </record>
+    <record id="leave_request_login_form" model="ir.ui.view">
+        <field name="name">Leave Request Login</field>
+        <field name="model">login.leave</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <center>
+                            Leave Request
+                        </center>
+                    </h1>
+                    <group string="Login Details">
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field invisible="1" name="trust_pin"/>
+                    </group>
+                    <table>
+                        <tr>
+                            <td>
+                                <button class="oe_highlight" name="login_button" string="Login As Employee"
+                                        style="margin-right: 10px;" type="object"/>
+
+                            </td>
+                            <td>
+                                <button class="oe_highlight" name="hod_login_button" string="Log In As HOD"
+                                        style="margin-right: 10px;" type="object"/>
+                            </td>
+                            <td>
+                                <button class="oe_highlight" name="hr_login_button"
+                                        string="Log In As HR" type="object" groups="leave_request.hr_approval_group"/>
+                            </td>
+                        </tr>
+                    </table>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="leave_approval_form" model="ir.ui.view">
+        <field name="name">Leave Approval Wizard</field>
+        <field name="model">leave.approvals</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="approve_request" string="Approve" style="margin-right: 10px;"
+                                type="object"/>
+                        <button class="btn-danger" name="reject_request" string="Decline" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="leave_request_inherit_tree" model="ir.ui.view">
+        <field name="name">leave.request.tree</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <button name="action_validate" position="replace">
+                <button icon="fa-check" invisible="state != 'validate1'"
+                        name="action_validate" string="Validate" type="object" groups="leave_request.hr_approval_group"/>
+            </button>
+            <field name="employee_id" position="before">
+                <field name="serial_number"/>
+            </field>
+        </field>
+    </record>
+</odoo>

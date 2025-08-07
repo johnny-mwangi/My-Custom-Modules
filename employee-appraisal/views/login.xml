@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="login_form" model="ir.ui.view">
+        <field name="name">Login</field>
+        <field name="model">login</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <center>
+                            Performance Appraisal
+                        </center>
+                    </h1>
+                    <group string="Login As HOD">
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                        <field invisible="1" name="trust_pin"/>
+                    </group>
+                        <button class="oe_highlight" name="login_button" string="Continue To Performance Appraisal" type="object"/>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="register_employee" model="ir.ui.view">
+        <field name="name">Employee Registration</field>
+        <field name="model">appraisal</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check" name="raise_appraisal" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Raise
+                                    <br/>
+                                    Appraisal
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="appraisal_history" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Appraisal
+                                    <br/>
+                                    History
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}" readonly="state == 'done'"/>
+                        <field name="department"/>
+                        <field name="supervisor"/>
+                        <field name="is_supervisor" readonly="state == 'done'"/>
+                        <field name="appraisal_frequency" readonly="state == 'done'"/>
+                        <field name="frequency_type" readonly="state == 'done'"/>
+                        <field name="appraisal_date"/>
+                        <field name="next_date"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="register_employee_tree" model="ir.ui.view">
+        <field name="name">Employee Registration</field>
+        <field name="model">appraisal</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="appraisal_date"/>
+                <field name="supervisor"/>
+                <field name="is_supervisor"/>
+                <field name="next_date"/>
+                <field name="appraisal_frequency"/>
+                <field name="frequency_type"/>
+            </tree></field>
+    </record>
+    <!--    adding a button in employee form-->
+    <record id="appraisal_history" model="ir.ui.view">
+        <field name="name">Appraisal History</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-eye" name="appraisal_history_view" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Appraisal
+                            <br/>
+                            History
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-check" name="probation_history" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Probation Evaluation
+                            <br/>
+                            History
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <field name="company_id" position="after">
+                <field name="probation_state"/></field></field>
+    </record>
+</odoo>

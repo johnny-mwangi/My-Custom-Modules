@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="view_picking_form">
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                        name="action_open_landed_cost"
+                        icon="fa-ship"
+                        type="object"
+                        string="Landed costs">
+                        <!-- invisible="type != 'incoming'"> -->
+                </button>
+                <button class="oe_stat_button"
+                        name="action_create_open_transport_bill"
+                        icon="fa-shopping-basket"
+                        type="object"
+                        string="Transport Bill">
+                        <!-- invisible="type != 'internal'"> -->
+                </button>
+            </div>
+            <field name="origin" position="after">
+                <field name="location_rate" options="{'no_create': True,}" invisible="type != 'internal'"/>
+                <field name="depot_locations" options="{'no_create': True,}" invisible="type != 'internal'"/>
+                <field name="consign_value" invisible="0"/>
+                <field name="type" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

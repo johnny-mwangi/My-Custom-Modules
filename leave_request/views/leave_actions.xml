@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <record id="action_leave_request" model="ir.actions.act_window">
+            <field name="name">Leave Request</field>
+            <field name="res_model">login.leave</field>
+            <field name="view_mode">form</field>
+        </record>
+
+        <record id="my_approval_menu_item" model="ir.actions.server">
+            <field name="name">My Approvals</field>
+            <field name="model_id" ref="leave_request.model_login_leave"/>
+            <field name="state">code</field>
+            <field name="code">model.hod_login_button()</field>
+        </record>
+        <record id="my_approval_re_test" model="ir.actions.act_window">
+        <field name="name">My Approval Pro</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('hod','=','user_name')]</field>
+    </record>
+    </data>
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+ <odoo>
+    <record id="hod_approval" model="ir.ui.view">
+        <field name="name">Remarks</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="hod_recommendation"/>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="submit_hod" type="object" string="Submit Recommendation"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hr_approval_feedback" model="ir.ui.view">
+        <field name="name">Remarks</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="hr_recommendation"/>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="submit_hr" type="object" string="Submit Recommendation"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="md_approval_feedback" model="ir.ui.view">
+        <field name="name">Remarks</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_md" type="object" string="Recommend"/>
+                        <button name="md_reject" type="object" class="btn-danger" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hr_background_check" model="ir.ui.view">
+        <field name="name">Comments</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_background" type="object" string="Approve"/>
+                        <button name="hr_reject" type="object" class="btn-danger" string="Decline"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="filter_for_new_interviews" model="ir.ui.view">
+        <field name="name">Pending Evaluation</field>
+        <field name="model">interview.questions</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Pending Evaluation" name="pending_evaluation" domain="[('state', '=', 'new')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="interview_remarks_per_interview" model="ir.ui.view">
+        <field name="name">Remarks</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="submit_interview" type="object" string="Submit"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="interview_hod_remarks_per_interview" model="ir.ui.view">
+        <field name="name">Remarks</field>
+        <field name="model">approval.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="hod_recommendation"/>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="submit_interview_hod" type="object" string="Submit"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

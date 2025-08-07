@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+Logistics.access_logistics_request,access_logistics_request,Logistics.model_logistics_request,base.group_user,1,1,1,1
+Logistics.access_logistics_routes,access_logistics_routes,Logistics.model_logistics_routes,base.group_user,1,1,1,1
+Logistics.access_logistics_scheduling,access_logistics_scheduling,Logistics.model_logistics_scheduling,base.group_user,1,1,1,1
+Logistics.access_logistics_vehicles,access_logistics_vehicles,Logistics.model_logistics_vehicles,base.group_user,1,1,1,1

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="ppe_issuance_child_form" model="ir.ui.view">
+        <field name="name">Issuance Form</field>
+        <field name="model">ppe.issued</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <grouup>
+                        <group>
+                            <field name="sr_no"/>
+                            <field name="ppe_name"/>
+                            <field name="quantity"/>
+                            <field name="issued_by"/>
+<!--                            <field name="signature"/>-->
+                        </group>
+                        <group>
+                            <field name="available"/>
+<!--                            <field name="unit_measure"/>-->
+                            <field name="date_issued"/>
+                        </group>
+                    </grouup>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

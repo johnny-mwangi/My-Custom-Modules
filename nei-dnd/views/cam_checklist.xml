@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="program_check_list" model="ir.ui.view">
+        <field name="name">Program Checklist</field>
+        <field name="model">cam.checklist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="state" invisible="1"/>
+                            <field name="program_name" readonly="state != 'new'"/>
+                            <field name="program_no" readonly="state != 'new'"/>
+                        </group>
+                        <group>
+                            <field name="date_done" readonly="state != 'new'"/>
+                            <field name="created_by"/>
+                        </group>
+                    </group>
+                    <table style="text-align: center; table-layout: fixed;">
+                        <tr>
+                            <th style="border: 1px solid #000;">Checklist</th>
+                            <th style="border: 1px solid #000;">Tick Box</th>
+                        </tr>
+<!--                        Test List-->
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Import the CAD files of the part to manufacturing Radan software.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_1" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Verify that the CAD files is accurate and complete.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_2" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Convert the DXF file to Radan Symbol
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_3" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Compare the dimensions of DXF file against the
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_4" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       converted Radan symbol part for accuracy.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_5" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check the imported geometry part for any errors.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_6" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Ensure that all surfaces’ edges and features are correctly represented in the Radan software.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_7" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Define the material properties for the part you are manufacturing <br/>
+                                        (Material thickness and sheet to be used).
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_8" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Ensure the material specifications match the actual material being used
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_9" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Compare the material thickness from the 3D model
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_10" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Checking for material thickness required Place big parts near to clamp.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_11" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check the nested part quantity and confirm with the required quantity.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_12" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        When the part is 2440 or 1220 is full length use shearing reference for
+                                        shearing i.e. (Cable tray, Cable trunking and Cable ladder).
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_13" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Do shearing for simple geometry parts.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_53" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check if -not shearing space between should be 5mm for tool path, if shearing space
+                                        between part is 0mm (if not shearing the space between should be
+                                        5mm and if shearing the space between should be 0mm
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_14" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Maintain 5 mm space between parts for complex geometry parts.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_15" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check for floating scrap and give support (micro joint).
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_16" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Micro joints should be placed depending on the sheet material thickness as shown below.<br/>
+                                        Micro joint<br/>
+                                        0.8 mm- 0.8 mm micro joint<br/>
+                                        1.0 mm -1.0 mm micro joint<br/>
+                                        1.2 mm - 1.2 mm micro joint<br/>
+                                        1.5 mm-1.5 mm micro joint<br/>
+                                        2.0 mm-2.0 mm micro joint
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_17" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check for tooling on all holes and all cutouts.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_18" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check for the correct tool path of all parts nested
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_19" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check for double tooling to prevent floating scrap.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_20" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Ensure that there are measurable offcuts.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_21" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check for the correct and most appropriate tools used.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_22" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Uses the biggest possible size tools for cutouts and corners i.e., 30 square and 50 square.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_23" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check if all holes and edges (all the lines) are tooled and tooling is not on the opposite side
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_24" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check and confirm if all edges are tooled.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_25" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check and confirm the shearing reference hole if they are aligned with each
+                                        other on both ends of the sheet.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_26" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        The shearing reference hole should be 2mm Round.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_27" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Nesting should be done to achieve at least 90% sheet utilization.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_28" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Ensure that you have measurable offcuts
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_29" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Measurable offcuts to be documented in the offcut template for traceability and future utilization
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_30" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Confirm the correct part to be nested?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_31" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Confirm the Material thickness required?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_32" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check for correct arrangement of parts on the sheet area?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_33" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Confirm the quantities of parts as required?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_34" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Are the dimensions of the nested parts, correct?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_35" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check for correct tooling and tool path used.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_36" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        check if there any floating scrap in the sheet?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_37" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Check for direction and oder of punching is correct
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_38" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Have all parts fully and correctly tooled?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_39" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Are the required quantities of each nested part, correct?
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_40" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Note to rename a file if it is revised more than twice
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_41" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Have a possible standard product part list to be used as offcuts
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_42" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Optimize the arrangement of part on the available sheet to minimize waste and
+                                        maximize material utilization
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_43" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Before performing simulation check for the tools used for tool path if the are on the turret machine
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_44" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        The perform the simulation process of the toolpaths to verify that they
+                                        are collusion free and will produce desired results.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_45" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Check for any potential issues such as insufficient tool access
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_46" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Double check the generated machine code or instruction and tool path (simulation)
+                                        before transferring them to the CNC
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_47" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Once the CNC machine is complete inspect the manufacturing part for any
+                                        mistakes and deviations from the desired specification
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_48" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Gather feedback from the operator on any issues experienced during the punching
+                                        process and brainstorm for solutions.
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_49" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        Keep a record of all relevant information (CAD files, CAM files)
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_50" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr><tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                        When preparing a program on vipross machine modifing part always change The speed
+                                        of repositioning and speed of punching by replacing G25 to G27 for repositioning speed And F1 to F4 for punching speed
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_51" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <div class="oe_inline">
+                                    <p>
+                                       Always check for Shearing reference if its available and should be 10mm from the edge of the sheet
+                                    </p>
+                                </div>
+                            </td>
+                            <td style="width: 15%; border: 1px solid #000;">
+                                <field name="check_52" readonly="state != 'new'" style="transform: scale(2); -webkit-transform: scale(2); -moz-transform: scale(2); -ms-transform: scale(2); -o-transform: scale(2);"/>
+                            </td>
+                        </tr>
+                    </table><br/>
+                    <button name="action_confirm_check" string="Confirm Checklist" type="object" class="oe_highlight" invisible="state != 'new'"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

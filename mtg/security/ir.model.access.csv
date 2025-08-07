@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+mtg.access_gate_pass,access_gate_pass,mtg.model_gate_pass,base.group_user,1,1,1,1
+
+mtg.access_materials_repeating_items,access_materials_repeating_items,mtg.model_materials_repeating_items,base.group_user,1,1,1,1
+mtg.access_gate_passloc,access_gate_passloc,mtg.model_gate_passloc,base.group_user,1,1,1,1
+mtg.access_gate_pass_transfer,access_gate_pass_transfer,mtg.model_gate_pass_transfer,base.group_user,1,1,1,1
+mtg.access_security_pin,access_security_pin,model_security_pin,base.group_user,1,1,1,1

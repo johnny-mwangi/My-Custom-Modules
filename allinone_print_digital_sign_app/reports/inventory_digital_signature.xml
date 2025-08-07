@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Signature print in inventory report -->
+        <template id="inventory_delivery_slip_qweb_report" inherit_id="stock.report_delivery_document">
+            <xpath expr="//div[hasclass('page')]" position="after">
+                <t t-if="o.sign_inventory_compute">
+                    <t t-if="o.sign_applicable_inside != 'picking'">
+                        <t t-if="o.digital_signature">
+                            <div class="offset-8">
+                                <table class="table table-sm;page-break-inside: avoid;">
+                                    <tr class="" style="">
+                                        <td>
+                                            <t t-if="o.digital_signature">
+                                                <img t-att-src="image_data_uri(o.digital_signature)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Store Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-black o_subtotal" style="">
+                                        <td>
+                                            <t t-if="o.second_sign">
+                                                <img t-att-src="image_data_uri(o.second_sign)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Client Signature</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </xpath>
+            <xpath expr="//div[hasclass('page')]" position="after">
+                <table style="width: 100%">
+                    <tr>
+                        <td style="border: 1px"><b>Receiver</b></td>
+                        <td style="border: 1px"><b>Mobile Number</b></td>
+                        <td style="border: 1px"><b>ID Number</b></td>
+                        <td style="border: 1px"><b>Car Number Plate</b></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px"><t t-esc="o.receiver"/></td>
+                        <td style="border: 1px"><t t-esc="o.mobile"/></td>
+                        <td style="border: 1px"><t t-esc="o.id_number"/></td>
+                        <td style="border: 1px"><t t-esc="o.number_plate"/></td>
+                    </tr>
+                </table>
+            </xpath>
+        </template>
+
+        <template id="inventory_picking_operation_qweb_report" inherit_id="stock.report_picking">
+            <xpath expr="//div[hasclass('page')]" position="after">
+                <t t-if="o.sign_inventory_compute">
+                    <t t-if="o.sign_applicable_inside != 'delivery'">
+                        <t t-if="o.digital_signature">
+                            <div class="offset-8">
+                                <table class="table table-sm;page-break-inside: avoid;">
+                                    <tr class="" style="">
+                                        <td>
+                                            <t t-if="o.digital_signature">
+                                                <img t-att-src="image_data_uri(o.digital_signature)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Picked By</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-black o_subtotal" style="">
+                                        <td>
+                                            <t t-if="o.second_sign">
+                                                <img t-att-src="image_data_uri(o.second_sign)"
+                                                     style="max-height: 4cm; width: 8cm;" alt="signature"/>
+                                                <strong>Verified By</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

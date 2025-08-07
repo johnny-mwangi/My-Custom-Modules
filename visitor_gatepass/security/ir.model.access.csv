@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+visitor_gatepass.access_visitor_gatepass,access_visitor_gatepass,visitor_gatepass.model_visitor_gatepass,base.group_user,1,1,1,1
+visitor_gatepass.access_visitor_db,access_visitor_db,visitor_gatepass.model_visitor_db,base.group_user,1,1,1,1
+visitor_gatepass.access_visitor_gatepass_wizard,access_visitor_gatepass_wizard,visitor_gatepass.model_visitor_gatepass_wizard,base.group_user,1,1,1,1

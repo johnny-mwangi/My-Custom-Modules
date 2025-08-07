@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="check_list" model="ir.ui.view">
+        <field name="name">Check List</field>
+        <field name="model">peripherals.assets</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="is_working"/>
+
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

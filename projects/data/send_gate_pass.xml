@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Server Action to call the action_create_project method -->
+    <record id="action_call_the_gate_pass_method" model="ir.actions.server">
+        <field name="name">Call Create Project Action</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="state">code</field>
+        <field name="code">
+            if record:
+                record.action_send_gate_pass()
+        </field>
+    </record>
+
+    <!-- Automated Action to trigger on create of a CRM record -->
+    <record id="action_to_make_the_call" model="base.automation">
+        <field name="name">Send Material Or Tools Gate Pass</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[('state', '=', 'done')]</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_call_the_gate_pass_method')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+{
+    "name": "Powder Sample Development",
+    "version": "17.0.1.0.1",
+    "category": "Inventory",
+    "license": "LGPL-3",
+    "summary": "Allow a sales person to raise a powder sampling request",
+    "author": "Nationwide IT",
+    "website": "https://nationwide.ac.ke",
+    "depends": [
+        'mail',
+        'hr',
+        'mrp',
+        'stock',
+        'bi_material_purchase_requisitions',
+    ],
+    "data": [
+        'security/ir.model.access.csv',
+        'security/bom_group.xml',
+        'views/actions.xml',
+        'views/menus.xml',
+        'views/powder_development_form.xml',
+        'views/wizard.xml',
+        'views/certificate_of_analysis.xml',
+        'data/sequence.xml',
+        'data/operation_transfer.xml',
+        'data/mail_template.xml',
+        'data/certificate_pdf.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'powder-development/static/src/img/powder_logo.jpg',
+        ],
+    },
+    "installable": True,
+    "application": True,
+}

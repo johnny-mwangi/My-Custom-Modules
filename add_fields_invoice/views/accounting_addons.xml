@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="accounting_addons_form" model="ir.ui.view">
+        <field name="name">Accounting Addons Form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_info']" position="inside">
+                <group string="More Info">
+                    <field name="collected_by" readonly="state != 'draft'"/>
+                    <field name="id_number" readonly="state != 'draft'"/>
+                </group>
+            </xpath></field>
+    </record>
+</odoo>

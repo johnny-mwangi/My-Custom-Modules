@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+stock_picking_landed_cost.access_location_rates,access_location_rates,stock_picking_landed_cost.model_location_rates,base.group_user,1,1,1,1
+stock_picking_landed_cost.access_depot_locations,access_depot_locations,stock_picking_landed_cost.model_depot_locations,base.group_user,1,1,1,1
+stock_picking_landed_cost.access_consignment_ids,access_consignment_ids,stock_picking_landed_cost.model_consignment_ids,base.group_user,1,1,1,1

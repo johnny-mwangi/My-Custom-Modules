@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="import_tracking_reference" model="ir.sequence">
+            <field name="name">Import Tracking Reference</field>
+            <field name="code">tracking.reference</field>
+            <field name="prefix">IMP-</field>
+            <field name="padding">3</field>
+        </record>
+    </data>
+</odoo>

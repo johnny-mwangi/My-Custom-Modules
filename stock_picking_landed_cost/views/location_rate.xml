@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Adding a menu item under configuration-->
+    <record id="action_open_location_rates" model="ir.actions.act_window">
+        <field name="name">Location Rates</field>
+        <field name="res_model">location.rates</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record model="ir.ui.menu" id="location_rates_ids">
+        <field name="name">Locations Rates</field>
+        <field name="sequence" eval="0"/>
+        <field name="parent_id" ref="stock.menu_stock_config_settings"/>
+        <field name="action" ref="action_open_location_rates"/>
+    </record>
+    <!--   Creating Product Category-->
+    <record id="catering_charges_product_category" model="product.category">
+        <field name="name">Catering Charges</field>
+        <field name="property_valuation">manual_periodic</field>
+        <field name="property_cost_method">standard</field>
+    </record>
+
+    <!--    Creating the Product-->
+    <record id="transport_cost_product" model="product.product">
+        <field name="name">Transport Costs</field>
+        <field name="default_code">TRSTCOT</field>
+        <field name="detailed_type">service</field>
+        <field name="categ_id" ref="stock_picking_landed_cost.catering_charges_product_category"/>
+    </record>
+
+
+    <!-- Creating an action for depot locations -->
+    <!-- action & res model can be named in any form  -->
+
+    <record id="action_open_depot_locations" model="ir.actions.act_window">
+        <field name="name">Depot Locations</field>
+        <field name="res_model">depot.locations</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record model="ir.ui.menu" id="depot_location_ids">
+        <field name="name">Depot Locations</field>
+        <field name="sequence" eval="0"/>
+        <field name="parent_id" ref="stock.menu_stock_config_settings"/>
+        <field name="action" ref="action_open_depot_locations"/>
+    </record>
+</odoo>

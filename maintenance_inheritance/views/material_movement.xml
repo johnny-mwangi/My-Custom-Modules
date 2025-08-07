@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--        Maintenance Operation types-->
+        <record id="get_materials_back" model="stock.picking.type">
+            <field name="name">Return From Maintenance</field>
+            <field name="code">incoming</field>
+            <field name="sequence_code">EQUIP/OUT</field>
+            <field name="use_create_lots">true</field>
+            <field name="use_existing_lots">true</field>
+            <field name="warehouse_id">1</field>
+        </record>
+        <record id="machine_operation_type" model="stock.picking.type">
+            <field name="name">Maintenance Stock To Equipment</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">MAINT/CON</field>
+            <field name="use_create_lots">false</field>
+            <field name="warehouse_id">1</field>
+            <field name="return_picking_type_id" ref="get_materials_back"/>
+        </record>
+        <!--        Virtual Location-->
+        <record id="maintenance_parent_location" model="stock.location">
+            <field name="name">Maintenance</field>
+            <field name="usage">view</field>
+            <field name="scrap_location">false</field>
+            <field name="return_location">false</field>
+        </record>
+
+
+    </data>
+</odoo>

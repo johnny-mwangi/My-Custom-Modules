@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="3d_model" model="ir.ui.view">
+        <field name="name">3D Main Form</field>
+        <field name="model">dnd.stages</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="parent_dnd"/>
+                        <field name="three_d_attachment" readonly="state != 'new'"/>
+                        <field name="details" readonly="state != 'new'"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+
+                    <button class="oe_highlight" invisible="state != 'submit'" name="approve_three_d"
+                            string="Approve/Reject" type="object"/>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_for_approval"
+                                string="Submit"
+                                type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="3d_model_tree" model="ir.ui.view">
+        <field name="name">3D Main Tree</field>
+        <field name="model">dnd.stages</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="parent_dnd"/>
+                <field name="three_d_attachment"/>
+            </tree>
+        </field>
+    </record>
+    <record id="3d_image" model="ir.ui.view">
+        <field name="name">3D Image</field>
+        <field name="model">three.image</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" options="{'size': (200, 200)}" readonly="state != 'new'" widget="image"/>
+                    <group>
+                        <field name="parent_dnd"/>
+                        <field name="image_description" readonly="state != 'new'"/>
+                        <field invisible="state == 'new'" name="approval_attachment"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <button class="oe_highlight" invisible="state != 'submitted'" name="approve_image"
+                            string="Approve/Reject" style="margin-right: 10px;" type="object"/>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_image" string="Submit"
+                                style="margin-right: 10px;" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="3d_image_tree" model="ir.ui.view">
+        <field name="name">3D Image</field>
+        <field name="model">three.image</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="image_description"/>
+                <field name="parent_dnd"/>
+            </tree>
+        </field>
+    </record>
+    <record id="cad_nam_form" model="ir.ui.view">
+        <field name="name">CAD &amp; CAM</field>
+        <field name="model">cad.cam</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="drawing"/>
+                        <field name="cam_attachment"/>
+                        <field name="parent_dnd" invisible="1"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <button class="oe_highlight" invisible="state != 'submit'" name="verify_cam_cad"
+                            string="Approve/Reject" type="object"/>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_for_approval"
+                                string="Submit" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cad_nam_tree" model="ir.ui.view">
+        <field name="name">CAD &amp; CAM</field>
+        <field name="model">cad.cam</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="cad_attachment"/>
+                <field name="cam_attachment"/>
+                <field name="parent_dnd"/>
+            </tree>
+        </field>
+    </record>
+    <record id="prototype_main_form" model="ir.ui.view">
+        <field name="name">Prototype</field>
+        <field name="model">prototype</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_name"/>
+                        <field name="customer_name"/>
+                        <field name="client_attachment" readonly="state != 'approved'"/>
+                        <field invisible="0" name="parent_dnd"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <notebook>
+                        <page string="Parameters">
+                            <field name="tolerance_ids">
+                                <tree editable="bottom">
+                                    <field name="description"/>
+                                    <field name="process"/>
+                                    <field name="parameter"/>
+                                    <field name="tolerance"/>
+                                    <field name="tolerance2"/>
+                                    <field invisible="state == 'new'" name="actual"/>
+                                    <field decoration-danger="is_ok== 'not'" decoration-success="is_ok=='ok'"
+                                           invisible="state == 'new'" name="is_ok" widget="badge"/>
+                                    <field invisible="state == 'new'" name="remarks"/>
+                                    <field invisible="1" name="state"/>
+                                    <!--                                    <button name="met_tolerance" string="Evaluate" type="object" class="oe_highlight"-->
+                                    <!--                                    attrs="{'invisible':[('is_ok','!=','p_check')]}"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <button class="oe_highlight" invisible="state != 'submit'" name="prototype_approval_btn"
+                            string="Verify Inspection" type="object"/>
+                    <!--                        <button class="oe_highlight" invisible="state != 'approved'" name="client_approval_button"-->
+                    <!--                                string="Client Approve/Reject Prototype" type="object"/>-->
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_approval_req"
+                                string="Submit" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="prototype_tree" model="ir.ui.view">
+        <field name="name">Prototype</field>
+        <field name="model">prototype</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="product_name"/>
+                <field name="customer_name"/>
+                <field name="parent_dnd"/>
+            </tree>
+        </field>
+    </record>
+    <record id="assign_dnd_form" model="ir.ui.view">
+        <field name="name">Assign DND</field>
+        <field name="model">dnd.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="complexity"/>
+                        <!--                        <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>-->
+                        <field name="deadline_proposed"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="assign_dnd_btn" string="Assign DND" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cad_nam_form_mass" model="ir.ui.view">
+        <field name="name">CAM</field>
+        <field name="model">cad_cam.mass</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <!--                        <group>-->
+                        <!--                           <field name="cad_attachment"/>-->
+                        <!--                        </group>-->
+                        <group>
+                            <field name="cam_attachment"/>
+                        </group>
+                        <field name="parent_dnd"/>
+                        <field invisible="1" name="state"/>
+                    </group>
+                    <button class="oe_highlight" invisible="state != 'submit'" name="verify_cam_cad"
+                            string="Approve/Reject" type="object"/>
+                    <footer>
+                        <button class="oe_highlight" invisible="state != 'new'" name="submit_for_approval"
+                                string="Submit" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dnd_admins_tree" model="ir.ui.view">
+        <field name="name">DND Admins</field>
+        <field name="model">dnd.parameters</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="employee" options="{'no_create': True, 'no_open': True}"/>
+                <field name="create_item"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="Verification_records_ids" model="ir.ui.view">
+        <field name="name">Verification Form</field>
+        <field name="model">verification.form</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="parent_dnd"/>
+                <field name="product_name"/>
+                <field name="verification_date"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

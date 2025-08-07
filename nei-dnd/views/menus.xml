@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="dnd_menu"
+              name="D &amp; D"
+              sequence="1"
+              action="action_dnd_main"
+    />
+    <menuitem id="dnd_admins"
+              name="D&amp;D Admins"
+              sequence="2"
+              parent="dnd_menu"
+              action="action_dnd_admins"
+    />
+    <menuitem id="dnd_reports"
+              name="D&amp;D Reports"
+              sequence="3"
+              parent="dnd_menu"
+    />
+    <menuitem id="three_d_report"
+              name="3D Reports"
+              sequence="1"
+              parent="dnd_reports"
+              action="action_time_analysis"
+    />
+    <menuitem id="cad_cam_report"
+              name="CAD/CAM Prototype Reports"
+              sequence="2"
+              parent="dnd_reports"
+              action="cad_cam_prototype"
+    />
+    <menuitem id="cad_cam_mass_report"
+              name="CAD CAM Mass Reports"
+              sequence="3"
+              parent="dnd_reports"
+              action="cad_cam_mass"
+    />
+     <menuitem id="full_dnd_menu"
+              name="Complete DND Reports"
+              sequence="4"
+              parent="dnd_reports"
+              action="report_full_dnd"
+    />
+</odoo>

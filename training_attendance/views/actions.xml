@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="training_attendance_main" model="ir.actions.act_window">
+            <field name="name">Training &amp; Meeting Attendance</field>
+            <field name="res_model">training.attendance</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+        <record id="who_can_tell_the_place" model="ir.actions.act_window">
+            <field name="name">Place Of Meeting Training</field>
+            <field name="res_model">training.place</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

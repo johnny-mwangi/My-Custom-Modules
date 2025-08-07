@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="assign_project_tasks" model="ir.ui.view">
+        <field name="name">Assign Tasks</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="assigned_to" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="pin"/>
+                    </group>
+                    <footer>
+                        <button name="action_assign_task" type="object" class="oe_highlight" string="Grab Project"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Submit Survey-->
+    <record id="action_submit_survey" model="ir.ui.view">
+        <field name="name">Submit Survey</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="load_list"/>
+                        <field name="analyzer_report"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_survey" type="object" class="oe_highlight" string="Confirm"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Quotation Form-->
+    <record id="submit_project_quotation" model="ir.ui.view">
+        <field name="name">Submit Project Quotation</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="quotation_attachment"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_quotation" type="object" class="oe_highlight"
+                                string="Submit Quotation"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Project Verification-->
+    <record id="action_project_verification" model="ir.ui.view">
+        <field name="name">Project Verification</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_project" type="object" class="oe_highlight" string="Approve"/>
+                        <!--                        <button name="action_reject_project" type="object" class="btn-danger" string="Reject"/>-->
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Finance Approval Wizard-->
+    <record id="finance_approval_wizard" model="ir.ui.view">
+        <field name="name">Finance Project Approval</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="finance_approval" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="action_finance_reject_project" type="object" class="btn-danger" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Drawing attachment-->
+    <record id="attaching_a_drawing" model="ir.ui.view">
+        <field name="name">Submit Project Quotation</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="drawing_attachment"/>
+                    </group>
+                    <footer>
+                        <button name="action_start_project" type="object" class="oe_highlight" string="Start Project"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    NPSL Quotation Rejection Comments-->
+    <record id="action_reject_npsl_quotation" model="ir.ui.view">
+        <field name="name">Reject NPSL Quotation</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_reject_npsl_quotation" type="object" class="btn-danger"
+                                string="Confirm Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    As built upload form-->
+    <record id="action_upload_as_built" model="ir.ui.view">
+        <field name="name">Upload As Built Drawing</field>
+        <field name="model">n_power.quotation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="as_drawing_attachment" filename="asbuilt_file_name"/>
+                        <field name="asbuilt_file_name" invisible="1"/>
+                        <field name="as_built_new_name" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="confirm_drawing_upload" type="object" class="oe_highlight" string="Submit"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Requesting For More Information-->
+    <record id="request_for_more_information_ids" model="ir.ui.view">
+        <field name="name">More Information</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="information_details"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_information_request" type="object" class="oe_highlight"
+                                string="Submit Request"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Project Testing Approval Form-->
+    <record id="approve_or_reject_project_testing" model="ir.ui.view">
+        <field name="name">Approve Or Reject Project Testing</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                        <field name="testing_approval_attachment"/>
+                    </group>
+                    <footer>
+                        <button name="action_mark_as_done" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="action_reject_project_testing" type="object" class="btn-danger" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Rejecting Drawing Reasons-->
+    <record id="action_reject_drawing_with_a_reason" model="ir.ui.view">
+        <field name="name">More Information</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="rejection_reason"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_drawing_rejection" type="object" class="btn-danger"
+                                string="Confirm Rejection"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    As Build Approval-->
+    <record id="action_approve_as_built_form" model="ir.ui.view">
+        <field name="name">As Drawing Approval</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="as_built_drawing"/>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_as_drawing" type="object" class="oe_highlight" string="Approve"/>
+                        <button name="action_reject_as_drawing" type="object" class="btn-danger" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Request Escalation Request-->
+    <record id="action_request_escalation_time" model="ir.ui.view">
+        <field name="name">Escalation_request</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="escalation_reason"/>
+                        <field name="escalation_date"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_escalation_request" type="object" class="oe_highlight"
+                                string="Submit Request"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Approving &amp; rejecting Escalation Request-->
+    <record id="action_approve_escalation_request" model="ir.ui.view">
+        <field name="name">Approve Escalation Request</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_the_escalation_request" type="object" class="oe_highlight"
+                                string="Approve"/>
+                        <button name="reject_escalation_request" type="object" class="btn-danger" string="Reject"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Seting Project Comprexity-->
+    <record id="set_project_complexity" model="ir.ui.view">
+        <field name="name">Project Complexity</field>
+        <field name="model">production.stages.slave</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="complexity" placeholder="30 represent least complex, wile 100 is most complex"/>
+                        <field name="product_name" placeholder="Please enter the product(s) you would like the ERP Administrator to create in the system."/>
+                    </group>
+                    <footer>
+                        <button name="action_set_complexity" type="object" class="oe_highlight"
+                                string="Confirm"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    Quotation Improvement Registration Form-->
+    <record id="action_improvement_proposal" model="ir.ui.view">
+        <field name="name">Quotation Improvement Plan</field>
+        <field name="model">project.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="point_of_improvement"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_improvement_request" type="object" class="oe_highlight" string="Confirm"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

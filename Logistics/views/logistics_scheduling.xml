@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_logistics_scheduling_report" model="ir.actions.report">
+            <field name="name">Logistics Scheduling Report</field>
+            <field name="model">logistics.scheduling</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">logistics.logistics_report</field>
+            <field name="binding_model_id" ref="model_logistics_scheduling"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+    <record id="logistics_scheduling_view_tree" model="ir.ui.view">
+        <field name="name">logistics.scheduling.tree</field>
+        <field name="model">logistics.scheduling</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field decoration-danger="status== 'cancelled'" decoration-info="status== 'in_transit'" decoration-muted="status== 'scheduled'" decoration-success="status=='completed'" name="status" optional="show" widget="badge"/>
+                <field name="vehicles_id"/>
+                <field name="location_id" widget="many2many_tags"/>
+                <field name="driver" widget="many2many_tags"/>
+                <field name="projected_date"/>
+                <field name="dispatch_date"/>
+                <field name="completion_date"/>
+            </tree></field>
+    </record>
+    <record id="logistics_scheduling_view_search" model="ir.ui.view">
+        <field name="name">logistics.scheduling.search</field>
+        <field name="model">logistics.scheduling</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter domain="[ '|', '|', ('status', '=', 'scheduled'), ('status', '=', 'draft'), ('status', '=', 'in_transit') ]" name="in_progress" string="In Progress"/>
+            </search></field>
+    </record>
+    <record id="logistics_scheduling_view_form" model="ir.ui.view">
+        <field name="name">logistics.scheduling.form</field>
+        <field name="model">logistics.scheduling</field>
+        <field name="arch" type="xml">
+            <form>
+                <header class="form-buttons">
+                    <field name="status" nolabel="1" readonly="1" widget="statusbar"/>
+                    <button class="oe_highlight" invisible="status != 'draft'" name="change_status" string="Schedule" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'scheduled'" name="change_status" string="Dispatch" type="object"/>
+                    <button class="oe_highlight" invisible="status != 'in_transit'" name="change_status" string="Complete" type="object"/>
+                    <button class="btn-danger" invisible="status == 'completed' or status == 'cancelled'" name="cancel_status" string="Cancel" type="object"/>
+                    <!--                    <button type="object"-->
+                    <!--                            name="send_email_template"-->
+                    <!--                            string='Send Mail'-->
+                    <!--                            class="oe_highlight"-->
+                    <!--                    />-->
+                </header>
+                <group>
+                    <group>
+                        <field invisible="1" name="status" readonly="1"/>
+                        <field name="vehicles_id" readonly="status == 'completed'"/>
+                    </group>
+                    <group>
+                        <field name="projected_date" readonly="status == 'completed'"/>
+                    </group>
+                    <group invisible="status != 'completed'">
+                        <field name="dispatch_date" readonly="status == 'completed'"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="location_id" readonly="status == 'completed'">
+                            <tree>
+                                <field name="route"/>
+                            </tree></field>
+                    </group>
+                    <group>
+                        <field name="driver" readonly="status == 'completed'" widget="one2many_list">
+                            <tree>
+                                <field name="name"/>
+                            </tree></field>
+                    </group>
+                    <field domain="[('status', '=', 'pending')]" name="logistics_requests_id" options="{'no_create': True, 'no_create_edit':True}" readonly="status == 'completed'" widget="one2many_list">
+                        <tree>
+                            <field name="requestor"/>
+                            <field name="item_name"/>
+                            <field name="package_size"/>
+                            <field name="due_date"/>
+                            <field name="location_id"/>
+                            <field name="pick_delivery"/>
+                            <field name="req_remarks"/>
+                            <field invisible="1" name="status"/>
+                            <button class="oe_highlight" invisible="status == 'completed' or status == 'pending'" name="pending_status1" string="Return" type="object"/>
+                        </tree></field>
+                </group>
+            </form></field>
+    </record>
+</odoo>

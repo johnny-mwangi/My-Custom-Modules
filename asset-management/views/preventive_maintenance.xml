@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="preventive_maintenance_tree" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="cleaned"/>
+                <field name="asset_condition"/>
+                <field name="asset_type"/>
+                <field name="asset_category"/>
+                <field name="model"/>
+                <field name="manufacturer"/>
+                <field name="serial_number"/>
+                <field name="maintenance_date"/>
+                <field name="usb_a_check"/>
+                <field name="usb_c_check"/>
+                <field name="ethernet_port_check"/>
+                <field name="vga_check"/>
+                <field name="display_check"/>
+                <field name="hdmi_check"/>
+                <field name="dvi_check"/>
+                <field name="power_check"/>
+                <field name="component_Condition"/>
+                <field name="peripheral_state"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Preventive Maintenance Home-->
+    <record id="preventive_maintenance_form" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check" invisible="state != 'one'"
+                                name="preventive_maintenance_report" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Start
+                                    <br/>
+                                    Maintenance
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-check"
+                                invisible="state in ['one', 'six', 'seven', 'eight']" name="continue_maintenance"
+                                type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Continue
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group string="Asset Details">
+                        <group>
+                            <field name="image_before" options="{'size': (100, 100)}" readonly="state == 'one'"
+                                   widget="image"/>
+                            <field name="name"/>
+                            <field name="asset_type"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="asset_category"/>
+                            <field name="manufacturer"/>
+                            <field name="serial_number"/>
+                            <field name="maintenance_date"/>
+                        </group>
+                        <group>
+                            <field name="usb_a_check"/>
+                            <field name="usb_c_check"/>
+                            <field name="ethernet_port_check"/>
+                            <field name="vga_check"/>
+                        </group>
+                        <group>
+                            <field name="display_check"/>
+                            <field name="hdmi_check"/>
+                            <field name="dvi_check"/>
+                            <field name="power_check"/>
+                            <field name="image_after" options="{'size': (100, 100)}" readonly="state == 'one'"
+                                   widget="image"/>
+                        </group>
+                        <group>
+                            <field name="component_Condition"/>
+                            <field name="peripheral_state"/>
+                            <field name="monitor_state"/>
+                            <field name="keyboard_state"/>
+                        </group>
+                        <group>
+                            <field name="comments"/>
+                            <field invisible="done_state == 'timely'" name="reason_for_delay"
+                                   readonly="state == 'one'"/>
+                        </group>
+                        <group>
+                            <field name="asset_final" readonly="1"/>
+                            <field invisible="1" name="done_state"/>
+                            <field name="hod_comments" readonly="1"/>
+                        </group>
+                    </group>
+                    <button invisible="state != 'six'" name="approve_report" string="Approve Maintenance"
+                            type="object"/>
+                    <footer>
+                        <button invisible="state != 'four'" name="submit_report" string="Submit Report" type="object"/>
+
+                        <button invisible="peripheral_state != 'faulty'" name="peripheral_approval_check"
+                                string="Check Peripherals" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Preventive Maintenance Step One-->
+    <record id="preventive_maintenance_step_one" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="1" save="0">
+                <sheet>
+                    <group>
+                        <field name="image_before" options="{'size': (200, 200)}" widget="image"/>
+                    </group>
+                    <group>
+                        <field name="asset_condition"/>
+                        <field name="cleaned"/>
+                    </group>
+                    <group string="Check If Port Is In Good Condition">
+                        <group string="USB_A">
+                            <field name="usb" readonly="1"/>
+                            <field invisible="usb &lt; 1" name="usb1" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 2" name="usb2" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 3" name="usb3" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 4" name="usb4" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 5" name="usb5" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 6" name="usb6" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 7" name="usb7" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 8" name="usb8" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 9" name="usb9" widget="boolean_toggle"/>
+                            <field invisible="usb &lt; 10" name="usb10" widget="boolean_toggle"/>
+                        </group>
+                        <group string="USB-C">
+                            <field name="usb_c" readonly="1"/>
+                            <field invisible="usb_c &lt; 1" name="usb_c1" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 2" name="usb_c2" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 3" name="usb_c3" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 4" name="usb_c4" widget="boolean_toggle"/>
+                            <field invisible="usb_c &lt; 5" name="usb_c5" widget="boolean_toggle"/>
+                        </group>
+                        <!--                        <group string="Ethernet">-->
+                        <!--                            <field name="ethernet_port" readonly="1"/>-->
+                        <!--                            <field invisible="ethernet_port &lt; 1" name="ethernet_1" widget="boolean_toggle"/>-->
+                        <!--                            <field invisible="ethernet_port &lt;" name="ethernet_3" widget="boolean_toggle"/>-->
+                        <!--                            <field invisible="ethernet_port &lt; 4" name="ethernet_4" widget="boolean_toggle"/>-->
+                        <!--                            <field invisible="ethernet_port &lt; 5" name="ethernet_5" widget="boolean_toggle"/>-->
+                        <!--                        </group>-->
+                        <group string="Power &amp; Display">
+                            <field name="power" readonly="1"/>
+                            <field invisible="power &lt; 1" name="Power1" widget="boolean_toggle"/>
+                            <field invisible="power &lt; 2" name="Power2" widget="boolean_toggle"/>
+                            <field name="display" readonly="1"/>
+                            <field invisible="display &lt; 1" name="display1" widget="boolean_toggle"/>
+                            <field invisible="display &lt; 2" name="display2" widget="boolean_toggle"/>
+                        </group>
+                        <group string="VGA &amp; DVI">
+                            <field name="vga" readonly="1"/>
+                            <field invisible="vga &lt; 1" name="vga1" widget="boolean_toggle"/>
+                            <field invisible="vga &lt; 2" name="vga2" widget="boolean_toggle"/>
+                            <field name="dvi" readonly="1"/>
+                            <field invisible="dvi &lt; 1" name="dvi1" widget="boolean_toggle"/>
+                            <field invisible="dvi &lt; 2" name="dvi2" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="monitor" widget="boolean_toggle"/>
+                            <field name="keyboard" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button invisible="cleaned != 'clean'" name="next" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="preventive_maintenance_step_five" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0" save="0">
+                <sheet>
+                    <group>
+                        <field name="image_after" options="{'size': (150, 150)}" widget="image"/>
+                    </group>
+                    <group>
+                        <field name="asset_final"/>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="view_report" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="approval_wizad" model="ir.ui.view">
+        <field name="name">Preventive Maintenance Approval</field>
+        <field name="model">hod.approval</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="asset_final"/>
+                        <field name="hod_comments"/>
+                    </group>
+                    <footer>
+                        <button name="approve_maintenance" string="Approve" type="object"/>
+                        <button name="reject_maintenance" string="Reject" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

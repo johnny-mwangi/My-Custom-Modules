@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="rejection_remarks_form" model="ir.ui.view">
+        <field name="name">Rejection Remarks</field>
+        <field name="model">reject.remarks</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="reject_remarks"/>
+                    </group>
+                        <button name="reject_all" string="Confirm" type="object" class="oe_highlight"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

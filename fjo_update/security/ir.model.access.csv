@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+fjo_update.access_fjo_sub,access_fjo_sub,model_fjo_sub,base.group_user,1,1,1,1
+fjo_update.access_product_selection,access_product_selection,model_product_selection,base.group_user,1,1,1,1
+fjo_update.access_parent_fjo,access_parent_fjo,model_parent_fjo,base.group_user,1,1,1,1
+fjo_update.access_product_log,access_product_log,model_product_log,base.group_user,1,1,1,1
+fjo_update.access_mo_approval,access_mo_approval,model_mo_approval,base.group_user,1,1,1,1

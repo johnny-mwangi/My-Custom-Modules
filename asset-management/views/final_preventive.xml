@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <record id="preventive_maintenance_final_report" model="ir.ui.view">
+        <field name="name">Preventive Maintenance</field>
+        <field name="model">preventive.maintenance</field>
+        <field name="arch" type="xml">
+            <form delete="0" edit="0" create="0">
+                <sheet>
+                    <group string='Asset Details'>
+                        <group>
+                            <field name="image_before" widget="image" options="{'size': (150, 150)}"/>
+                            <field name="name"/>
+                            <field name="asset_type"/>
+                            <field name="cleaned"/>
+                        </group>
+                        <group>
+                            <field name="asset_category"/>
+                            <field name="model"/>
+                            <field name="manufacturer"/>
+                            <field name="serial_number"/>
+                            <field name="maintenance_date"/>
+                        </group>
+                        <group>
+                            <field name='usb_a_check'/>
+                            <field name='usb_c_check'/>
+                            <field name='ethernet_port_check'/>
+                            <field name='vga_check'/>
+                        </group>
+                        <group>
+                            <field name='display_check'/>
+                            <field name='hdmi_check'/>
+                            <field name='dvi_check'/>
+                            <field name='power_check'/>
+
+                        </group>
+                        <group>
+                            <field name="image_after" widget="image" options="{'size': (150, 150)}"/>
+                            <field name='asset_final'/>
+                            <field name='component_Condition'/>
+                            <field name='peripheral_state'/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

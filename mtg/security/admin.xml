@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="" ?>
+<odoo>
+    <record model="ir.model.category" id="category_mtg">
+        <field name="name">Gate pass Admin</field>
+        <field name="description">Gate Pass Approvals</field>
+    </record>
+    <record id="approval_group" model="res.groups">
+        <field name="name">Admin</field>
+        <field name="category_id" ref="category_mtg"/>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fjo_master_list_pro" model="ir.actions.act_window">
+        <field name="name">FJO Master List</field>
+        <field name="res_model">fjo.sub</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.ui.menu" id="menu_fjo_master_list">
+        <field name="name">FJO</field>
+        <field name="sequence" eval="20"/>
+        <field name="parent_id" ref="sale.sale_menu_root"/>
+        <field name="action" ref="action_fjo_master_list_pro"/>
+    </record>
+</odoo>

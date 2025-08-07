@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="graphic_design_main_menu"
+              name="Graphic Design"
+              action="action_graphic_design"
+              sequence="1"/>
+
+</odoo>

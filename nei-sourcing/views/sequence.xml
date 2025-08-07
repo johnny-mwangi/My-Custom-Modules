@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sequence_asset_itm" model="ir.sequence">
+            <field name="name">Local Sourcing Number</field>
+            <field name="code">sourcing.nei.sequence</field>
+            <field name="prefix">LSRC-</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+        </record>
+    </data>
+</odoo>

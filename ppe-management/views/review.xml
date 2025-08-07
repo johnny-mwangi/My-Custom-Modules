@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kanban class="o_kanban_small_column o_kanban_project_tasks" default_group_by="stage_id" examples="project" js_class="project_kanban" on_create="quick_create" quick_create_view="project.quick_create_task_form" sample="1">
+    <field name="color"/>
+    <field name="priority"/>
+    <field name="stage_id" options='{"group_by_tooltip": {"description": "Description"}}'/>
+    <field name="user_id"/>
+    <field name="partner_id"/>
+    <field name="sequence"/>
+    <field name="is_closed"/>
+    <field name="partner_is_company"/>
+    <field name="displayed_image_id"/>
+    <field name="active"/>
+    <field name="legend_blocked"/>
+    <field name="legend_normal"/>
+    <field name="legend_done"/>
+    <field name="activity_ids"/>
+    <field name="activity_state"/>
+    <field name="rating_last_value"/>
+    <field name="rating_ids"/>
+    <progressbar colors='{"done": "success", "blocked": "danger", "normal": "muted"}' field="kanban_state"/>
+    <templates>
+        <t t-name="kanban-box">
+            <div t-attf-class="{{!selection_mode ? 'oe_kanban_color_' + kanban_getcolor(record.color.raw_value) : ''}} oe_kanban_card oe_kanban_global_click">
+                <div class="oe_kanban_content">
+                    <div class="o_kanban_record_top">
+                        <div class="o_kanban_record_headings">
+                            <strong class="o_kanban_record_title">
+                                <field name="name"/>
+                            </strong>
+                            <span invisible="context.get('default_project_id', False) or context.get('fsm_mode', False)">
+                                <br/>
+                                <field name="project_id" required="1"/>
+                            </span>
+                            <br/>
+                            <t t-if="record.partner_id.value">
+                                <span t-if="!record.partner_is_company.raw_value">
+                                    <field name="commercial_partner_id"/>
+                                </span>
+                                <span t-else="">
+                                    <field name="partner_id"/>
+                                </span>
+                            </t>
+                            <t t-else="record.email_from.raw_value">
+                                <span>
+                                    <field name="email_from"/>
+                                </span>
+                            </t>
+                        </div>
+                        <div class="o_dropdown_kanban dropdown" groups="base.group_user" t-if="!selection_mode">
+                            <a aria-label="Dropdown menu" class="dropdown-toggle o-no-caret btn" data-display="static" data-toggle="dropdown" href="#" role="button" title="Dropdown menu">
+                                <span class="fa fa-ellipsis-v"/>
+                            </a>
+                            <div class="dropdown-menu" role="menu">
+                                <a class="dropdown-item" data-field="displayed_image_id" role="menuitem" t-if="widget.editable" type="set_cover">
+                                    Set Cover Image
+                                </a>
+                                <a class="dropdown-item" name="196" role="menuitem" type="action">
+                                    Share
+                                </a>
+                                <a class="dropdown-item" role="menuitem" t-if="widget.editable" type="edit">
+                                    Edit
+                                </a>
+                                <a class="dropdown-item" name="toggle_active" role="menuitem" t-if="widget.editable" type="object">
+                                    <t t-if="record.active.raw_value">
+                                        Archive
+                                    </t>
+                                    <t t-if="!record.active.raw_value">
+                                        Restore
+                                    </t>
+                                </a>
+                                <a class="dropdown-item" role="menuitem" t-if="widget.deletable" type="delete">
+                                    Delete
+                                </a>
+                                <div class="dropdown-divider" role="separator"/>
+                                <ul class="oe_kanban_colorpicker" data-field="color"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_kanban_record_body">
+                        <field invisible="context.get('fsm_mode', False)" name="tag_ids" options="{'color_field': 'color'}" widget="many2many_tags"/>
+                        <div t-if="record.displayed_image_id.value">
+                            <field name="displayed_image_id" widget="attachment_image"/>
+                        </div>
+                    </div>
+                    <div class="o_kanban_record_bottom" t-if="!selection_mode">
+                        <div class="oe_kanban_bottom_left">
+                            <field name="priority" widget="priority"/>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <b t-if="record.rating_ids.raw_value.length">
+                                <span aria-label="Happy face" class="fa fa-fw mt4 fa-smile-o text-success" role="img" style="font-weight:bold;" t-if="record.rating_last_value.value == 5" title="Latest Rating: Satisfied"/>
+                                <span aria-label="Neutral face" class="fa fa-fw mt4 fa-meh-o text-warning" role="img" style="font-weight:bold;" t-if="record.rating_last_value.value == 3" title="Latest Rating: Not Satisfied"/>
+                                <span aria-label="Sad face" class="fa fa-fw mt4 fa-frown-o text-danger" role="img" style="font-weight:bold;" t-if="record.rating_last_value.value == 1" title="Latest Rating: Higly Dissatisfied"/>
+                            </b>
+                            <div invisible="is_closed == True" name="date_deadline">
+                                <field name="date_deadline" widget="remaining_days"/>
+                            </div>
+                        </div>
+                        <div class="oe_kanban_bottom_right" t-if="!selection_mode">
+                            <field groups="base.group_user" invisible="context.get('fsm_mode', False)" name="kanban_state" widget="state_selection"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_clear"/>
+            </div>
+        </t>
+    </templates>
+</kanban>

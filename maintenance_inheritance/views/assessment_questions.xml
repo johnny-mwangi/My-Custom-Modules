@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="question_form_log_maintenance" model="ir.ui.view">
+        <field name="name">Maintenance Test Questions</field>
+        <field name="model">assessment.questions</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="asset_name" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+
+                        <group>
+                            <field name="frequency"/>
+                            <field name="next_maintenance_date"/>
+                        </group>
+                    </group>
+                    <field name="check_list">
+                        <tree editable="bottom">
+                            <field name="test"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="question_tree_log_maintenance" model="ir.ui.view">
+        <field name="name">Maintenance Test Questions</field>
+        <field name="model">assessment.questions</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc">
+                <field name="asset_name"/>
+                <field name="frequency"/>
+                <field name="next_maintenance_date"/>
+            </tree>
+        </field>
+    </record>
+    <record id="spares_store_view" model="ir.ui.view">
+        <field name="name">Spares Previously Used</field>
+        <field name="model">spare.store</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc">
+                <field name="product"/>
+                <field name="cost"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+    <record id="spares_store_view_form" model="ir.ui.view">
+        <field name="name">Spares Product</field>
+        <field name="model">spare.store</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="maintenance_frequency_tree_view" model="ir.ui.view">
+        <field name="name">Maintenance Frequency</field>
+        <field name="model">frequency.model</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc">
+                <field name="name"/>
+                <field name="day_no"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_visitor_gatepass_wizard_form" model="ir.ui.view">
+        <field name="name">visitor.gatepass.wizard.form</field>
+        <field name="model">visitor.gatepass.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Enter PIN">
+                <group>
+                    <field name="pin" password="True"/>
+                </group>
+                <footer>
+                    <button string="Validate" type="object" name="action_validate" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="manpower_requisition_application_form" model="ir.ui.view">
+        <field name="name">Manpower Requisition Form</field>
+        <field name="model">manpower.requisition</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button name="action_submit_requisition" string="Submit" class="oe_highlight" type="object"
+                            invisible="state != 'new'"/>
+                    <button name="action_hr_approval" string="HR Verification" class="oe_highlight" type="object"
+                            invisible="state != 'p_hr'"/>
+                    <button name="action_perform_recommendation" string="Approve/Reject" class="oe_highlight"
+                            type="object" invisible="state != 'recommendation'"/>
+                    <button name="action_md_approval" string="Approve/Reject" class="oe_highlight" type="object"
+                            invisible="state != 'p_md'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="requestor" readonly="state != 'new'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="department" readonly="state != 'new'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date_requested" readonly="1"/>
+                            <field name="employee_type" readonly="state != 'new'"/>
+                            <field name="number_of_vacancies" readonly="state != 'new'"/>
+                            <field name="nature_of_request" readonly="state != 'new'"/>
+                            <field name="education_requirement" readonly="state != 'new'"/>
+                            <field name="attachment" readonly="state != 'new'"/>
+                        </group>
+                        <group>
+                            <field name="position_title" readonly="state != 'new'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date_required" readonly="state != 'new'"/>
+                            <field name="total_no_of_days" readonly="state != 'new'"/>
+                            <field name="age" readonly="state != 'new'"/>
+                            <field name="preferred_experience" readonly="state != 'new'"/>
+                            <field name="brief_duties" readonly="state != 'new'"/>
+                        </group>
+                        <group invisible="state == 'new'">
+                            <field name="pay_range"/>
+                            <field name="hr_comments"/>
+                            <field name="hr_approval_time"/>
+                            <field name="recommendation_comments" readonly="1"/>
+                            <field name="recommendation_time" readonly="1"/>
+                            <field name="md_comments"/>
+                            <field name="md_approval_time"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="manpower_requisition_application_tree" model="ir.ui.view">
+        <field name="name">Manpower Requisitions</field>
+        <field name="model">manpower.requisition</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="request_number"/>
+                <field name="department"/>
+                <field name="date_requested"/>
+                <field name="employee_type"/>
+                <field name="number_of_vacancies"/>
+                <field name="nature_of_request"/>
+                <field name="position_title"/>
+                <field name="date_required"/>
+                <field name="total_no_of_days"/>
+                <field name="age"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state== 'rejected'" decoration-info="state== 'p_hr'"
+                       decoration-muted="state== 'recommendation'" decoration-success="state=='accepted'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hr_job_inheritance_update_manpower" model="ir.ui.view">
+        <field name="name">Application</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <field name="attachment" position="before">
+                <field name="manpower_reference" readonly="state != 'new'" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

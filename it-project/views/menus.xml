@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="projects_main_menu_item"
+                  name="IT Projects"
+                  action="it_project_action"
+                  sequence="1"/>
+    </data>
+</odoo>

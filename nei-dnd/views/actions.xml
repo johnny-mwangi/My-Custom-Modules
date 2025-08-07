@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_dnd_main" model="ir.actions.act_window">
+        <field name="name">DnD</field>
+        <field name="res_model">dnd.login</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_dnd_admins" model="ir.actions.act_window">
+        <field name="name">DnD Product &amp; BOM Admins</field>
+        <field name="res_model">dnd.parameters</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record id="action_time_analysis" model="ir.actions.act_window">
+        <field name="name">Time Line Report</field>
+        <field name="res_model">dnd.main</field>
+        <field name="view_mode">graph</field>
+    </record>
+    <record id="cad_cam_prototype" model="ir.actions.act_window">
+        <field name="name">Time Line Report</field>
+        <field name="res_model">prototype.cad</field>
+        <field name="view_mode">graph</field>
+    </record>
+    <record id="cad_cam_mass" model="ir.actions.act_window">
+        <field name="name">Time Line Report</field>
+        <field name="res_model">cad_mass.time</field>
+        <field name="view_mode">graph</field>
+    </record>
+    <record id="report_full_dnd" model="ir.actions.act_window">
+        <field name="name">Time Line Report</field>
+        <field name="res_model">full.dnd</field>
+        <field name="view_mode">graph</field>
+    </record>
+</odoo>

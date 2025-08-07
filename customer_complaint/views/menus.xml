@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu item for Customer Complaint -->
+    <menuitem id="menu_customer_complaint"
+              name="Customer Complaint"
+              action="action_customer_complaint"
+              sequence="10"/>
+
+    <!-- Sequence for Customer Complaint Pass Number -->
+    <record id="seq_customer_complaint" model="ir.sequence">
+        <field name="name">Customer Complaint Number</field>
+        <field name="code">customer.complaint.number</field>
+        <field name="prefix">CC-</field>
+        <field name="padding">4</field>
+    </record>
+
+</odoo>
+

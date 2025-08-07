@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+
+        <record id="action_logistics_scheduling_report" model="ir.actions.report">
+            <field name="name">Logistics Scheduling Report</field>
+            <field name="model">logistics.scheduling</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">Logistics.logistics_scheduling_reports</field>
+            <field name="binding_model_id" ref="model_logistics_scheduling"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+    </data>
+</odoo>

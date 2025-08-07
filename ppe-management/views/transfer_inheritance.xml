@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="petty_cash_inheritance" model="ir.ui.view">
+        <field name="name">Employee Field</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="employee_name"/>
+            </field>
+        </field>
+    </record>
+     <!--    Editing tree view-->
+    <record id="petty_cash_inheritance_tree" model="ir.ui.view">
+        <field name="name">Employee Field Tree</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="location_dest_id" position="after">
+                <field name="employee_name"/>
+            </field>
+        </field>
+    </record>
+        <template id="report_delivery_document_inherited" inherit_id="stock.report_delivery_document">
+        <!-- Add employee_name field -->
+        <xpath expr="//div[@name='div_origin']" position="before">
+            <div t-if="o.employee_name" name="div_employee_name">
+                <strong>Employee:</strong><br></br>
+                <span t-field="o.employee_name"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    Adding a menu item under configuration-->
+    <record id="action_open_location_rates" model="ir.actions.act_window">
+        <field name="name">Location Rates</field>
+        <field name="res_model">location.rates</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <record model="ir.ui.menu" id="location_rates_ids">
+        <field name="name">Locations Rates</field>
+        <field name="sequence" eval="0"/>
+        <field name="parent_id" ref=""/>
+        <field name="action" ref="action_open_location_rates"/>
+    </record>
+
+</odoo>

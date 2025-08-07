@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_addons_inheritance" model="ir.ui.view">
+        <field name="name">Adjust Date</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <!--                Adding a button-->
+            <header>
+                <button calss="oe_highlight" invisible="state == 'done' or state == 'cancel'" name="open_request_wizard" string="Adjust Commitment Dates" type="object"/>
+                <button invisible="suggest_state != 'in_pro'" name="open_approve_wizard" string="Approve Commitment Date Adjustment" type="object"/>
+                <!--                <xpath expr="//button[@name='action_confirm']" position="replace">-->
+                <!--                    <button name="do_confirm" class="oe_highlight" type="object" string="Confirm j"/>-->
+                <!--                </xpath>-->
+            </header>
+            <!--                Adding fields-->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="fa-check" invisible="approval_state != 'new'" name="confirm_pro_max" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Approval
+                            <br/>
+                            request
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-check" invisible="approval_state != 'p_approval'" name="approve_the_request" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Approval/Reject
+                        </span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" icon="fa-tachometer" invisible="approval_state != 'p_stores'" name="stores_approval_function" type="object">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Stores Approval
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <group>
+                <group>
+                    <field name="commitment_date" readonly="state != 'draft'"/>
+                    <field name="fjo_number" readonly="state != 'draft'"/>
+                </group>
+                <group>
+                    <field name="date_finished"/>
+                    <field name="delay_time"/>
+                </group>
+                <group>
+                    <field invisible="attach != 'yes'" name="program_attachment" readonly="state != 'draft'" required="approval_state == 'new'"/>
+                    <field invisible="attach != 'yes'" name="final_quantity" readonly="state != 'draft'" required="approval_state == 'new'"/>
+                    <field invisible="1" name="approval_state"/>
+                    <field invisible="1" name="effect"/>
+                    <field invisible="1" name="attach"/>
+                </group>
+                <group>
+                    <field name="customer"/>
+                    <field invisible="effect != 'yes'" name="approval_comments"/>
+                </group>
+                <field invisible="1" name="suggest_state"/>
+            </group></field>
+    </record>
+    <record id="mrp_addons_inheritance_tree" model="ir.ui.view">
+        <field name="name">Adjust Date</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="commitment_date"/></field>
+            <field name="commitment_date" position="after">
+                <field name="fjo_number"/></field>
+            <field name="state" position="after">
+                <field name="approval_state" widget="badge"/></field>
+            <field name="approval_state" position="after">
+                <field name="customer" optional="show"/></field></field>
+    </record>
+    <record id="transfer_addons_fields" model="ir.ui.view">
+        <field name="name">Adding A Field</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <field name="sequence_code" position="after">
+                <field name="commitment_date_t" widget="boolean_toggle"/></field>
+            <field name="commitment_date_t" position="after">
+                <field name="needs_approval" widget="boolean_toggle"/></field>
+            <field name="needs_approval" position="after">
+                <field name="fjo" widget="boolean_toggle"/></field>
+            <field name="fjo" position="after">
+                <field name="stores_approval" widget="boolean_toggle"/></field></field>
+    </record>
+    <!-- Your module's XML file -->
+<!--    <record id="view_your_model_graph_custom" model="ir.ui.view">-->
+<!--        <field name="name">Edit Graph View</field>-->
+<!--        <field name="model">mrp.production</field>-->
+<!--        <field name="inherit_id" ref="mrp.view_production_graph"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <field name="date_planned_finished" position="after">-->
+<!--                <field name="spent_time" type="measure"/></field>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="manpower_hr_approval_form" model="ir.ui.view">
+        <field name="name">Manpower HR Approval Form</field>
+        <field name="model">manpower.requisition.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_hr_approve" type="object" string="Approve" class="oe_highlight"/>
+                        <button name="action_decline" type="object" string="Reset To Draft" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="manpower_recommenders_approval_form" model="ir.ui.view">
+        <field name="name">Manpower Recommendation Form</field>
+        <field name="model">manpower.requisition.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="pay_range"/>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_review" type="object" string="Approve" class="oe_highlight"/>
+                        <button name="action_send_back_to_hr" type="object" string="Send Back for HR Review" class="oe_highlight"/>
+                        <button name="action_decline_review" type="object" string="Reject" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="manpower_md_approval_form" model="ir.ui.view">
+        <field name="name">Manpower MD Approval Form</field>
+        <field name="model">manpower.requisition.wizards</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="comments"/>
+                    </group>
+                    <footer>
+                        <button name="action_md_approval" type="object" string="Approve" class="oe_highlight"/>
+                        <button name="md_rejection" type="object" string="Reject" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--Log In And HR.EMPLOYEE Actions-->
+        <record id="manpower_login_form" model="ir.ui.view">
+        <field name="name">Manpower Requisition Login Form</field>
+        <field name="model">login.manpower</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin"/>
+                    </group>
+                    <tabble>
+                        <tr>
+                            <td>
+                                <button name="login_button" type="object" string="Login &amp; Raise Manpower Requisition" class="oe_highlight"/>
+                            </td>
+                            <td>
+                                <button name="manager_log_in" type="object" string="Management Login" class="btn-primary"/>
+                            </td>
+                        </tr>
+                    </tabble>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="select_employee_to_allow_them_raise_manpower_requisition" model="ir.ui.view">
+            <field name="name">Allow Raising Manpower Requisition</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='work_email']" position="after">
+                    <field name="employee_role"/>
+                </xpath>
+            </field>
+        </record>
+
+
+</odoo>

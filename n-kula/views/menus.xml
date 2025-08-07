@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem
+                id="n_kula_main"
+                name="Canteen"
+                action="n_kula_log_view"
+                sequence="1"/>
+        <menuitem
+                id="n_kula_configuration"
+                name="Configuration"
+                parent="n_kula_main"
+                sequence="2"/>
+        <menuitem
+                id="adjust_pay_first_menu"
+                name="Deduction &amp; Balance"
+                action="dynamic_deduction_action"
+                parent="n_kula_configuration"
+                sequence="1"/>
+
+    </data>
+
+</odoo>

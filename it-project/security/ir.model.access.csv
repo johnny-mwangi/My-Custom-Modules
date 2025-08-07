@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+it-project.access_it_project,access_it_project,model_it_project,base.group_user,1,1,1,1
+it-project.access_assign,access_assign,model_assign,base.group_user,1,1,1,1
+it-project.access_approve_project,access_approve_project,model_approve_project,base.group_user,1,1,1,1
+it-project.access_it_project_milestone,access_it_project_milestone,model_it_project_milestone,base.group_user,1,1,1,1
+it-project.access_it_project_stage,access_it_project_stage,model_it_project_stage,base.group_user,1,1,1,1

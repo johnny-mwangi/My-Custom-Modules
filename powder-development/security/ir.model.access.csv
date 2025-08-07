@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+powder-development.access_powder_sampling,access_powder_sampling,powder-development.model_powder_sampling,base.group_user,1,1,1,1
+powder-development.access_start_development,access_start_development,powder-development.model_start_development,base.group_user,1,1,1,1
+powder-development.access_eliminate_sample,access_eliminate_sample,powder-development.model_eliminate_sample,base.group_user,1,1,1,1
+powder-development.access_sampling_attempts,access_sampling_attempts,powder-development.model_sampling_attempts,base.group_user,1,1,1,1
+powder-development.access_certificate_analysis,access_certificate_analysis,powder-development.model_certificate_analysis,base.group_user,1,1,1,1
+powder-development.access_certificate_items,access_certificate_items,powder-development.model_certificate_items,base.group_user,1,1,1,1
+powder-development.access_in_charge,access_in_charge,powder-development.model_in_charge,base.group_user,1,1,1,1
+powder-development.access_material_requisition,access_material_requisition,powder-development.model_material_requisition,base.group_user,1,1,1,1
+powder-development.access_raw_material_lines,access_raw_material_lines,powder-development.model_raw_material_lines,base.group_user,1,1,1,1

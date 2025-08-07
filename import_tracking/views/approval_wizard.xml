@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="import_tracking_approval_wizard" model="ir.ui.view">
+        <field name="name">Import Tracking Approval Form View</field>
+        <field name="model">import.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_remarks"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve" string="Approve" type="object" class="oe_highlight"/>
+                        <button name="action_reject" string="Reject" type="object" class="btn-danger"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

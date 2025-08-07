@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Server Action to call the action_create_project method -->
+    <record id="automated_action_create_batch" model="ir.actions.server">
+        <field name="name">Create Project Powder Batch</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="state">code</field>
+        <field name="code">
+            if record:
+            record.create_batch_raw_material()
+        </field>
+    </record>
+
+    <!-- Automated Action to trigger on create of a CRM record -->
+    <record id="mrp_split_batch_effect" model="base.automation">
+        <field name="name">Create Powder Batch</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('automated_action_create_batch')])]"/>
+    </record>
+</odoo>

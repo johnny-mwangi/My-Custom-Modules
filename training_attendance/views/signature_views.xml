@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="signature_marking_form" model="ir.ui.view">
+        <field name="name">Training Attendance</field>
+        <field name="model">training.sign</field>
+        <field name="arch" type="xml">
+            <form delete="true">
+                <header>
+                    <button name="save_signature" string="Save" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="subject"/>
+                        <field name="place"/>
+                    </group>
+                    <group>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="signature_training_attendance" model="ir.ui.view">
+        <field name="name">Training Attendance</field>
+        <field name="model">training.sign</field>
+        <field name="arch" type="xml">
+            <tree delete="true" editable="bottom">
+                <field name="name"/>
+                <field name="place"/>
+                <field name="signature" readonly="status == 'closed' or status == 'cancel'" widget="signature"/>
+                <field name="status" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="training_place_tree_view" model="ir.ui.view">
+        <field name="name">Training Attendance&amp;Meeting Place</field>
+        <field name="model">training.place</field>
+        <field name="arch" type="xml">
+            <tree delete="true">
+                <field name="place"/>
+                <field name="capacity"/>
+            </tree>
+        </field>
+    </record>
+    <record id="members_absent_without_apology" model="ir.ui.view">
+        <field name="name">Members Absent Without Apology</field>
+        <field name="model">members.absent</field>
+        <field name="arch" type="xml">
+            <tree delete="true">
+                <field name="member_name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="trainer_signature_pop_up" model="ir.ui.view">
+        <field name="name">Sign To Close</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="security"/>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="adopt_signature" string="Close Training" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="close_meeting_pop_up" model="ir.ui.view">
+        <field name="name">Sign To Close</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="security"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="close_meeting" string="Close Meeting" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="take_signatures_attendance" model="ir.ui.view">
+        <field name="name">Security Code</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="security"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="take_attendance" string="Next" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="take_minutes_create_minutes" model="ir.ui.view">
+        <field name="name">Security Code</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="security"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="take_minutes" string="Next" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Approving Minutes Of Meeting-->
+    <record id="review_po_up" model="ir.ui.view">
+        <field name="name">Review Minutes</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="remarks"/>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="review_minutes" string="Confirm Review" type="object"/>
+                        <button class="btn danger" name="decline_review" string="Decline Review" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="approve_pop_up" model="ir.ui.view">
+        <field name="name">Approve Minutes</field>
+        <field name="model">pop.sign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="remarks"/>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="approve_minutes" string="Approve" type="object"/>
+                        <button class="oe_highlight" name="decline_minutes" string="Reject" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="mail_template_finance" model="mail.template">
+             <field name="name">To Finance</field>
+            <field name="model_id" ref="internal-expense-request.model_petty_cash"/>
+            <field name="email_from">info@neiltd.com</field>
+            <field name="email_to">accounts@neiltd.com</field>
+            <field name="subject">Petty Cash Approval Request</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 11px">
+                        To NEI Accounts,
+                        <br></br>
+                        Kindly note that a petty cash request raised by ${object.employee_id.name} has been fully approved.
+                        <br></br>
+                        You are requested to take the appropriate measures in response to this notification.<br></br>
+                        Your prompt response is appreciated.<br></br>
+                        Please click the link below to view the request:
+                        <br></br>
+                        https://odoo.nationwidegroup.co.ke/web#submit_id=${object.id}&amp;view_type=form&amp;model=hr.expense
+                        <br></br>
+                        Kind regards,
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

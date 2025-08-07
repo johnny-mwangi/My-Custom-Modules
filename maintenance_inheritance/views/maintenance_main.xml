@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_form_inherit" model="ir.ui.view">
+        <field name="name">Maintenance Form Update</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <!--                Universal Button-->
+                <!--                corrective action buttons-->
+                <button class="oe_highlight" invisible="status != 'new' or maintenance_type == 'preventive'"
+                        name="submit_request" string="Submit Request" type="object"/>
+                <button class="oe_highlight" invisible="status != 'p_assign' or maintenance_type == 'preventive'"
+                        name="action_assign_request" string="Assign Request" type="object"/>
+                <button class="oe_highlight" invisible="start != 'waiting'" name="action_start_task"
+                        string="Request Consumables" type="object"/>
+                <button class="oe_highlight" invisible="start != 'waiting'" name="action_skip_requisition" string="Skip"
+                        type="object"/>
+                <button class="oe_highlight" invisible="start != 'on'" name="function_start_task" string="Start Task"
+                        type="object"/>
+                <button class="oe_highlight" invisible="status != 'progress' or maintenance_type == 'preventive'"
+                        name="action_mark_as_done" string="Mark As Done" type="object"/>
+                <button class="oe_highlight" invisible="status != 'user' or maintenance_type == 'preventive'"
+                        name="user_approval" string="User Approve/Decline" type="object"/>
+                <!-- Preventive Maintenance Buttons -->
+                <button class="oe_highlight" invisible="status != 'new' or maintenance_type == 'corrective'"
+                        name="action_start_maintenance" string="Start Maintenance" type="object"/>
+                <button class="oe_highlight" invisible="status != 'progress' or maintenance_type == 'corrective'"
+                        name="action_complete_maintenance" string="Mark As Done" type="object"/>
+                <button class="oe_highlight" invisible="status != 'hod' or maintenance_type == 'corrective'"
+                        name="hod_approve_maintenance" string="HOD Approval" type="object"/>
+                <field invisible="1" name="start"/>
+                <field invisible="1" name="status"/>
+            </header>
+
+            <field name="kanban_state" position="replace">
+                <div class="oe_button_box float-end" name="button_box_pro">
+                    <button class="oe_highlight" icon="fa-truck" invisible="transfer_count == 0" name="view_transfer"
+                            type="object">
+                        <field name="transfer_count" widget="statinfo"/>
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </field>
+            <xpath expr="//button[@name='archive_equipment_request']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <form position="attributes">
+                <attribute name="delete">0</attribute>
+            </form>
+            <group position="before">
+                <div class="oe_title oe_left">
+                        <h1>
+                            <field name="reference_number"/>
+                        </h1>
+                    </div>
+            </group>
+            <xpath expr="//field[@name='stage_id']" position="replace">
+                <field invisible="archive == True" name="stage_id" widget="statusbar"/>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="replace">
+                <field invisible="maintenance_type != 'corrective'" name="employee_id"
+                       options="{'no_create': True, 'no_open': True}" readonly="status != 'new'"/>
+            </xpath>
+            <xpath expr="//field[@name='maintenance_team_id']" position="replace">
+                <field invisible="status == 'new' and maintenance_type == 'corrective'" name="assigned_to"
+                       options="{'no_create': True, 'no_open': True}"
+                       readonly="status != 'new' or maintenance_type == 'corrective'" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//field[@name='equipment_id']" position="after">
+                <field invisible="maintenance_type == 'preventive'" name="case_category"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="replace">
+                <field invisible="maintenance_type == 'preventive'" name="priority" readonly="status != 'new'"
+                       widget="priority"/>
+            </xpath>
+            <xpath expr="//field[@name='case_category']" position="after">
+                <field invisible="maintenance_type == 'preventive'" name="case_sub"/>
+            </xpath>
+            <xpath expr="//field[@name='case_sub']" position="after">
+                <field invisible="maintenance_type == 'preventive'" name="priority2" widget="priority"/>
+            </xpath>
+            <xpath expr="//field[@name='maintenance_type']" position="after">
+                <field invisible="maintenance_type == 'corrective'" name="frequency"/>
+            </xpath>
+            <xpath expr="//field[@name='schedule_date']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='schedule_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='duration']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email_cc']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='schedule_date']" position="after">
+                <field invisible="status == 'new'" name="end_time"/>
+            </xpath>
+            <xpath expr="//field[@name='priority2']" position="after">
+                <field invisible="status == 'new'" name="root_cause" readonly="status != 'analysis'"/>
+            </xpath>
+            <xpath expr="//field[@name='end_time']" position="before">
+                <field name="start_time"/>
+            </xpath>
+            <xpath expr="//field[@name='end_time']" position="after">
+                <field name="time_spent"/>
+            </xpath>
+            <xpath expr="//field[@name='request_date']" position="after">
+                <field invisible="maintenance_type == 'corrective'" name="maintenance_date"/>
+            </xpath>
+            <xpath expr="//field[@name='frequency']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'corrective'" name="image_before"
+                       options="{'size': (200, 200)}" readonly="status != 'progress'" widget="image"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="before">
+                <field invisible="status == 'new' or maintenance_type == 'corrective'" name="image_after"
+                       options="{'size': (230, 230)}" readonly="status != 'progress'" widget="image"/>
+            </xpath>
+            <xpath expr="//field[@name='image_after']" position="after">
+                <field invisible="prev_timing != 'delayed'" name="delay_reason"/>
+            </xpath>
+            <xpath expr="//field[@name='image_after']" position="before">
+                <field invisible="status == 'new'" name="delay_time"/>
+            </xpath>
+            <xpath expr="//field[@name='delay_time']" position="after">
+                <field invisible="1" name="prev_timing"/>
+            </xpath>
+            <xpath expr="//field[@name='image_after']" position="after">
+                <field invisible="status == 'new'" name="cost"/>
+            </xpath>
+            <xpath expr="//field[@name='root_cause']" position="before">
+                <field invisible="maintenance_type != 'corrective'" name="proposed_deadline"
+                       readonly="status != 'new'"/>
+            </xpath>
+            <xpath expr="//field[@name='end_time']" position="before">
+                <field invisible="status == 'new'" name="deadline"/>
+            </xpath>
+            <!--            Make fields readonly for preventive maintenance-->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">maintenance_type != 'corrective' or status != 'new'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='equipment_id']" position="replace">
+                <field name="equipment_id" options="{'no_create': True, 'no_open': True}"
+                       readonly="maintenance_type != 'corrective' or status != 'new'" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='maintenance_type']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <!--                        <xpath expr="//field[@name='production_id']" position="attributes">-->
+            <!--                            <attribute name="invisible">{'invisible': [('maintenance_type', '=', 'preventive')]}</attribute>-->
+            <!--                        </xpath>-->
+            <!--            <form position="attributes">-->
+            <!--                <attribute name="delete">0</attribute>-->
+            <!--            </form>-->
+            <xpath expr="//field[@name='cost']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'preventive'" name="action_taken"/>
+            </xpath>
+            <xpath expr="//field[@name='action_taken']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'preventive'" name="corrective_action"/>
+            </xpath>
+            <xpath expr="//field[@name='corrective_action']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'preventive'" name="work_log"/>
+            </xpath>
+            <xpath expr="//field[@name='work_log']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'preventive'" name="technician_rem"/>
+            </xpath>
+            <xpath expr="//field[@name='technician_rem']" position="after">
+                <field invisible="status == 'new' or maintenance_type == 'preventive'" name="user_comments"/>
+            </xpath>
+            <xpath expr="//field[@name='user_comments']" position="after">
+                <field invisible="status == 'closed' or maintenance_type == 'corrective'" name="hod_comments"/>
+            </xpath>
+            <group position="after">
+                <field invisible="status == 'new'" name="spares_used"
+                       readonly="status in ['p_assign', 'user', 'hod', 'closed']">
+                    <tree editable="bottom">
+                        <field name="product" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="cost"/>
+                        <field name="quantity_used"/>
+                        <field name="price_cost"/>
+                    </tree>
+                </field>
+            </group>
+            <group position="after">
+                <field invisible="status == 'new' or maintenance_type == 'corrective'" name="asset_check_list"
+                       readonly="status in ['new', 'user', 'hod', 'closed']">
+                    <tree editable="bottom">
+                        <field name="test" readonly="state == 'checked'"/>
+                        <field name="remarks"/>
+                        <field name="pass_condition"/>
+                        <field decoration-danger="state== 'new'" decoration-success="state=='checked'" name="state"
+                               widget="badge"/>
+                        <button icon="fa-check" invisible="state == 'checked'" name="check_condition" type="object"/>
+                        <button icon="fa-times" invisible="state == 'checked'" name="failed_condition" type="object"/>
+                    </tree>
+                </field>
+            </group>
+        </field>
+    </record>
+</odoo>

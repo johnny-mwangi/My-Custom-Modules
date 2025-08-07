@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_material_form" model="ir.ui.view">
+        <field name="name">Material Items</field>
+        <field name="model">materials.repeating_items</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="material"/>
+                        <field name="quantity"/>
+                        <field name="UnitOfMeasure"/>
+                        <field name="Returnable"/>
+                        <field name="Remarks"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

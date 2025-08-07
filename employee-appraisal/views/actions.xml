@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="login_action" model="ir.actions.act_window">
+        <field name="name">Enter Your Pin To Continue</field>
+        <field name="res_model">login</field>
+        <field name="view_mode">form</field>
+    </record>
+    <record id="appraisal_hist_action" model="ir.actions.act_window">
+        <field name="name">Appraisal History</field>
+        <field name="res_model">appraisal.history</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="login_probation_evaluation" model="ir.actions.act_window">
+        <field name="name">Login To Probation Evaluation</field>
+        <field name="res_model">login.probation</field>
+        <field name="view_mode">form</field>
+    </record>
+    <record id="probation_evaluation_full_history" model="ir.actions.act_window">
+        <field name="name">Probation Evaluation History</field>
+        <field name="res_model">probation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

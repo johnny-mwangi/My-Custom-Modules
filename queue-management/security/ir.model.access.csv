@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+queue-management.access_queue_manager,access_queue_manager,queue-management.model_queue_manager,base.group_user,1,1,1,1
+queue-management.access_attendants,access_attendants,queue-management.model_attendants,base.group_user,1,1,1,1
+queue-management.access_grap,access_grap,queue-management.model_grap,base.group_user,1,1,1,1

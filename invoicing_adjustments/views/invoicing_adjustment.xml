@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="adjustments_in_inventory" model="ir.ui.view">
+            <field name="name">Adjustment In Invoincing</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <header>
+                    <field name="approval_process" invisible="1"/>
+                    <button name="action_top_man_approval" string="HOD Approve" type="object" class="oe_highlight"
+                            invisible="approval_process != 'top'"/>
+                    <button name="action_finance_approval" string="Finance Approve" type="object" class="oe_highlight"
+                            invisible="approval_process != 'finance'"/>
+                </header>
+                <xpath expr="/form/sheet" position="inside">
+                    <group invisible="company_id != 1">
+                        <div>
+                            <table>
+                                <tr>
+                                    <td>
+                                        <!--                                        <label class="oe_edit_only" for="digital_signature"/>-->
+                                        <h2>
+                                            <h6>
+                                                HOD Approval
+                                            </h6>
+                                            <field name="top_approval" nolabel="1" widget="signature"
+                                                   style="min-height: 10cm; width: 10cm;" readonly="approval_process != 'top'"/>
+                                        </h2>
+                                    </td>
+                                    <td>
+                                        <!--                                        <label class="oe_edit_only" for="second_sign"/>-->
+                                        <h2>
+                                            <h6>
+                                                Finance Approval
+                                            </h6>
+                                            <field name="finance_approval" nolabel="1" widget="signature"
+                                                   style="min-height: 10cm; width: 10cm;" readonly="approval_process != 'finance'"/>
+                                        </h2>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        <record id="invoice_approval_form_id" model="ir.ui.view">
+            <field name="name">Invoice Approval Wizard</field>
+            <field name="model">invoice.approval</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="approval_comments"/>
+                        </group>
+                        <footer>
+                            <button name="action_approve_invoice" string="Approve Invoice" type="object"
+                                    class="oe_highlight"/>
+                            <button name="action_decline_invoice" string="Decline Invoice" type="object"
+                                    class="btn-danger"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

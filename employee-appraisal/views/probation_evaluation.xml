@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="probation_main_tree" model="ir.ui.view">
+        <field name="name">Add Employee For Probation Evaluation</field>
+        <field name="model">employee.probation</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="supervisor"/>
+                <field name="grade"/>
+                <field name="date_joined"/>
+                <field name="designation"/>
+            </tree>
+        </field>
+    </record>
+    <record id="probation_evaluation_tree" model="ir.ui.view">
+        <field name="name">Probation Evaluation Tree</field>
+        <field name="model">probation</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="1" edit="0">
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="supervisor"/>
+                <field name="probation_period"/>
+                <field name="evaluation_date"/>
+                <field name="probation_level"/>
+                <field name="quantity_work" optional="show"/>
+                <field name="quality_work" optional="show"/>
+                <field name="job_knowledge" optional="show"/>
+                <field name="relation" optional="show"/>
+                <field name="cooperation" optional="show"/>
+                <field name="attendance" optional="show"/>
+                <field name="creativity" optional="show"/>
+                <field name="development" optional="show"/>
+                <field name="average_int" optional="show"/>
+                <field name="remarks" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <record id="probation_evaluation_form" model="ir.ui.view">
+        <field name="name">Probation Evaluation</field>
+        <field name="model">probation</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="1">
+                <!--                <header>-->
+                <!--                    <button name="extend_probation" string="Test" type="object"/>-->
+                <!--                </header>-->
+                <sheet>
+                    <group>
+                        <field name="employee_name"/>
+                        <field name="department"/>
+                        <field name="supervisor"/>
+                        <field name="evaluation_date"/>
+                        <field name="counter"/>
+                        <field name="probation_level" readonly="1"/>
+                        <field invisible="1" name="state"/>
+                        <field name="probation_period" readonly="1"/>
+                    </group>
+                    <table>
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Quantity Of Work
+                                        </h3>
+                                        Employee accomplishes assigned work of a specified
+                                        quality within a specified time period.
+                                    </p>
+                                </div>
+                                <field name="quantity_work" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Quality Of Work
+                                        </h3>
+                                        Employee's work is well executed, thorough, effective, accurate
+                                    </p>
+                                </div>
+                                <field name="quality_work" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Knowledge Of Job
+                                        </h3>
+                                        Employee knows and demonstrates how and why to do all phases of assigned work,
+                                        given the employee's length of time in his/her current position
+                                    </p>
+                                </div>
+                                <field name="job_knowledge" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Relations With Supervisor
+                                        </h3>
+                                        Employee responds to supervisory directions and comments.
+                                        The extent to which the employee seeks counsel from supervisor
+                                        on ways to improves performance and follows same
+                                    </p>
+                                </div>
+                                <field name="relation" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Initiative &amp; Creativity
+                                        </h3>
+                                        Employee is self-directed, resourceful and creative in meeting job objectives;
+                                        consider how well the employee follows through on assignments and modifies or
+                                        develops new ideas, methods, or procedures to effectively meet changing
+                                        circumstances
+                                    </p>
+                                </div>
+                                <field name="creativity" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Cooperation With Others
+                                        </h3>
+                                        Employee gets along with other individuals. Consider the employee's tact,
+                                        courtesy,
+                                        and effectiveness in dealing with co-workers, subordinates’ supervisors, and
+                                        customers
+                                    </p>
+                                </div>
+                                <field name="cooperation" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Capacity To Develop
+                                        </h3>
+                                        Employee demonstrates the ability and willingness to accept new/more
+                                        complex duties/responsibilities
+                                    </p>
+                                </div>
+                                <field name="development" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                            <td>
+                                <div class="oe_inline">
+                                    <p class="oe_form_description">
+                                        <h3>
+                                            Attendance And Reliability
+                                        </h3>
+                                        Employee arrives on time and demonstrates consistent attendance;
+                                        the extent to which the employee contacts supervisor on a timely
+                                        basis when employee will be late or absent
+                                    </p>
+                                </div>
+                                <field name="attendance" readonly="state == 'done'" widget="priority"/>
+                                <hr/>
+                            </td>
+                        </tr>
+                    </table>
+                    <group>
+                        <field name="remarks"/>
+                        <field name="average" widget="progressbar"/>
+                    </group>
+                    <button class="oe_highlight" invisible="state == 'done'" name="submit_probation"
+                            string="Submit evaluation" type="object"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="creating_employee_probation" model="ir.ui.view">
+        <field name="name">Employee Probation Evaluation</field>
+        <field name="model">employee.probation</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button class="oe_highlight" name="update_email" string="Resend Email" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check"
+                                invisible="contract_state == 'expired' or contract_state == 'hired'"
+                                name="do_probation_evaluation" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Probation
+                                    <br/>
+                                    Evaluation
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-globe icon" invisible="decision != 'on'"
+                                name="make_decision" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Make
+                                    <br/>
+                                    Decision
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-eye" name="probation_history" type="object">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Probation
+                                    <br/>
+                                    History
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"
+                               readonly="state == 'done'"/>
+                        <field name="grade" readonly="state == 'done'"/>
+                        <field name="date_joined" readonly="state == 'done'"/>
+                        <field name="months_of_probation" readonly="state == 'done'"/>
+                        <field name="end_date"/>
+                        <field name="next_evaluation_date" readonly="state == 'done'"/>
+                        <field name="counter"/>
+                        <field name="department"/>
+                        <field name="supervisor"/>
+                        <field name="designation"/>
+                        <field name="probation_level"/>
+                        <field invisible="1" name="state"/>
+                        <field invisible="1" name="contract_state"/>
+                        <field invisible="1" name="decision"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="login_form_details" model="ir.ui.view">
+        <field name="name">Login</field>
+        <field name="model">login.probation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <center>
+                            Probation Evaluation
+                        </center>
+                    </h1>
+                    <group string="Login As HOD">
+                        <field name="employee_name" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="security_pin" widget="password"/>
+                    </group>
+                    <button class="oe_highlight" name="login_button_probation" string="Continue To Probation Evaluation"
+                            type="object"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="probation_extension_wizad" model="ir.ui.view">
+        <field name="name">Extend Probation</field>
+        <field name="model">extend.probation</field>
+        <field name="arch" type="xml">
+            <form disable_openerp_online="1" options="{'close': false}">
+                <sheet>
+                    <group string="Extend Probation For How Many Months">
+                        <field name="probation_period"/>
+                        <field name="extension_remarks"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="extend" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="probation_extension_wizad_make" model="ir.ui.view">
+        <field name="name">Extend Probation</field>
+        <field name="model">extend.probation</field>
+        <field name="arch" type="xml">
+            <form disable_openerp_online="1" options="{'close': false}">
+                <sheet>
+                    <group string="Extend Probation For How Many Months">
+                        <field name="probation_period"/>
+                        <field name="extension_remarks"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="extend_make" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="probation_extension_wizard_2" model="ir.ui.view">
+        <field name="name">Hire Wizard</field>
+        <field name="model">extend.probation</field>
+        <field name="arch" type="xml">
+            <form disable_openerp_online="1" options="{'close': false}">
+                <sheet>
+                    <group string=" I recommend this probationary employee become permanent and continuous">
+                        <field name="hire_remarks"/>
+                        <field name="hire_state"/>
+                        <field invisible="hire_state != 'Fixed Term Contract'" name="contract_period"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="hire_employee" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="probation_extension_wizard_2_make" model="ir.ui.view">
+        <field name="name">Hire Wizard</field>
+        <field name="model">extend.probation</field>
+        <field name="arch" type="xml">
+            <form disable_openerp_online="1" options="{'close': false}">
+                <sheet>
+                    <group string=" I recommend this probationary employee become permanent and continuous">
+                        <field name="hire_remarks"/>
+                        <field name="hire_state"/>
+                        <field invisible="hire_state != 'Fixed Term Contract'" name="contract_period"/>
+                    </group>
+                    <footer>
+                        <button class="oe_highlight" name="hire_employee_make" string="Confirm" type="object"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

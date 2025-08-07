@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+training_attendance.access_training_attendance,access_training_attendance,model_training_attendance,base.group_user,1,1,1,1
+training_attendance.access_training_sign,access_training_sign,model_training_sign,base.group_user,1,1,1,1
+training_attendance.access_training_place,access_training_place,model_training_place,base.group_user,1,1,1,1
+training_attendance.access_meeting_agenda,access_meeting_agenda,model_meeting_agenda,base.group_user,1,1,1,1
+training_attendance.access_minutes,access_minutes,model_minutes,base.group_user,1,1,1,1
+training_attendance.access_members_present,access_members_present,model_members_present,base.group_user,1,1,1,1
+training_attendance.access_members_absent,access_members_absent,model_members_absent,base.group_user,1,1,1,1
+training_attendance.access_pop_sign,access_pop_sign,model_pop_sign,base.group_user,1,1,1,1
+training_attendance.access_agenda_deliberation,access_agenda_deliberation,training_attendance.model_agenda_deliberation,base.group_user,1,1,1,1
+training_attendance.access_token_number,access_token_number,training_attendance.model_token_number,base.group_user,1,1,1,1
+

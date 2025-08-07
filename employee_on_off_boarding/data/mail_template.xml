@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="employee_off_boarding_mail_template" model="mail.template">
+            <field name="name">Employee Offboarding Eamils</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+        </record>
+    </data>
+</odoo>
